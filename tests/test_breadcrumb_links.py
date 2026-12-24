@@ -18,6 +18,7 @@ from tempest_core import (
     Breadcrumb,
     BreadcrumbItem,
     Node,
+    Style,
     Theme,
     build,
 )
@@ -198,3 +199,57 @@ def test_item_is_frozen() -> None:
     item = BreadcrumbItem(label="x", href="/x")
     with pytest.raises(ValidationError):
         item.label = "y"  # type: ignore[misc]
+
+
+def test_unstyled_trail_carries_no_style_anywhere() -> None:
+    """``unstyled`` leaves every declaration to the page's stylesheet (issue #34).
+
+    An inline ``style`` beats any rule without ``!important``, so one color left on
+    one crumb is enough to break ``prefers-color-scheme: dark``.
+    """
+    node = build(
+        Breadcrumb(
+            items=[BreadcrumbItem(label="b", href="/b"), "fotos", "2026"],
+            on_select=lambda index: None,
+            unstyled=True,
+            attrs={"class": "crumbs"},
+        )
+    )
+    assert [c.type for c in node.children] == [
+        "Text",
+        "Text",
+        "Button",
+        "Text",
+        "Text",
+    ]
+    assert node.props.get("style") is None
+    assert [c.props.get("style") for c in node.children] == [None] * 5
+
+
+def test_unstyled_trail_keeps_the_semantics_a_stylesheet_selects_by() -> None:
+    def attrs(unstyled: bool) -> list[tuple[object, object]]:
+        node = build(
+            Breadcrumb(
+                items=[BreadcrumbItem(label="b", href="/b"), "fotos"],
+                unstyled=unstyled,
+                attrs={"class": "crumbs"},
+            )
+        )
+        return [(n.props.get("tag"), n.props["attrs"]) for n in (node, *node.children)]
+
+    assert attrs(unstyled=True) == attrs(unstyled=False)
+    assert attrs(unstyled=True)[0] == (
+        "nav",
+        {"aria-label": "Breadcrumb", "class": "crumbs"},
+    )
+
+
+def test_unstyled_trail_still_takes_an_explicit_style() -> None:
+    node = build(Breadcrumb(items=["a"], unstyled=True, style=Style(gap=2.0)))
+    assert node.props["style"] == Style(gap=2.0)
+
+
+def test_trail_is_styled_by_default() -> None:
+    node = build(_folders())
+    assert node.props["style"] is not None
+    assert all(c.props["style"].color is not None for c in node.children)

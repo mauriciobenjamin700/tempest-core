@@ -296,6 +296,7 @@ trail = Breadcrumb(
 | `separator` | `str` | `"/"` | The text drawn between crumbs. |
 | `on_select` | `Callable[[int], Any] \| None` | `None` | Optional handler with the index of a crumb without `href`; `None` keeps those presentational. |
 | `label` | `str` | `"Breadcrumb"` | The accessible name of the `<nav>` landmark (`aria-label`). |
+| `unstyled` | `bool` | `False` | Emits no `style` on the trail; the page's stylesheet does the painting. |
 | `color_scheme` | `str` | `"primary"` | The M3 role family the link crumb paints with. |
 | `theme` | `Theme` | `Theme()` | The theme whose tokens supply colors and the link. |
 | `media` | `MediaQueryData \| None` | `None` | Viewport snapshot (parity; forwarded). |
@@ -360,8 +361,49 @@ always a link, and the browser does the navigating.
     (`" javascript:"`, `"java\tscript:"`), since that is how a browser reads
     them. The list lives in `BREADCRUMB_HREF_SCHEMES`.
 
+#### Colors in your stylesheet: `unstyled`
+
+The trail's colors come from `theme` and reach the web as an inline `style`, which
+beats any rule without `!important`. On a page whose dark mode lives in
+`prefers-color-scheme`, the current crumb keeps the light theme's color: measured in a
+browser, `rgb(25, 25, 26)` on a `#141218` background, a 1.06:1 contrast.
+
+With `unstyled=True` no crumb or separator carries a `style`, and your sheet does the
+painting. Give the root a class through `attrs`:
+
+```python
+from tempest_core import Breadcrumb, BreadcrumbItem
+
+trail = Breadcrumb(
+    items=[BreadcrumbItem(label="bucket", href="/b"), "photos"],
+    unstyled=True,
+    attrs={"class": "crumbs"},
+)
+```
+
+The HTML already carries what each part is selected by:
+
+```css
+.crumbs { gap: 8px; align-items: center; color: var(--muted); }
+.crumbs a { color: var(--link); }
+.crumbs [aria-current] { color: var(--fg); font-weight: 700; }
+```
+
+- The separator is `.crumbs [aria-hidden]`, and a tappable crumb (`on_select`) is
+  `.crumbs button`.
+- tempestweb still writes `display: flex; flex-direction: row` on the root, because
+  it is a `Row`.
+- `color_scheme` and `theme` have no effect in this mode. Your own `style=` still
+  applies to the root.
+
+!!! warning "Only for a screen that has a stylesheet"
+    The same tree goes to every renderer. Native (tempestroid) has no stylesheet, and
+    an `unstyled` trail reaches it without a text color or size. On a screen that
+    runs on both, keep the default.
+
 **Recap** 🚀: `BreadcrumbItem(label, href)` for a real link, `str` + `on_select`
-for taps; `nav` + `aria-current` + hidden separators come for free.
+for taps; `nav` + `aria-current` + hidden separators come for free; `unstyled` leaves
+the colors to your stylesheet.
 
 ## Side menu
 

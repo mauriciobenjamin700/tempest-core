@@ -158,7 +158,8 @@ keeps working.
 `Breadcrumb` also takes `BreadcrumbItem(label, href)` crumbs: each renders as an
 `<a href>` inside a labelled `<nav>`, the last one marked `aria-current="page"`,
 so a server-rendered trail links every step back to its folder. Plain `str`
-crumbs + `on_select` keep working on the platforms with events.
+crumbs + `on_select` keep working on the platforms with events. `unstyled=True`
+emits no `style`, so the page's stylesheet (and its dark mode) paints the trail.
 
 The H6 research / data-science kit (`tempest_core/components/research.py`) is the
 surface a researcher uses to show an ONNX / [`ort-vision-sdk`](https://github.com/mauriciobenjamin700/ort-vision-sdk)

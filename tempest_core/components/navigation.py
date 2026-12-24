@@ -452,6 +452,12 @@ class Breadcrumb(Component):
     not the ``/`` between them. A ``tag`` or ``attrs`` set on the component merges
     over these defaults on the root.
 
+    The colors come from :attr:`theme` and reach the web as an inline ``style``,
+    which a stylesheet cannot override without ``!important``. A page whose dark
+    mode lives in ``prefers-color-scheme`` sets :attr:`unstyled` and paints the
+    trail from its own sheet, through a ``class`` in ``attrs`` and the markup above:
+    ``.crumbs a``, ``.crumbs [aria-current]``, ``.crumbs [aria-hidden]``.
+
     Attributes:
         items: The crumbs from root to current, in order: plain labels or
             :class:`BreadcrumbItem` s carrying an ``href``.
@@ -460,8 +466,14 @@ class Breadcrumb(Component):
             without an ``href`` is tapped; when ``None`` those crumbs are
             presentational. The last crumb (current) is never tappable.
         label: The accessible name of the navigation landmark (``aria-label``).
+        unstyled: Whether to leave the look to a stylesheet: no crumb, separator or
+            root gets a ``style`` of its own. An explicit ``style`` still applies to
+            the root. The same tree goes to every renderer, so on native ones,
+            which have no stylesheet, the trail arrives without color or text size.
         color_scheme: The Material 3 role family the link crumb paints with.
+            Ignored when ``unstyled``.
         theme: The design-system theme whose tokens supply colors and the link.
+            Ignored when ``unstyled``.
         media: Optional viewport snapshot (accepted for parity; forwarded).
     """
 
@@ -482,6 +494,12 @@ class Breadcrumb(Component):
     label: str = Field(
         default="Breadcrumb",
         description="The accessible name of the navigation landmark (aria-label).",
+    )
+    unstyled: bool = Field(
+        default=False,
+        description="Whether to leave the look to a stylesheet: no crumb, separator "
+        "or root gets a ``style`` of its own. An explicit ``style`` still applies to "
+        "the root.",
     )
     color_scheme: str = Field(
         default="primary",
@@ -526,6 +544,49 @@ class Breadcrumb(Component):
             media=self.media,
         )
 
+    def _href_style(self, is_last: bool) -> Style:
+        """Resolve the style of a crumb that is an ``<a>``.
+
+        Args:
+            is_last: Whether the crumb is the current page.
+
+        Returns:
+            The LINK variant's typography, bold on the current page.
+        """
+        link = self._link_style()
+        return Style(
+            color=link.color,
+            font_size=link.font_size,
+            font_weight=FontWeight.BOLD if is_last else link.font_weight,
+            text_decoration=link.text_decoration,
+        )
+
+    def _label_style(self, is_last: bool) -> Style:
+        """Resolve the style of a crumb that is plain text.
+
+        Args:
+            is_last: Whether the crumb is the current page.
+
+        Returns:
+            ``ON_SURFACE`` and bold on the current page, else ``ON_SURFACE_VARIANT``.
+        """
+        role = ColorRole.ON_SURFACE if is_last else ColorRole.ON_SURFACE_VARIANT
+        return Style(
+            color=self.theme.color(role),
+            font_size=14.0,
+            font_weight=FontWeight.BOLD if is_last else FontWeight.NORMAL,
+        )
+
+    def _separator_style(self) -> Style:
+        """Resolve the style of the separators.
+
+        Returns:
+            The ``ON_SURFACE_VARIANT`` text style.
+        """
+        return Style(
+            color=self.theme.color(ColorRole.ON_SURFACE_VARIANT), font_size=14.0
+        )
+
     def _crumb(self, index: int, item: str | BreadcrumbItem) -> Widget:
         """Build one crumb.
 
@@ -536,7 +597,9 @@ class Breadcrumb(Component):
         drew each crumb as a box and pushed it off the separators' baseline. A
         plain crumb is a ``Button`` when
         ``on_select`` is set and it is not the last one, else a ``Text``. The last
-        crumb carries ``aria-current="page"`` in every case.
+        crumb carries ``aria-current="page"`` in every case. With :attr:`unstyled`
+        none of them gets a ``style``; a ``Button`` bakes its variant's style at
+        construction even when given none, so there it is removed afterwards.
 
         Args:
             index: The crumb's position.
@@ -551,37 +614,28 @@ class Breadcrumb(Component):
         href = None if isinstance(item, str) else item.href
         current = {"aria-current": "page"} if is_last else {}
         if href is not None:
-            link = self._link_style()
             return Text(
                 content=label,
                 key=key,
                 tag="a",
                 attrs={"href": href, **current},
-                style=Style(
-                    color=link.color,
-                    font_size=link.font_size,
-                    font_weight=FontWeight.BOLD if is_last else link.font_weight,
-                    text_decoration=link.text_decoration,
-                ),
+                style=None if self.unstyled else self._href_style(is_last),
             )
         if self.on_select is not None and not is_last:
-            return Button(
+            button = Button(
                 label=label,
                 on_click=self._handler(index),
                 key=key,
                 style=self._link_style(),
             )
-        on_surface = self.theme.color(ColorRole.ON_SURFACE)
-        on_surface_variant = self.theme.color(ColorRole.ON_SURFACE_VARIANT)
+            return (
+                button.model_copy(update={"style": None}) if self.unstyled else button
+            )
         return Text(
             content=label,
             key=key,
             attrs=current,
-            style=Style(
-                color=on_surface if is_last else on_surface_variant,
-                font_size=14.0,
-                font_weight=FontWeight.BOLD if is_last else FontWeight.NORMAL,
-            ),
+            style=None if self.unstyled else self._label_style(is_last),
         )
 
     def render(self) -> Widget:
@@ -590,14 +644,14 @@ class Breadcrumb(Component):
         Returns:
             A ``Row`` interleaving crumbs with ``aria-hidden`` separator labels.
         """
-        on_surface_variant = self.theme.color(ColorRole.ON_SURFACE_VARIANT)
+        separator_style = None if self.unstyled else self._separator_style()
         children: list[Widget] = []
         for index, item in enumerate(self.items):
             if index:
                 children.append(
                     Text(
                         content=self.separator,
-                        style=Style(color=on_surface_variant, font_size=14.0),
+                        style=separator_style,
                         key=self.child_key(f"sep-{index}"),
                         attrs={"aria-hidden": "true"},
                     )
@@ -606,7 +660,7 @@ class Breadcrumb(Component):
         default = Style(gap=6.0, align=AlignItems.CENTER)
         return Row(
             key=self.base_key,
-            style=merge_style(default, self.style),
+            style=self.style if self.unstyled else merge_style(default, self.style),
             tag=self.tag or "nav",
             attrs={"aria-label": self.label, **self.attrs},
             children=children,

@@ -546,7 +546,13 @@ from tempest_core.tokens import (
     color_schemes_from_seed as color_schemes_from_seed,
 )
 from tempest_core.tokens import (
+    contrast_ratio as contrast_ratio,
+)
+from tempest_core.tokens import (
     default_tokens as default_tokens,
+)
+from tempest_core.tokens import (
+    relative_luminance as relative_luminance,
 )
 from tempest_core.tokens import (
     tonal_palette_from_seed as tonal_palette_from_seed,
@@ -1441,6 +1447,7 @@ __all__ = [
     "chart_palette",
     "color_schemes_from_seed",
     "confidence_scheme",
+    "contrast_ratio",
     "current_theme",
     "default_tokens",
     "diff",
@@ -1458,6 +1465,7 @@ __all__ = [
     "nice_ticks",
     "parse_event",
     "register_icon",
+    "relative_luminance",
     "relative_time",
     "resolve_alert_variant",
     "resolve_badge_variant",

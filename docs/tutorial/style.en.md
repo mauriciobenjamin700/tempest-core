@@ -91,6 +91,33 @@ print(bar_width("42.5").width)  # 42.5
 print(bar_width("NaN").width)  # 0.0
 ```
 
+## Contrast of a color you did not choose
+
+The theme roles already come with checked contrast. A color from outside (a
+customer's brand, for example) does not: measure it before writing on top of it.
+
+```python
+from tempest_core import Color, contrast_ratio, relative_luminance
+
+brand = Color.from_hex("#f97316")
+white = Color.from_hex("#ffffff")
+black = Color.from_hex("#000000")
+
+print(round(relative_luminance(brand), 3))  # 0.325
+print(round(contrast_ratio(brand, white), 2))  # 2.8
+print(round(contrast_ratio(brand, black), 2))  # 7.49
+
+text = max((white, black), key=lambda color: contrast_ratio(brand, color))
+print(text.to_hex())  # #000000
+```
+
+- `contrast_ratio(a, b)` is the WCAG 2.x ratio, from `1.0` (same color) to `21.0`
+  (black on white). Normal text needs `4.5`; large text and graphics need `3.0`.
+- `relative_luminance(color)` is the luminance behind that number, from `0.0` to
+  `1.0`.
+- Both ignore alpha. For a translucent color, composite it first with
+  `color.overlay(background, color.a)`.
+
 ## Implicit animation
 
 Declare a `Transition` and a property change animates instead of snapping:
@@ -147,6 +174,7 @@ def navbar() -> Widget:
 
 - `Style` is typed and inline; no CSS cascade.
 - `Color.from_hex`, `Edge.all/symmetric`, `Transition` cover the basics.
+- `contrast_ratio` tells whether text is readable on a color from outside.
 - Each renderer translates the same `Style` to its target.
 - Every number is finite: `nan`/`inf` are refused at construction, because
   JSON cannot represent them and one alone takes down a whole patch batch.

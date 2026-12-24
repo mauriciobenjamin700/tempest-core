@@ -6,6 +6,24 @@ versioning.
 
 ## [Unreleased]
 
+### Added
+
+- **`contrast_ratio` e `relative_luminance` são públicos** (#36), exportados da raiz.
+  `contrast_ratio` já existia em `tempest_core.tokens`, mas fora do `__all__`, e a
+  luminância era privada — o `tempest-fastapi-sdk` mantinha a própria cópia da
+  fórmula. As duas implementações deram a mesma luminância em 144 704 cores (grade
+  RGB de passo 5 mais todo `#rgb`) e a mesma razão em 200 000 pares sorteados, com
+  diferença zero. `tests/test_contrast.py` fixa valores da cópia do SDK.
+
+### Fixed
+
+- **`Color.from_hex` recusa o que não é hexadecimal.** Cada canal passava por
+  `int(texto, 16)`, que também aceita sinal, espaço e dígito Unicode: `"#+1+1+1"`,
+  `"# 1 1 1"` e `"#１２３"` viravam cor. Agora levantam o mesmo
+  `ValueError: invalid hex color` de `"#ggg"`, no construtor e na validação do
+  Pydantic. As formas documentadas (`#RGB`, `#RRGGBB`, `#RRGGBBAA`, com ou sem `#`)
+  continuam iguais.
+
 ## [0.23.0] - 2026-10-17
 
 ### Changed

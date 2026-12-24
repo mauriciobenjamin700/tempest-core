@@ -13,6 +13,7 @@ what allows the desktop simulator to stay honest against the device.
 from __future__ import annotations
 
 from enum import IntEnum, StrEnum
+from string import hexdigits
 
 from pydantic import ConfigDict, Field, model_validator
 
@@ -522,6 +523,11 @@ class ComponentState(StrEnum):
     FOCUS = "focus"
 
 
+#: The only characters a hex color is made of. ``int(text, 16)`` alone also takes a
+#: sign, surrounding spaces and any Unicode decimal digit.
+_HEX_DIGITS: frozenset[str] = frozenset(hexdigits)
+
+
 class Color(_CoreModel):
     """An RGBA color.
 
@@ -586,15 +592,12 @@ class Color(_CoreModel):
         text = value.lstrip("#")
         if len(text) == 3:
             text = "".join(ch * 2 for ch in text)
-        if len(text) not in (6, 8):
+        if len(text) not in (6, 8) or not set(text) <= _HEX_DIGITS:
             raise ValueError(f"invalid hex color: {value!r}")
-        try:
-            r = int(text[0:2], 16)
-            g = int(text[2:4], 16)
-            b = int(text[4:6], 16)
-            a = int(text[6:8], 16) / 255 if len(text) == 8 else 1.0
-        except ValueError as exc:
-            raise ValueError(f"invalid hex color: {value!r}") from exc
+        r = int(text[0:2], 16)
+        g = int(text[2:4], 16)
+        b = int(text[4:6], 16)
+        a = int(text[6:8], 16) / 255 if len(text) == 8 else 1.0
         return r, g, b, a
 
     @classmethod

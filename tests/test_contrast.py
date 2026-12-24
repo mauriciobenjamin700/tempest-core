@@ -26,7 +26,7 @@ SDK_LUMINANCES: list[tuple[str, float]] = [
 
 @pytest.mark.parametrize(("color", "expected"), SDK_LUMINANCES)
 def test_luminance_matches_the_sdk_copy(color: str, expected: float) -> None:
-    assert relative_luminance(Color.from_hex(color)) == pytest.approx(expected)
+    assert abs(relative_luminance(Color.from_hex(color)) - expected) < 1e-12
 
 
 def test_no_channel_depends_on_which_cutoff_the_formula_uses() -> None:
@@ -41,7 +41,7 @@ def test_luminance_ignores_alpha() -> None:
 
 def test_contrast_is_symmetric_and_spans_1_to_21() -> None:
     black, white = Color.from_hex("#000"), Color.from_hex("#fff")
-    assert contrast_ratio(black, white) == pytest.approx(21.0)
+    assert round(contrast_ratio(black, white), 9) == 21.0
     assert contrast_ratio(white, black) == contrast_ratio(black, white)
     assert contrast_ratio(white, white) == 1.0
 

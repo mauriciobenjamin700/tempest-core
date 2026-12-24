@@ -54,6 +54,8 @@ __all__ = [
     "default_tokens",
     "tonal_palette_from_seed",
     "color_schemes_from_seed",
+    "contrast_ratio",
+    "relative_luminance",
 ]
 
 #: The thirteen standard Material 3 tone steps of a tonal palette.
@@ -152,8 +154,12 @@ class ColorRole(StrEnum):
     INVERSE_PRIMARY = "inverse_primary"
 
 
-def _relative_luminance(color: Color) -> float:
-    """Compute the WCAG relative luminance of a color.
+def relative_luminance(color: Color) -> float:
+    """Compute the WCAG 2.x relative luminance of a color.
+
+    The channel cut-off is ``0.03928``, the value WCAG 2.x prints. IEC 61966-2-1
+    uses ``0.04045``; no 8-bit channel falls between the two, so both give the same
+    number for every :class:`~tempest_core.style.Color`.
 
     Args:
         color: The color to measure (alpha is ignored — luminance is opaque).
@@ -184,8 +190,8 @@ def contrast_ratio(a: Color, b: Color) -> float:
     Returns:
         The contrast ratio, 1.0 (identical) to 21.0 (black on white).
     """
-    la = _relative_luminance(a)
-    lb = _relative_luminance(b)
+    la = relative_luminance(a)
+    lb = relative_luminance(b)
     lighter = max(la, lb)
     darker = min(la, lb)
     return (lighter + 0.05) / (darker + 0.05)

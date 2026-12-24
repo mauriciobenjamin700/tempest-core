@@ -91,6 +91,32 @@ print(largura_da_barra("42.5").width)  # 42.5
 print(largura_da_barra("NaN").width)  # 0.0
 ```
 
+## Contraste de uma cor que você não escolheu
+
+Os papéis do tema já saem com contraste conferido. Uma cor que vem de fora (a marca
+do cliente, por exemplo) não: meça antes de escrever em cima dela.
+
+```python
+from tempest_core import Color, contrast_ratio, relative_luminance
+
+marca = Color.from_hex("#f97316")
+branco = Color.from_hex("#ffffff")
+preto = Color.from_hex("#000000")
+
+print(round(relative_luminance(marca), 3))  # 0.325
+print(round(contrast_ratio(marca, branco), 2))  # 2.8
+print(round(contrast_ratio(marca, preto), 2))  # 7.49
+
+texto = max((branco, preto), key=lambda cor: contrast_ratio(marca, cor))
+print(texto.to_hex())  # #000000
+```
+
+- `contrast_ratio(a, b)` é a razão do WCAG 2.x, de `1.0` (mesma cor) a `21.0`
+  (preto no branco). Texto normal pede `4.5`; texto grande e elemento gráfico, `3.0`.
+- `relative_luminance(cor)` é a luminância que entra nessa conta, de `0.0` a `1.0`.
+- As duas ignoram o alfa. Para uma cor translúcida, componha antes com
+  `cor.overlay(fundo, cor.a)`.
+
 ## Animação implícita
 
 Declare uma `Transition` e a mudança de propriedades é animada em vez de saltar:
@@ -147,6 +173,7 @@ def barra_de_navegacao() -> Widget:
 
 - `Style` é tipado e inline; sem cascata CSS.
 - `Color.from_hex`, `Edge.all/symmetric`, `Transition` cobrem o dia a dia.
+- `contrast_ratio` diz se um texto é legível sobre uma cor que veio de fora.
 - Cada renderizador traduz o mesmo `Style` para o seu alvo.
 - Todo número é finito: `nan`/`inf` são recusados na construção, porque JSON
   não os representa e um só deles derruba o lote de patches inteiro.

@@ -14,6 +14,14 @@ versioning.
   fórmula. As duas implementações deram a mesma luminância em 144 704 cores (grade
   RGB de passo 5 mais todo `#rgb`) e a mesma razão em 200 000 pares sorteados, com
   diferença zero. `tests/test_contrast.py` fixa valores da cópia do SDK.
+- **`Breadcrumb(unstyled=True)`** (#34) deixa a aparência da trilha para a folha de
+  estilo da página: migalhas, separadores e raiz saem sem `style`. As cores vinham do
+  tema claro como `style` inline, que vence qualquer regra sem `!important`; numa
+  página com modo escuro por `prefers-color-scheme`, a migalha atual ficava em 1,06:1
+  de contraste (medido num browser com o HTML do tempestweb). A semântica não muda
+  (`nav`, `aria-current`, `aria-hidden`), e é por ela, mais uma `class` em `attrs`, que
+  a folha seleciona cada parte. O padrão é `False`, e a árvore padrão saiu idêntica
+  nas 64 combinações comparadas com a 0.23.0.
 
 ### Fixed
 

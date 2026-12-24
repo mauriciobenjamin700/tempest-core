@@ -297,6 +297,7 @@ trilha = Breadcrumb(
 | `separator` | `str` | `"/"` | O texto desenhado entre as migalhas. |
 | `on_select` | `Callable[[int], Any] \| None` | `None` | Handler opcional com o índice da migalha sem `href`; `None` deixa essas presentacionais. |
 | `label` | `str` | `"Breadcrumb"` | O nome acessível do landmark `<nav>` (`aria-label`). |
+| `unstyled` | `bool` | `False` | Não emite `style` na trilha; quem pinta é a folha de estilo da página. |
 | `color_scheme` | `str` | `"primary"` | A família de papéis M3 com que a migalha-link pinta. |
 | `theme` | `Theme` | `Theme()` | O tema cujos tokens fornecem cores e o link. |
 | `media` | `MediaQueryData \| None` | `None` | Snapshot de viewport (paridade; encaminhado). |
@@ -361,8 +362,49 @@ sempre link, e quem navega é o browser.
     inclusive disfarçados (`" javascript:"`, `"java\tscript:"`), que é como o
     browser os lê. A lista fica em `BREADCRUMB_HREF_SCHEMES`.
 
+#### Cores na sua folha de estilo: `unstyled`
+
+As cores da trilha saem do `theme` e chegam à web como `style` inline, que vence
+qualquer regra sem `!important`. Numa página cujo modo escuro mora em
+`prefers-color-scheme`, a migalha atual continua com a cor do tema claro: medido
+num browser, `rgb(25, 25, 26)` sobre um fundo `#141218`, contraste de 1,06:1.
+
+Com `unstyled=True`, nenhuma migalha nem separador leva `style`, e quem pinta é a
+sua folha. Dê uma classe à raiz por `attrs`:
+
+```python
+from tempest_core import Breadcrumb, BreadcrumbItem
+
+trilha = Breadcrumb(
+    items=[BreadcrumbItem(label="bucket", href="/b"), "fotos"],
+    unstyled=True,
+    attrs={"class": "crumbs"},
+)
+```
+
+O HTML já traz por onde selecionar cada parte:
+
+```css
+.crumbs { gap: 8px; align-items: center; color: var(--muted); }
+.crumbs a { color: var(--link); }
+.crumbs [aria-current] { color: var(--fg); font-weight: 700; }
+```
+
+- O separador é `.crumbs [aria-hidden]`, e a migalha tocável (`on_select`) é
+  `.crumbs button`.
+- O tempestweb ainda escreve `display: flex; flex-direction: row` na raiz, porque
+  ela é um `Row`.
+- `color_scheme` e `theme` não têm efeito nesse modo. Um `style=` seu continua
+  valendo na raiz.
+
+!!! warning "Só para tela que tem folha de estilo"
+    A mesma árvore vai para todo renderizador. No nativo (tempestroid) não há folha,
+    e uma trilha `unstyled` chega lá sem cor nem tamanho de texto. Em tela que roda
+    nos dois, deixe o padrão.
+
 **Recap** 🚀: `BreadcrumbItem(label, href)` para link real, `str` + `on_select`
-para toque; `nav` + `aria-current` + separador escondido vêm de graça.
+para toque; `nav` + `aria-current` + separador escondido vêm de graça; `unstyled`
+deixa as cores para a sua folha de estilo.
 
 ## Menu lateral
 

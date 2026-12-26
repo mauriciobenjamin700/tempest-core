@@ -1,0 +1,45 @@
+# tempestroid
+
+> tempest-core: the renderer-agnostic UI core shared across the tempest stack — a typed, frozen Pydantic widget/style IR, a pure build/diff reconciler, the Material 3 design-token + Chakra-style variant system (resolve_variant and its field/selection/slider/surface/badge/alert siblings), and coalesced App state. No platform-coupled code; the only hard dependency is pydantic.
+
+This file follows the llmstxt.org convention. For the full project inlined as one Markdown stream, fetch [https://mauriciobenjamin700.github.io/tempest-core/llms-full.txt](https://mauriciobenjamin700.github.io/tempest-core/llms-full.txt). The documentation is bilingual — Portuguese (default) here and English under [https://mauriciobenjamin700.github.io/tempest-core/en/](https://mauriciobenjamin700.github.io/tempest-core/en/).
+
+## Start here
+
+- [tempest-core](https://mauriciobenjamin700.github.io/tempest-core/): [tempestroid](https://github.com/mauriciobenjamin700/tempestroid) (renderizadores
+- [Instalação](https://mauriciobenjamin700.github.io/tempest-core/installation/): pip install tempest-core
+
+## User guide
+
+- [Tutorial — build & diff](https://mauriciobenjamin700.github.io/tempest-core/tutorial/): O coração do tempest-core são duas funções: build transforma um widget numa
+- [2. Estilo](https://mauriciobenjamin700.github.io/tempest-core/tutorial/style/): O estilo é inline e tipado — sem folhas de estilo, sem cascata, sem
+- [1. Estado e rebuilds](https://mauriciobenjamin700.github.io/tempest-core/tutorial/state/): Uma UI viva = estado + uma função do estado para a árvore. O App segura o
+- [3. Design system (variantes → Material 3)](https://mauriciobenjamin700.github.io/tempest-core/tutorial/design-system/): O tempest-core traz um design system com ergonomia de API do Chakra
+- [5. Idioma e tempo relativo](https://mauriciobenjamin700.github.io/tempest-core/tutorial/i18n/): Toda tela de lista mostra quando algo aconteceu: "há 3 minutos", "ontem", "em 2
+
+## Reference
+
+- [Referência da API](https://mauriciobenjamin700.github.io/tempest-core/reference/): Os símbolos públicos do tempest_core, gerados a partir das docstrings.
+
+## Optional
+
+- [Animação e gestos](https://mauriciobenjamin700.github.io/tempest-core/gallery/animation-gestures/): Esta página cobre as duas famílias de widgets que dão vida e tato à sua UI no
+- [Formulários BR & seletores de mídia](https://mauriciobenjamin700.github.io/tempest-core/gallery/br-forms-pickers/): Formulário de cadastro no Brasil é sempre o mesmo enredo: e-mail, senha,
+- [Botões](https://mauriciobenjamin700.github.io/tempest-core/gallery/buttons/): Os botões são a afordância tapável mais básica do tempest-core. Há dois:
+- [Gráficos](https://mauriciobenjamin700.github.io/tempest-core/gallery/charts/): Cinco gráficos, uma paleta e uma escala. LineChart, BarChart,
+- [Datas & disclosure](https://mauriciobenjamin700.github.io/tempest-core/gallery/dates-disclosure/): Esta página junta duas famílias pequenas mas muito usadas do tempest-core:
+- [Eventos & handlers](https://mauriciobenjamin700.github.io/tempest-core/gallery/events/): Todo widget interativo do tempest-core tem dois lados. O prop de handler que
+- [Feedback](https://mauriciobenjamin700.github.io/tempest-core/gallery/feedback/): A camada de Feedback (Trilho H4) são as superfícies de status inline — nada
+- [Formulários](https://mauriciobenjamin700.github.io/tempest-core/gallery/forms/): Formulários no tempest-core são declarativos e validados na fronteira: você
+- [Indicadores & listas](https://mauriciobenjamin700.github.io/tempest-core/gallery/indicators-lists/): Esta categoria reúne dois grupos de widgets de feedback e de dados. Os
+- [Inputs](https://mauriciobenjamin700.github.io/tempest-core/gallery/inputs/): Os inputs são as folhas que carregam valor da IR: campos de texto, controles
+- [Layout & estrutura](https://mauriciobenjamin700.github.io/tempest-core/gallery/layout/): Os widgets de layout são o esqueleto de uma tela no tempest-core: eles não
+- [Mídia & Canvas](https://mauriciobenjamin700.github.io/tempest-core/gallery/media/): Depois das folhas simples de texto e botão, esta é a superfície rica do
+- [Navegação](https://mauriciobenjamin700.github.io/tempest-core/gallery/navigation/): A navegação no tempest-core se divide em duas famílias. Os componentes
+- [Overlays](https://mauriciobenjamin700.github.io/tempest-core/gallery/overlays/): Os overlays são as superfícies que flutuam acima da árvore da tela:
+- [Pesquisa](https://mauriciobenjamin700.github.io/tempest-core/gallery/research/): O kit de pesquisa / ciência de dados é a camada que um pesquisador acadêmico
+- [Seleção](https://mauriciobenjamin700.github.io/tempest-core/gallery/selection/): Os componentes de seleção deixam a pessoa escolher um valor: um segmento,
+- [Superfícies & cards](https://mauriciobenjamin700.github.io/tempest-core/gallery/surfaces-cards/): As superfícies são as caixas temáticas sobre as quais todo o resto do
+- [Tabelas](https://mauriciobenjamin700.github.io/tempest-core/gallery/tables/): As tabelas exibem dados em linhas por colunas. Há duas, e elas resolvem
+- [Texto](https://mauriciobenjamin700.github.io/tempest-core/gallery/text/): O texto é o átomo da interface: quase toda tela tem um rótulo, um título ou
+- [4. Chaves e identidade](https://mauriciobenjamin700.github.io/tempest-core/tutorial/keys/): Toda interação chega no core como chave + evento: o renderizador diz “o nó

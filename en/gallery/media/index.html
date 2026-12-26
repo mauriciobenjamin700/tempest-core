@@ -1,0 +1,2577 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="O core de UI agnóstico de renderizador — IR, reconciliador, estado, estilo e widgets — compartilhado pelo tempestroid e pelo tempestweb.">
+      
+      
+        <meta name="author" content="Mauricio Benjamin">
+      
+      
+        <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-core/en/gallery/media/">
+      
+      
+        <link rel="prev" href="../selection/">
+      
+      
+        <link rel="next" href="../indicators-lists/">
+      
+      
+        
+          <link rel="alternate" href="../../../gallery/media/" hreflang="pt">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Media & Canvas - tempest-core</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#media-canvas" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="tempest-core" class="md-header__button md-logo" aria-label="tempest-core" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tempest-core
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Media & Canvas
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../gallery/media/" hreflang="pt" class="md-select__link">
+              Português (Brasil)
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English (US)
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mauriciobenjamin700/tempest-core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="tempest-core" class="md-nav__button md-logo" aria-label="tempest-core" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tempest-core
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mauriciobenjamin700/tempest-core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial — build & diff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. State and rebuilds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/style/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Styling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/design-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Design system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Keys and identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/i18n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Language and relative time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component gallery
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Component gallery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../buttons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buttons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout & structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media & Canvas
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media & Canvas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#image-icons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Image &amp; icons
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Image &amp; icons">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imagefit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ImageFit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#icon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Icon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#svg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Svg
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canvas-drawing-vocabulary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canvas &amp; drawing vocabulary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Canvas &amp; drawing vocabulary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canvas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path-construction-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path-construction commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paint-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paint commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-device-media-surfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced &amp; device-media surfaces
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced &amp; device-media surfaces">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#videoplayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VideoPlayer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebView
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#camerapreview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CameraPreview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qrscanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QrScanner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MapView
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#effects-blur-backdropfilter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effects: Blur, BackdropFilter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clipping-clipshape-clippath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clipping: ClipShape, ClipPath
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recap
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indicators-lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators & lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation-gestures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation & gestures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surfaces-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surfaces & cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dates-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates & disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br-forms-pickers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BR forms & pickers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../charts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Charts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events & handlers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#image-icons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Image &amp; icons
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Image &amp; icons">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#imagefit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ImageFit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#icon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Icon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#svg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Svg
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canvas-drawing-vocabulary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canvas &amp; drawing vocabulary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Canvas &amp; drawing vocabulary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#canvas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canvas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path-construction-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Path-construction commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paint-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paint commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#advanced-device-media-surfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advanced &amp; device-media surfaces
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Advanced &amp; device-media surfaces">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#videoplayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VideoPlayer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebView
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#camerapreview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CameraPreview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qrscanner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        QrScanner
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MapView
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#effects-blur-backdropfilter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effects: Blur, BackdropFilter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clipping-clipshape-clippath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clipping: ClipShape, ClipPath
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recap
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="media-canvas">Media &amp; Canvas<a class="headerlink" href="#media-canvas" title="Permanent link">&para;</a></h1>
+<p>After the simple text and button leaves, this is the <strong>rich</strong> surface of
+<code>tempest-core</code>: bitmaps and icons, a <strong>retained-mode <code>Canvas</code></strong> (a serializable
+list of draw commands), video/web/SVG embeds, live camera and QR scanning, an
+embedded map, and the visual-effect wrappers
+(<code>Blur</code> / <code>BackdropFilter</code> / <code>ClipPath</code>). 🎨</p>
+<p>Everything here follows the same rule as the rest of the IR: <strong>JSON-serializable
+values only</strong>. Colors in <code>Canvas</code> commands are <code>[r, g, b, a]</code> lists of floats in
+<code>[0, 1]</code> — never tuples, never <code>Color</code> objects — so the same list reaches both
+leaf renderers (Qt via <code>QPainter</code>; Compose via <code>drawIntoCanvas</code>) untranslated.</p>
+<div class="admonition info">
+<p class="admonition-title">What you'll learn here</p>
+<ul>
+<li>The <strong>image and icon</strong> leaves (<code>Image</code>, <code>Icon</code>, <code>Svg</code>) and the <code>ImageFit</code>
+  enum that decides how content scales inside its box.</li>
+<li>How the <strong><code>Canvas</code> is a declarative drawing model</strong>: a <em>command list</em>
+  (<code>MoveTo</code>, <code>LineTo</code>, <code>FillCmd</code>, …) the renderers replay each paint.</li>
+<li>The <strong>advanced and device-media surfaces</strong>: video, web view, camera, QR
+  scanner, map — and the effect wrappers (<code>Blur</code>, <code>BackdropFilter</code>,
+  <code>ClipPath</code>).</li>
+</ul>
+</div>
+<h2 id="image-icons">Image &amp; icons<a class="headerlink" href="#image-icons" title="Permanent link">&para;</a></h2>
+<p>The visual baseline: get a pixel or a vector onto the screen and say <strong>how it
+scales</strong> inside its box. Three leaves (<code>Image</code>, <code>Icon</code>, <code>Svg</code>) and one shared enum
+(<code>ImageFit</code>).</p>
+<h3 id="imagefit"><code>ImageFit</code><a class="headerlink" href="#imagefit" title="Permanent link">&para;</a></h3>
+<p>The scaling vocabulary, borrowed from CSS <code>object-fit</code>. It shows up on <code>Image.fit</code>
+and <code>Svg.fit</code>, and decides what happens when the content's aspect ratio doesn't
+match the box's.</p>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Value</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONTAIN</code></td>
+<td><code>"contain"</code></td>
+<td>Scale preserving the aspect ratio until the image fits <strong>entirely</strong> in the box. The whole image is visible; empty space (letterboxing) may remain on the unfilled axis.</td>
+</tr>
+<tr>
+<td><code>COVER</code></td>
+<td><code>"cover"</code></td>
+<td>Scale preserving the aspect ratio until it <strong>covers</strong> the whole box. No empty space; whatever overflows the longer axis is cropped.</td>
+</tr>
+<tr>
+<td><code>FILL</code></td>
+<td><code>"fill"</code></td>
+<td>Stretch to the box's exact width and height, <strong>ignoring</strong> the aspect ratio. Nothing is cropped, but the image may look distorted.</td>
+</tr>
+<tr>
+<td><code>NONE</code></td>
+<td><code>"none"</code></td>
+<td>Do not scale; render at the intrinsic pixel size. Larger than the box → clipped; smaller → centered with surrounding space.</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImageFit</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">ImageFit</span><span class="o">.</span><span class="n">CONTAIN</span>  <span class="c1"># fits entirely, may leave space</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">ImageFit</span><span class="o">.</span><span class="n">COVER</span>  <span class="c1"># covers everything, may crop</span>
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title"><code>CONTAIN</code> vs. <code>COVER</code></p>
+<p>The choice is almost always between these two: <code>CONTAIN</code> when <strong>no pixel may
+disappear</strong> (a logo, a diagram) and <code>COVER</code> when the box <strong>must not have a
+hole</strong> (a banner, a background avatar). <code>FILL</code> distorts and <code>NONE</code> ignores the
+box — reach for them only when that's exactly what you want.</p>
+</div>
+<h3 id="image"><code>Image</code><a class="headerlink" href="#image" title="Permanent link">&para;</a></h3>
+<p>A bitmap loaded from a URL or a bundled asset. In the minimal case, only <code>src</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">ImageFit</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">cover</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">src</span><span class="o">=</span><span class="s2">&quot;https://picsum.photos/800/600&quot;</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">fit</span><span class="o">=</span><span class="n">ImageFit</span><span class="o">.</span><span class="n">COVER</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">alt</span><span class="o">=</span><span class="s2">&quot;Article cover photo&quot;</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td><code>str</code></td>
+<td><em>(required)</em></td>
+<td>The image source — an <code>http(s)</code> URL or a bundled asset path.</td>
+</tr>
+<tr>
+<td><code>fit</code></td>
+<td><code>ImageFit</code></td>
+<td><code>CONTAIN</code></td>
+<td>How the image scales within its box.</td>
+</tr>
+<tr>
+<td><code>alt</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>Alternative text shown if the image cannot be loaded.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title"><code>alt</code> is accessibility, not decoration</p>
+<p><code>alt</code> becomes the alternative text (the HTML <code>alt</code> equivalent): it shows if the
+image fails and is what screen readers announce. Fill it in whenever the image
+carries information.</p>
+</div>
+<h3 id="icon"><code>Icon</code><a class="headerlink" href="#icon" title="Permanent link">&para;</a></h3>
+<p>A vector icon. <code>name</code> may be one of the framework's <strong>curated</strong> names (e.g.
+<code>"search"</code>, <code>"home"</code>) — in which case the renderer strokes the built-in
+single-path geometry — or an arbitrary platform icon identifier; when neither
+resolves, the renderer falls back to showing the name itself.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Icon</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">magnifier</span> <span class="o">=</span> <span class="n">Icon</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;search&quot;</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mf">20.0</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">house</span> <span class="o">=</span> <span class="n">Icon</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;home&quot;</span><span class="p">)</span>  <span class="c1"># renderer default size</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td><em>(required)</em></td>
+<td>The icon identifier — a curated value (or its string) or a platform name.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>float \| None</code></td>
+<td><code>None</code></td>
+<td>The icon's edge length in logical pixels, or <code>None</code> for the renderer default.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="svg"><code>Svg</code><a class="headerlink" href="#svg" title="Permanent link">&para;</a></h3>
+<p>A scalable vector graphic loaded from a URL or asset. Unlike <code>Icon</code> (a single path
+geometry), <code>Svg</code> renders a whole SVG document, and reuses the same <code>ImageFit</code> as
+<code>Image</code> to scale:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Svg</span><span class="p">,</span> <span class="n">ImageFit</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">logo</span> <span class="o">=</span> <span class="n">Svg</span><span class="p">(</span><span class="n">src</span><span class="o">=</span><span class="s2">&quot;assets/logo.svg&quot;</span><span class="p">,</span> <span class="n">fit</span><span class="o">=</span><span class="n">ImageFit</span><span class="o">.</span><span class="n">CONTAIN</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td><code>str</code></td>
+<td><em>(required)</em></td>
+<td>The SVG source — an <code>http(s)</code> URL or an asset path.</td>
+</tr>
+<tr>
+<td><code>fit</code></td>
+<td><code>ImageFit</code></td>
+<td><code>CONTAIN</code></td>
+<td>How the vector scales within its box.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="canvas-drawing-vocabulary">Canvas &amp; drawing vocabulary<a class="headerlink" href="#canvas-drawing-vocabulary" title="Permanent link">&para;</a></h2>
+<p><code>Canvas</code> doesn't draw through imperative calls — it <strong>interprets a command list</strong>.
+That list <em>is</em> the drawing IR: a serializable, value-diffable sequence of
+<code>DrawCommand</code> that both leaf renderers replay each paint. You build the scene as
+data; the reconciler diffs the list by value and emits a single <code>Update</code> with the
+new list when something changes.</p>
+<p>A <code>DrawCommand</code> is a <strong>discriminated union</strong> (on the <code>kind</code> field) of nine frozen
+value models. Think of them as a small drawing vocabulary, with two groups:</p>
+<ul>
+<li><strong>Path construction</strong> — accumulate geometry into the active path: <code>MoveTo</code>,
+  <code>LineTo</code>, <code>ArcTo</code>, <code>Close</code>, <code>DrawRect</code>, <code>DrawOval</code>.</li>
+<li><strong>Painting</strong> — consume the active path (and reset it): <code>FillCmd</code>, <code>StrokeCmd</code>.
+  Plus <code>DrawText</code>, which paints text directly at a point.</li>
+</ul>
+<p>The core idea: <strong>one shape = geometry + paint</strong>. A line is
+<code>MoveTo</code> + <code>LineTo</code> + <code>StrokeCmd</code>. A filled bar is <code>DrawRect</code> + <code>FillCmd</code>. You
+first describe <em>where</em>, then say <em>how to paint</em>.</p>
+<h3 id="canvas"><code>Canvas</code><a class="headerlink" href="#canvas" title="Permanent link">&para;</a></h3>
+<p>The retained-mode surface that interprets the list.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">Canvas</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">MoveTo</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">LineTo</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">StrokeCmd</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">DrawRect</span><span class="p">,</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">FillCmd</span><span class="p">,</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">)</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="n">chart</span> <span class="o">=</span> <span class="n">Canvas</span><span class="p">(</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="n">width</span><span class="o">=</span><span class="mf">200.0</span><span class="p">,</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="n">height</span><span class="o">=</span><span class="mf">120.0</span><span class="p">,</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="n">commands</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="c1"># A line: move the point, trace to the next, then stroke.</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>        <span class="n">MoveTo</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">100.0</span><span class="p">),</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>        <span class="n">LineTo</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">200.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">20.0</span><span class="p">),</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>        <span class="n">StrokeCmd</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mf">2.0</span><span class="p">),</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>        <span class="c1"># A bar: describe the rectangle, then fill.</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>        <span class="n">DrawRect</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">60.0</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">40.0</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">60.0</span><span class="p">),</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>        <span class="n">FillCmd</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]),</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>    <span class="p">],</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>commands</code></td>
+<td><code>list[DrawCommand]</code></td>
+<td><code>[]</code></td>
+<td>The ordered draw commands replayed each paint.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>float \| None</code></td>
+<td><code>None</code></td>
+<td>Optional fixed canvas width, in logical pixels.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float \| None</code></td>
+<td><code>None</code></td>
+<td>Optional fixed canvas height, in logical pixels.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Order is the semantics</p>
+<p>Commands run <strong>in order</strong>, like layers of paint: a paint command
+(<code>FillCmd</code> / <code>StrokeCmd</code>) consumes everything accumulated into the path <em>so
+far</em> and <strong>resets</strong> it. So each painted shape is a <code>geometry… → paint</code> block,
+and the next shape starts fresh.</p>
+</div>
+<h3 id="path-construction-commands">Path-construction commands<a class="headerlink" href="#path-construction-commands" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th><code>kind</code></th>
+<th>Fields (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MoveTo</code></td>
+<td><code>"move_to"</code></td>
+<td><code>x</code>, <code>y</code></td>
+<td>Move the current point of the path <strong>without drawing</strong>.</td>
+</tr>
+<tr>
+<td><code>LineTo</code></td>
+<td><code>"line_to"</code></td>
+<td><code>x</code>, <code>y</code></td>
+<td>Add a straight line from the current point to <code>(x, y)</code>.</td>
+</tr>
+<tr>
+<td><code>ArcTo</code></td>
+<td><code>"arc_to"</code></td>
+<td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code>, <code>start_angle</code>, <code>sweep_angle</code></td>
+<td>Add an elliptical arc within box <code>(x, y, width, height)</code>; angles in <strong>degrees</strong>.</td>
+</tr>
+<tr>
+<td><code>Close</code></td>
+<td><code>"close"</code></td>
+<td>—</td>
+<td>Close the active subpath back to its start point.</td>
+</tr>
+<tr>
+<td><code>DrawRect</code></td>
+<td><code>"draw_rect"</code></td>
+<td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td>
+<td>Add a rectangle to the active path.</td>
+</tr>
+<tr>
+<td><code>DrawOval</code></td>
+<td><code>"draw_oval"</code></td>
+<td><code>x</code>, <code>y</code>, <code>width</code>, <code>height</code></td>
+<td>Add an ellipse (oval) within box <code>(x, y, width, height)</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MoveTo</span><span class="p">,</span> <span class="n">LineTo</span><span class="p">,</span> <span class="n">ArcTo</span><span class="p">,</span> <span class="n">Close</span><span class="p">,</span> <span class="n">DrawRect</span><span class="p">,</span> <span class="n">DrawOval</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">MoveTo</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">LineTo</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">90.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">10.0</span><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">ArcTo</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">100.0</span><span class="p">,</span> <span class="n">start_angle</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">sweep_angle</span><span class="o">=</span><span class="mf">90.0</span><span class="p">)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">Close</span><span class="p">()</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">DrawRect</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">30.0</span><span class="p">)</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">DrawOval</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mf">50.0</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">50.0</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title"><code>DrawRect</code> / <code>DrawOval</code> accumulate geometry, they don't paint</p>
+<p>Despite the <code>Draw</code> prefix, these two only <strong>add the shape to the active
+path</strong> — nothing appears until a later <code>FillCmd</code> or <code>StrokeCmd</code>. <code>DrawText</code> is
+the exception: it paints immediately.</p>
+</div>
+<h3 id="paint-commands">Paint commands<a class="headerlink" href="#paint-commands" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th><code>kind</code></th>
+<th>Fields (default)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FillCmd</code></td>
+<td><code>"fill"</code></td>
+<td><code>color</code></td>
+<td>Fill the active path with a solid color and reset the path.</td>
+</tr>
+<tr>
+<td><code>StrokeCmd</code></td>
+<td><code>"stroke"</code></td>
+<td><code>color</code>, <code>width</code> (<code>1.0</code>)</td>
+<td>Stroke the active path's outline and reset the path.</td>
+</tr>
+<tr>
+<td><code>DrawText</code></td>
+<td><code>"draw_text"</code></td>
+<td><code>text</code>, <code>x</code>, <code>y</code>, <code>size</code> (<code>14.0</code>), <code>color</code> (<code>[0,0,0,1]</code>)</td>
+<td>Draw a run of text at the baseline anchor <code>(x, y)</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">FillCmd</span><span class="p">,</span> <span class="n">StrokeCmd</span><span class="p">,</span> <span class="n">DrawText</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">FillCmd</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">StrokeCmd</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mf">3.0</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">DrawText</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="s2">&quot;42&quot;</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">24.0</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mf">16.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Color is always an <code>[r, g, b, a]</code> list of floats in <code>[0, 1]</code></p>
+<p>Every color-bearing command (<code>FillCmd</code>, <code>StrokeCmd</code>, <code>DrawText</code>) uses a
+<strong>list</strong> of four normalized floats — never a tuple, never <code>0–255</code>, never a
+<code>Color</code> object. That's what keeps the command directly JSON-serializable via
+<code>model_dump()</code>. Pure opaque red is <code>[1.0, 0.0, 0.0, 1.0]</code>.</p>
+</div>
+<h2 id="advanced-device-media-surfaces">Advanced &amp; device-media surfaces<a class="headerlink" href="#advanced-device-media-surfaces" title="Permanent link">&para;</a></h2>
+<p>Here the leaf delegates to a real platform capability: a video decoder, a web
+engine, the camera, the map. The core still never touches pixels — it only
+describes <em>what</em> to embed and <em>how</em> to react to the events the platform emits.</p>
+<h3 id="videoplayer"><code>VideoPlayer</code><a class="headerlink" href="#videoplayer" title="Permanent link">&para;</a></h3>
+<p>An embedded video player.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">VideoPlayer</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">clip</span> <span class="o">=</span> <span class="n">VideoPlayer</span><span class="p">(</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">src</span><span class="o">=</span><span class="s2">&quot;https://cdn.example.com/intro.mp4&quot;</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">autoplay</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">loop</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">muted</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># silent autoplay — the common mobile/web policy</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">controls</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td><code>str</code></td>
+<td><em>(required)</em></td>
+<td>The video source — an <code>http(s)</code> URL or an asset path.</td>
+</tr>
+<tr>
+<td><code>autoplay</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Whether playback starts automatically when mounted.</td>
+</tr>
+<tr>
+<td><code>loop</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Whether playback restarts when it reaches the end.</td>
+</tr>
+<tr>
+<td><code>controls</code></td>
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>Whether the platform transport controls are shown.</td>
+</tr>
+<tr>
+<td><code>muted</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Whether the audio track starts muted.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="webview"><code>WebView</code><a class="headerlink" href="#webview" title="Permanent link">&para;</a></h3>
+<p>An embedded web view rendering a remote page.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">WebView</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">docs</span> <span class="o">=</span> <span class="n">WebView</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">&quot;https://example.com/help&quot;</span><span class="p">,</span> <span class="n">javascript_enabled</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>str</code></td>
+<td><em>(required)</em></td>
+<td>The page URL to load.</td>
+</tr>
+<tr>
+<td><code>javascript_enabled</code></td>
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>Whether JavaScript execution is allowed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="camerapreview"><code>CameraPreview</code><a class="headerlink" href="#camerapreview" title="Permanent link">&para;</a></h3>
+<p>A live camera preview surface that <strong>optionally streams frames</strong> to the app.
+Without <code>on_frame</code> it's just a preview. With <code>on_frame</code>, the device attaches an
+<code>ImageAnalysis</code> stage (keeping only the latest frame) and invokes the handler with
+a <code>CameraFrameEvent</code> at most every <code>frame_interval_ms</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">CameraPreview</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">on_frame</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="c1"># rebuild the array with tempestroid.vision.frame_array and run inference</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="o">...</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="n">camera</span> <span class="o">=</span> <span class="n">CameraPreview</span><span class="p">(</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="n">facing</span><span class="o">=</span><span class="s2">&quot;back&quot;</span><span class="p">,</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="n">on_frame</span><span class="o">=</span><span class="n">on_frame</span><span class="p">,</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="n">frame_interval_ms</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>facing</code></td>
+<td><code>str</code></td>
+<td><code>"back"</code></td>
+<td>Which camera to use (<code>"front"</code> or <code>"back"</code>).</td>
+</tr>
+<tr>
+<td><code>on_frame</code></td>
+<td><code>EventHandler \| None</code></td>
+<td><code>None</code></td>
+<td>Handler invoked with a <code>CameraFrameEvent</code> per (throttled) frame; sync or <code>async</code>.</td>
+</tr>
+<tr>
+<td><code>frame_interval_ms</code></td>
+<td><code>int</code></td>
+<td><code>300</code></td>
+<td>Minimum gap between emitted frames, in ms (ignored when <code>on_frame</code> is unset).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">The throttle exists because inference is slower than the camera</p>
+<p>The camera delivers dozens of frames per second; an on-device model takes far
+longer than that per frame. <code>frame_interval_ms</code> decouples the two — keeping
+only the latest frame — so you don't pile up work that never catches the feed.</p>
+</div>
+<h3 id="qrscanner"><code>QrScanner</code><a class="headerlink" href="#qrscanner" title="Permanent link">&para;</a></h3>
+<p>A live camera surface that scans QR/barcodes and reports each result.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">QrScanner</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">on_scan</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;scanned code:&quot;</span><span class="p">,</span> <span class="n">event</span><span class="p">)</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">scanner</span> <span class="o">=</span> <span class="n">QrScanner</span><span class="p">(</span><span class="n">on_scan</span><span class="o">=</span><span class="n">on_scan</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on_scan</code></td>
+<td><code>EventHandler \| None</code></td>
+<td><code>None</code></td>
+<td>Handler invoked with a <code>QrScanEvent</code> for each decoded code; sync or <code>async</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mapview"><code>MapView</code><a class="headerlink" href="#mapview" title="Permanent link">&para;</a></h3>
+<p>An embedded map centered on a coordinate, with optional markers.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MapView</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">map_view</span> <span class="o">=</span> <span class="n">MapView</span><span class="p">(</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">latitude</span><span class="o">=-</span><span class="mf">23.5505</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">longitude</span><span class="o">=-</span><span class="mf">46.6333</span><span class="p">,</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">zoom</span><span class="o">=</span><span class="mf">14.0</span><span class="p">,</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="n">markers</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>        <span class="p">{</span><span class="s2">&quot;lat&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mf">23.5505</span><span class="p">,</span> <span class="s2">&quot;lng&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mf">46.6333</span><span class="p">,</span> <span class="s2">&quot;title&quot;</span><span class="p">:</span> <span class="s2">&quot;São Paulo&quot;</span><span class="p">},</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    <span class="p">],</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>latitude</code></td>
+<td><code>float</code></td>
+<td><code>0.0</code></td>
+<td>The map center latitude, in degrees.</td>
+</tr>
+<tr>
+<td><code>longitude</code></td>
+<td><code>float</code></td>
+<td><code>0.0</code></td>
+<td>The map center longitude, in degrees.</td>
+</tr>
+<tr>
+<td><code>zoom</code></td>
+<td><code>float</code></td>
+<td><code>12.0</code></td>
+<td>The map zoom level.</td>
+</tr>
+<tr>
+<td><code>markers</code></td>
+<td><code>list[dict[str, Any]]</code></td>
+<td><code>[]</code></td>
+<td>JSON-serializable marker descriptors (each a dict, e.g. <code>{"lat": …, "lng": …, "title": …}</code>); the list crosses the boundary as-is.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Markers are plain dicts, not widgets</p>
+<p>Each marker is a JSON-serializable <code>dict</code> the native renderer interprets — the
+exact shape (<code>lat</code> / <code>lng</code> / <code>title</code> …) is a data contract, not a widget
+subtree.</p>
+</div>
+<h3 id="effects-blur-backdropfilter">Effects: <code>Blur</code>, <code>BackdropFilter</code><a class="headerlink" href="#effects-blur-backdropfilter" title="Permanent link">&para;</a></h3>
+<p>Two wrappers that blur — the difference is <strong>what</strong>. <code>Blur</code> blurs its own child;
+<code>BackdropFilter</code> blurs the <strong>layers behind</strong> the child (a semantic alias, for
+frosted glass over content). Both share the same fields.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Blur</span><span class="p">,</span> <span class="n">BackdropFilter</span><span class="p">,</span> <span class="n">Image</span><span class="p">,</span> <span class="n">Text</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">frosted</span> <span class="o">=</span> <span class="n">Blur</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span> <span class="n">child</span><span class="o">=</span><span class="n">Image</span><span class="p">(</span><span class="n">src</span><span class="o">=</span><span class="s2">&quot;assets/photo.jpg&quot;</span><span class="p">))</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">glass</span> <span class="o">=</span> <span class="n">BackdropFilter</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mf">16.0</span><span class="p">,</span> <span class="n">child</span><span class="o">=</span><span class="n">Text</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="s2">&quot;Overlaid&quot;</span><span class="p">))</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>radius</code></td>
+<td><code>float</code></td>
+<td><code>8.0</code></td>
+<td>The blur radius, in logical pixels.</td>
+</tr>
+<tr>
+<td><code>child</code></td>
+<td><code>Widget \| None</code></td>
+<td><code>None</code></td>
+<td>The optional wrapped widget.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title"><code>Blur</code> vs. <code>BackdropFilter</code></p>
+<p>Same mechanics, different targets: use <code>Blur</code> to blur <strong>the child's content</strong> (a
+censored photo, a placeholder) and <code>BackdropFilter</code> to blur <strong>what's behind</strong>
+the child (a translucent bar over the page).</p>
+</div>
+<h3 id="clipping-clipshape-clippath">Clipping: <code>ClipShape</code>, <code>ClipPath</code><a class="headerlink" href="#clipping-clipshape-clippath" title="Permanent link">&para;</a></h3>
+<p><code>ClipPath</code> clips its child to a predefined shape, picked by the <code>ClipShape</code> enum.</p>
+<table>
+<thead>
+<tr>
+<th><code>ClipShape</code></th>
+<th>Value</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CIRCLE</code></td>
+<td><code>"circle"</code></td>
+<td>Clip to a <strong>circle</strong> inscribed in the box (uses the shorter side as diameter on a non-square box). Great for avatars.</td>
+</tr>
+<tr>
+<td><code>ROUNDED_RECT</code></td>
+<td><code>"rounded_rect"</code></td>
+<td>Clip to a rounded-corner rectangle, using <code>radius</code> as the corner radius. Radius <code>0</code> ≈ a plain rectangle.</td>
+</tr>
+<tr>
+<td><code>OVAL</code></td>
+<td><code>"oval"</code></td>
+<td>Clip to an <strong>ellipse</strong> filling the box's full width and height (it stretches; a non-square box yields an oval, not a circle).</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClipPath</span><span class="p">,</span> <span class="n">ClipShape</span><span class="p">,</span> <span class="n">Image</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">avatar</span> <span class="o">=</span> <span class="n">ClipPath</span><span class="p">(</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">shape</span><span class="o">=</span><span class="n">ClipShape</span><span class="o">.</span><span class="n">CIRCLE</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">child</span><span class="o">=</span><span class="n">Image</span><span class="p">(</span><span class="n">src</span><span class="o">=</span><span class="s2">&quot;assets/profile.jpg&quot;</span><span class="p">),</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="p">)</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="n">card</span> <span class="o">=</span> <span class="n">ClipPath</span><span class="p">(</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="n">shape</span><span class="o">=</span><span class="n">ClipShape</span><span class="o">.</span><span class="n">ROUNDED_RECT</span><span class="p">,</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>    <span class="n">radius</span><span class="o">=</span><span class="mf">16.0</span><span class="p">,</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="n">child</span><span class="o">=</span><span class="n">Image</span><span class="p">(</span><span class="n">src</span><span class="o">=</span><span class="s2">&quot;assets/banner.jpg&quot;</span><span class="p">),</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shape</code></td>
+<td><code>ClipShape</code></td>
+<td><code>ROUNDED_RECT</code></td>
+<td>The clipping shape.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td><code>float</code></td>
+<td><code>8.0</code></td>
+<td>The corner radius for <code>ROUNDED_RECT</code>, in logical pixels.</td>
+</tr>
+<tr>
+<td><code>child</code></td>
+<td><code>Widget \| None</code></td>
+<td><code>None</code></td>
+<td>The optional wrapped widget.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title"><code>CIRCLE</code> vs. <code>OVAL</code> on a non-square box</p>
+<p>Both become a circle when the box is square. On a rectangular box, <code>CIRCLE</code>
+uses the <strong>shorter side</strong> (stays round, centered) and <code>OVAL</code> <strong>stretches</strong> to
+fill both axes (becomes oval). <code>radius</code> only has an effect on <code>ROUNDED_RECT</code>.</p>
+</div>
+<h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Image &amp; icons</strong>: <code>Image</code> (bitmap), <code>Icon</code> (vector path) and <code>Svg</code> (vector
+  document) get content onto the screen; <code>ImageFit</code>
+  (<code>CONTAIN</code> / <code>COVER</code> / <code>FILL</code> / <code>NONE</code>) decides how it scales in the box.</li>
+<li><strong><code>Canvas</code> is a declarative drawing model</strong>: a <code>list[DrawCommand]</code> the renderers
+  replay. Order is the semantics and each shape is <code>geometry → paint</code>.</li>
+<li><strong>Command vocabulary</strong>: path construction (<code>MoveTo</code>, <code>LineTo</code>, <code>ArcTo</code>, <code>Close</code>,
+  <code>DrawRect</code>, <code>DrawOval</code>) + painting (<code>FillCmd</code>, <code>StrokeCmd</code>, <code>DrawText</code>). A line =
+  <code>MoveTo</code> + <code>LineTo</code> + <code>StrokeCmd</code>; a bar = <code>DrawRect</code> + <code>FillCmd</code>. Colors are
+  <code>[r, g, b, a]</code> lists in <code>[0, 1]</code>.</li>
+<li><strong>Device surfaces</strong>: <code>VideoPlayer</code>, <code>WebView</code>, <code>CameraPreview</code> (with <code>on_frame</code>
+  throttled by <code>frame_interval_ms</code>), <code>QrScanner</code>, <code>MapView</code>.</li>
+<li><strong>Effects and clipping</strong>: <code>Blur</code> (the child) vs. <code>BackdropFilter</code> (behind the
+  child); <code>ClipPath</code> clips to <code>ClipShape.CIRCLE</code> / <code>ROUNDED_RECT</code> / <code>OVAL</code>.</li>
+</ul>
+<p>All fields and shapes are just JSON-serializable data — see the full types in the
+<a href="../../reference/">API reference</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../selection/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Selection">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Selection
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../indicators-lists/" class="md-footer__link md-footer__link--next" aria-label="Next: Indicators &amp; lists">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Indicators & lists
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mauricio Benjamin — MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/mauriciobenjamin700/tempest-core" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

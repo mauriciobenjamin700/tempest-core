@@ -1,0 +1,2402 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="O core de UI agnóstico de renderizador — IR, reconciliador, estado, estilo e widgets — compartilhado pelo tempestroid e pelo tempestweb.">
+      
+      
+        <meta name="author" content="Mauricio Benjamin">
+      
+      
+        <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-core/gallery/events/">
+      
+      
+        <link rel="prev" href="../charts/">
+      
+      
+        <link rel="next" href="../../reference/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="pt">
+        
+          <link rel="alternate" href="../../en/gallery/events/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Eventos & handlers - tempest-core</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#eventos-handlers" class="md-skip">
+          Ir para o conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="tempest-core" class="md-header__button md-logo" aria-label="tempest-core" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tempest-core
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Eventos & handlers
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Selecione o idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="pt" class="md-select__link">
+              Português (Brasil)
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../en/gallery/events/" hreflang="en" class="md-select__link">
+              English (US)
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando a pesquisa
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mauriciobenjamin700/tempest-core" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="tempest-core" class="md-nav__button md-logo" aria-label="tempest-core" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tempest-core
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mauriciobenjamin700/tempest-core" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial — build & diff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Estado e rebuilds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/style/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Estilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/design-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Design system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Chaves e identidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/i18n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Idioma e tempo relativo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Galeria de componentes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Galeria de componentes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Texto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../buttons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Botões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout e estrutura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seleção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mídia & Canvas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indicators-lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicadores & listas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation-gestures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animação & gestos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navegação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surfaces-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Superfícies & cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dates-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datas & disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tabelas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br-forms-pickers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulários BR & seletores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pesquisa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../charts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gráficos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eventos & handlers
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eventos & handlers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#como-eventos-fluem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como eventos fluem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tipos-de-evento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de evento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enums-de-evento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enums de evento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Enums de evento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#swipedirection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SwipeDirection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sensortype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SensorType
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connectivitystate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ConnectivityState
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AppState
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aliases-de-handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aliases de handler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#semantics-acessibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semantics &amp; acessibilidade
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Semantics &amp; acessibilidade">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#o-componente-carrega-o-nome-que-voce-deu-a-ele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O componente carrega o nome que você deu a ele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recapitulando" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recapitulando
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referência da API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#como-eventos-fluem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como eventos fluem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tipos-de-evento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de evento
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#enums-de-evento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enums de evento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Enums de evento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#swipedirection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SwipeDirection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sensortype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SensorType
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connectivitystate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ConnectivityState
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#appstate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AppState
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aliases-de-handler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aliases de handler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#semantics-acessibilidade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Semantics &amp; acessibilidade
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Semantics &amp; acessibilidade">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#o-componente-carrega-o-nome-que-voce-deu-a-ele" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O componente carrega o nome que você deu a ele
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recapitulando" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recapitulando
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="eventos-handlers">Eventos &amp; handlers<a class="headerlink" href="#eventos-handlers" title="Permanent link">&para;</a></h1>
+<p>Todo widget interativo do <code>tempest-core</code> tem dois lados. O <strong>prop de handler</strong> que
+você passa (<code>on_click</code>, <code>on_change</code>, <code>on_submit</code>…) é o lado de fora; do lado de
+dentro, cada widget declara <strong>qual tipo de <code>Event</code> tipado</strong> aquele handler vai
+receber. Esta página documenta esse outro lado: os <strong>eventos</strong>, os <strong>enums</strong> que
+eles carregam, os <strong>aliases de handler</strong> que os tipam e a <strong><code>Semantics</code></strong> que
+descreve o nó para leitores de tela. 🚀</p>
+<div class="admonition info">
+<p class="admonition-title">O que você aprende aqui</p>
+<ul>
+<li>Como um evento <strong>cru</strong> vira um <code>Event</code> tipado no <code>parse_event</code>, e como
+  <code>handler_accepts_event</code> decide a convenção de chamada.</li>
+<li>A <strong>tabela completa</strong> de tipos de evento com os campos reais de cada um.</li>
+<li>Os <strong>enums</strong> que os eventos carregam (<code>SwipeDirection</code>, <code>SensorType</code>,
+  <code>ConnectivityState</code>, <code>AppState</code>).</li>
+<li>Os <strong>aliases de handler</strong> (<code>EventHandler</code>, <code>TapHandler</code>, …) e onde aparecem.</li>
+<li>A classe <strong><code>Semantics</code></strong> e como os widgets a expõem para acessibilidade.</li>
+</ul>
+</div>
+<h2 id="como-eventos-fluem">Como eventos fluem<a class="headerlink" href="#como-eventos-fluem" title="Permanent link">&para;</a></h2>
+<p>Sem uma WebView não existe fronteira JS↔Python: o contrato tipado vive na
+fronteira <strong>Python↔Kotlin</strong>. Quando o lado nativo reporta um toque ou uma
+mudança de texto, ele manda um <strong>payload cru</strong> (um <code>Mapping[str, Any]</code>) — e esse
+payload precisa ser validado <em>antes</em> de entrar num handler Python, exatamente
+como o FastAPI valida um corpo de requisição. Três peças montam esse fluxo:</p>
+<ul>
+<li><strong><code>event_schemas</code></strong> — um <code>ClassVar</code> em cada <code>Widget</code> que <strong>mapeia o nome do prop
+  de handler para o tipo de <code>Event</code></strong> que o payload dele vira. É como a
+  introspecção publica o contrato de eventos de cada widget. Um <code>Button</code> declara
+  <code>{"on_click": TapEvent}</code>.</li>
+<li><strong><code>parse_event</code></strong> — o portão de validação: recebe o <code>event_type</code> esperado e o
+  <code>raw</code>, e devolve um <code>Event</code> tipado (ou levanta <code>EventValidationError</code> com os
+  erros de campo estruturados).</li>
+<li><strong><code>handler_accepts_event</code></strong> — inspeciona a assinatura do handler: um handler que
+  aceita <strong>um argumento posicional</strong> recebe o evento tipado; um handler de <strong>zero
+  argumentos</strong> é chamado sem nada. O registro da ponte e o renderizador Qt usam
+  os dois para concordar na convenção de chamada.</li>
+</ul>
+<p>O handler em si pode ser <strong>síncrono ou <code>async</code></strong> — o runtime agenda os awaitables
+no event loop. Aqui está o caminho completo de um <code>Button</code> com <code>on_click</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Button</span><span class="p">,</span> <span class="n">TapEvent</span><span class="p">,</span> <span class="n">parse_event</span><span class="p">,</span> <span class="n">handler_accepts_event</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">on_tap</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">TapEvent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle a tap by reading the tap position off the typed event.&quot;&quot;&quot;</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;tapped at&quot;</span><span class="p">,</span> <span class="n">event</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">event</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">button</span> <span class="o">=</span> <span class="n">Button</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;Salvar&quot;</span><span class="p">,</span> <span class="n">on_click</span><span class="o">=</span><span class="n">on_tap</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="c1"># 1. O widget publica seu contrato: qual prop vira qual Event.</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">assert</span> <span class="n">button</span><span class="o">.</span><span class="n">event_schemas</span> <span class="o">==</span> <span class="p">{</span><span class="s2">&quot;on_click&quot;</span><span class="p">:</span> <span class="n">TapEvent</span><span class="p">}</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1"># 2. O lado nativo manda um payload cru; parse_event valida na fronteira.</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="n">raw</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;x&quot;</span><span class="p">:</span> <span class="mf">12.0</span><span class="p">,</span> <span class="s2">&quot;y&quot;</span><span class="p">:</span> <span class="mf">34.0</span><span class="p">}</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">event</span><span class="p">:</span> <span class="n">TapEvent</span> <span class="o">=</span> <span class="n">parse_event</span><span class="p">(</span><span class="n">TapEvent</span><span class="p">,</span> <span class="n">raw</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1"># 3. handler_accepts_event decide a convenção: com argumento vs. sem.</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="k">if</span> <span class="n">handler_accepts_event</span><span class="p">(</span><span class="n">on_tap</span><span class="p">):</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">on_tap</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>  <span class="c1"># recebe o TapEvent validado</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">on_tap</span><span class="p">()</span>  <span class="c1"># handler de zero argumentos é chamado pelado</span>
+</span></code></pre></div>
+<div class="admonition note">
+<p class="admonition-title"><code>parse_event</code> é o único portão de confiança</p>
+<p>Código nativo manda um mapa sem tipo; <strong>só um payload válido</strong> vira um <code>Event</code>
+em que o handler pode confiar. Se o payload não bate com o <code>event_type</code>, o
+<code>parse_event</code> levanta <code>EventValidationError</code> carregando <code>event_type</code> e a lista
+de <code>errors</code> do Pydantic (JSON-serializável) — nada de dado meio-validado
+escorrega para dentro do handler.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Zero argumentos quando o valor não importa</p>
+<p>Nem todo handler precisa do evento. <code>Button(on_click=lambda: contador.incr())</code>
+é perfeitamente válido: como o lambda não declara argumento posicional,
+<code>handler_accepts_event</code> devolve <code>False</code> e o runtime o chama pelado. Você só
+declara o parâmetro quando vai <strong>ler</strong> um campo (<code>event.value</code>, <code>event.x</code>…).</p>
+</div>
+<h2 id="tipos-de-evento">Tipos de evento<a class="headerlink" href="#tipos-de-evento" title="Permanent link">&para;</a></h2>
+<p>Todo evento herda de <strong><code>Event</code></strong> (um <code>BaseModel</code> <em>frozen</em>, para o reconciliador
+comparar por valor). A tabela lista cada tipo com seus campos reais e defaults.
+Campos sem default são <strong>obrigatórios</strong> no payload.</p>
+<table>
+<thead>
+<tr>
+<th><code>Event</code></th>
+<th>Emitido por / quando</th>
+<th>Campos reais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TapEvent</code></td>
+<td>um toque/clique num widget</td>
+<td><code>x: float \| None = None</code>, <code>y: float \| None = None</code></td>
+</tr>
+<tr>
+<td><code>TextChangeEvent</code></td>
+<td>o valor de um input de texto mudou</td>
+<td><code>value: str</code>, <code>valid: bool \| None = None</code></td>
+</tr>
+<tr>
+<td><code>ToggleEvent</code></td>
+<td>um checkbox/switch alternou</td>
+<td><code>checked: bool</code></td>
+</tr>
+<tr>
+<td><code>SlideEvent</code></td>
+<td>o valor de um slider mudou</td>
+<td><code>value: float</code> (na faixa <code>[min, max]</code> do widget)</td>
+</tr>
+<tr>
+<td><code>DateChangeEvent</code></td>
+<td>o valor de um date picker mudou</td>
+<td><code>value: str</code> (ISO <code>yyyy-mm-dd</code>, vazio quando limpo)</td>
+</tr>
+<tr>
+<td><code>FileSelectEvent</code></td>
+<td>um arquivo foi escolhido num file picker</td>
+<td><code>uri: str</code>, <code>name: str \| None = None</code></td>
+</tr>
+<tr>
+<td><code>LongPressEvent</code></td>
+<td>um toque segurou além do limiar de long-press</td>
+<td><code>x: float \| None = None</code>, <code>y: float \| None = None</code></td>
+</tr>
+<tr>
+<td><code>SwipeEvent</code></td>
+<td>um swipe direcional passou do limiar de distância</td>
+<td><code>direction: SwipeDirection</code>, <code>dx: float = 0.0</code>, <code>dy: float = 0.0</code></td>
+</tr>
+<tr>
+<td><code>RouteChangeEvent</code></td>
+<td>a rota ativa mudou (push/pop/replace)</td>
+<td><code>name: str</code>, <code>params: dict[str, Any] = {}</code></td>
+</tr>
+<tr>
+<td><code>ScrollEvent</code></td>
+<td>um container rolável rolou</td>
+<td><code>offset: float</code>, <code>direction: str</code> (<code>"vertical"</code>/<code>"horizontal"</code>)</td>
+</tr>
+<tr>
+<td><code>RefreshEvent</code></td>
+<td>um pull-to-refresh completou</td>
+<td><em>(sem payload — o gesto é o sinal)</em></td>
+</tr>
+<tr>
+<td><code>EndReachedEvent</code></td>
+<td>a lista passou do limiar de fim</td>
+<td><em>(sem payload — dispara paginação)</em></td>
+</tr>
+<tr>
+<td><code>DismissEvent</code></td>
+<td>um overlay foi descartado (scrim/swipe/back)</td>
+<td><code>overlay_id: str \| None = None</code></td>
+</tr>
+<tr>
+<td><code>MenuSelectEvent</code></td>
+<td>item selecionado num menu/action sheet</td>
+<td><code>value: str</code>, <code>label: str</code></td>
+</tr>
+<tr>
+<td><code>PanEvent</code></td>
+<td>um pan/drag reportado por frame e no release</td>
+<td><code>dx: float = 0.0</code>, <code>dy: float = 0.0</code>, <code>vx: float = 0.0</code>, <code>vy: float = 0.0</code></td>
+</tr>
+<tr>
+<td><code>ScaleEvent</code></td>
+<td>um pinch (escala + rotação) com ponto focal</td>
+<td><code>scale: float = 1.0</code>, <code>focus_x: float = 0.0</code>, <code>focus_y: float = 0.0</code>, <code>rotation: float = 0.0</code></td>
+</tr>
+<tr>
+<td><code>DragEvent</code></td>
+<td>um drag-and-drop (pego e, talvez, solto)</td>
+<td><code>data: str = ""</code>, <code>x: float \| None = None</code>, <code>y: float \| None = None</code></td>
+</tr>
+<tr>
+<td><code>ReorderEvent</code></td>
+<td>um item de lista arrastado para outra posição</td>
+<td><code>from_index: int</code>, <code>to_index: int</code></td>
+</tr>
+<tr>
+<td><code>SelectEvent</code></td>
+<td>uma opção selecionada num dropdown/select</td>
+<td><code>value: str</code>, <code>index: int</code></td>
+</tr>
+<tr>
+<td><code>TimeChangeEvent</code></td>
+<td>o valor de um time picker mudou</td>
+<td><code>value: str</code> (24h <code>"HH:MM"</code>, <code>""</code> quando limpo)</td>
+</tr>
+<tr>
+<td><code>RangeChangeEvent</code></td>
+<td>os limites de um range slider mudaram</td>
+<td><code>low: float</code>, <code>high: float</code></td>
+</tr>
+<tr>
+<td><code>SubmitEvent</code></td>
+<td>um formulário (ou input completável) foi enviado</td>
+<td><code>values: dict[str, str] = {}</code></td>
+</tr>
+<tr>
+<td><code>ValidationEvent</code></td>
+<td>um campo de formulário foi validado</td>
+<td><code>field: str</code>, <code>value: str</code>, <code>error: str \| None = None</code></td>
+</tr>
+<tr>
+<td><code>PageChangeEvent</code></td>
+<td>a página ativa de um <code>PageView</code> mudou</td>
+<td><code>page: int</code>, <code>previous: int = 0</code></td>
+</tr>
+<tr>
+<td><code>QrScanEvent</code></td>
+<td>um QR/código de barras foi decodificado</td>
+<td><code>data: str</code>, <code>format: str = "QR_CODE"</code></td>
+</tr>
+<tr>
+<td><code>CameraFrameEvent</code></td>
+<td>um frame RGB de um preview de câmera ao vivo</td>
+<td><code>width: int</code>, <code>height: int</code>, <code>data: str</code> (base64 do buffer <code>H×W×3</code>), <code>rotation: int = 0</code></td>
+</tr>
+<tr>
+<td><code>LifecycleEvent</code></td>
+<td>o app mudou de estado de ciclo de vida</td>
+<td><code>state: AppState</code></td>
+</tr>
+<tr>
+<td><code>SensorEvent</code></td>
+<td>uma amostra de um stream de sensor do device</td>
+<td><code>sensor: SensorType</code>, <code>values: list[float] = []</code>, <code>timestamp_ms: int = 0</code></td>
+</tr>
+<tr>
+<td><code>ConnectivityEvent</code></td>
+<td>a conectividade de rede do device mudou</td>
+<td><code>state: ConnectivityState</code></td>
+</tr>
+<tr>
+<td><code>DeepLinkEvent</code></td>
+<td>o app foi aberto/retomado via deep link</td>
+<td><code>url: str</code>, <code>params: dict[str, str] = {}</code></td>
+</tr>
+<tr>
+<td><code>ThemeChangeEvent</code></td>
+<td>o modo de tema ativo mudou (dark/light)</td>
+<td><code>mode: ThemeMode</code></td>
+</tr>
+<tr>
+<td><code>LocaleChangeEvent</code></td>
+<td>o locale / direção de layout mudou</td>
+<td><code>language: str</code>, <code>region: str \| None = None</code>, <code>rtl: bool = False</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Payloads são sempre JSON-serializáveis por construção</p>
+<p>Repare que nenhum evento carrega tuplas ou modelos aninhados. Um <code>ScaleEvent</code>
+reporta o ponto focal como <strong>dois floats de topo</strong> (<code>focus_x</code>/<code>focus_y</code>), não
+uma tupla; o <code>RangeChangeEvent</code> manda <code>low</code>/<code>high</code> separados; o <code>SensorEvent</code>
+manda uma <strong>lista plana</strong> de floats. Isso mantém todo payload travessável pela
+ponte sem serialização customizada.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Eventos que não vêm de um handler de widget</p>
+<p><code>LifecycleEvent</code>, <code>SensorEvent</code>, <code>ConnectivityEvent</code>, <code>ThemeChangeEvent</code> e
+<code>LocaleChangeEvent</code> <strong>não</strong> saem de um <code>on_*</code> de widget. O host os dispara e a
+ponte os roteia por <strong>tokens reservados</strong> — <code>"__sensor__:&lt;type&gt;"</code>,
+<code>"__connectivity__:&lt;state&gt;"</code>, <code>"__theme__"</code>, <code>"__locale__"</code> — para métodos do
+<code>App</code> (<code>set_theme</code>, <code>set_locale</code>, …). São eventos de plataforma, não de toque.</p>
+</div>
+<h2 id="enums-de-evento">Enums de evento<a class="headerlink" href="#enums-de-evento" title="Permanent link">&para;</a></h2>
+<p>Alguns eventos carregam um enum ao invés de uma string livre, para o campo ter um
+domínio fechado. Todos são <code>StrEnum</code>, então serializam como o próprio valor
+string.</p>
+<h3 id="swipedirection"><code>SwipeDirection</code><a class="headerlink" href="#swipedirection" title="Permanent link">&para;</a></h3>
+<p>A direção cardinal de um gesto de swipe (carregada por <code>SwipeEvent.direction</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Membro</th>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LEFT</code></td>
+<td><code>"left"</code></td>
+<td>O ponteiro andou predominantemente para a borda esquerda (x diminuindo).</td>
+</tr>
+<tr>
+<td><code>RIGHT</code></td>
+<td><code>"right"</code></td>
+<td>O ponteiro andou para a borda direita (x aumentando).</td>
+</tr>
+<tr>
+<td><code>UP</code></td>
+<td><code>"up"</code></td>
+<td>O ponteiro andou para o topo da tela (y diminuindo).</td>
+</tr>
+<tr>
+<td><code>DOWN</code></td>
+<td><code>"down"</code></td>
+<td>O ponteiro andou para a base da tela (y aumentando).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sensortype"><code>SensorType</code><a class="headerlink" href="#sensortype" title="Permanent link">&para;</a></h3>
+<p>O sensor de hardware sobre o qual um stream contínuo pode ser aberto (carregado
+por <code>SensorEvent.sensor</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Membro</th>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ACCELEROMETER</code></td>
+<td><code>"accelerometer"</code></td>
+<td>Aceleração linear nos eixos x/y/z (com gravidade), em m/s².</td>
+</tr>
+<tr>
+<td><code>GYROSCOPE</code></td>
+<td><code>"gyroscope"</code></td>
+<td>Velocidade angular (taxa de rotação) nos eixos x/y/z, em rad/s.</td>
+</tr>
+<tr>
+<td><code>MAGNETOMETER</code></td>
+<td><code>"magnetometer"</code></td>
+<td>Campo geomagnético nos eixos x/y/z, em microtesla — base da bússola.</td>
+</tr>
+<tr>
+<td><code>PRESSURE</code></td>
+<td><code>"pressure"</code></td>
+<td>Pressão atmosférica (barométrica), em hectopascais.</td>
+</tr>
+<tr>
+<td><code>LIGHT</code></td>
+<td><code>"light"</code></td>
+<td>Iluminância ambiente na tela, em lux.</td>
+</tr>
+<tr>
+<td><code>PROXIMITY</code></td>
+<td><code>"proximity"</code></td>
+<td>Proximidade de um objeto à frente do device (ex.: orelha), em cm.</td>
+</tr>
+<tr>
+<td><code>STEP_COUNTER</code></td>
+<td><code>"step_counter"</code></td>
+<td>Passos acumulados desde o último boot, pelo pedômetro de hardware.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="connectivitystate"><code>ConnectivityState</code><a class="headerlink" href="#connectivitystate" title="Permanent link">&para;</a></h3>
+<p>O estado de conectividade de rede do device (carregado por
+<code>ConnectivityEvent.state</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Membro</th>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONNECTED</code></td>
+<td><code>"connected"</code></td>
+<td>Link de rede ativo, de transporte genérico/não distinguido.</td>
+</tr>
+<tr>
+<td><code>DISCONNECTED</code></td>
+<td><code>"disconnected"</code></td>
+<td>Sem link ativo — requisições falham até a conexão voltar.</td>
+</tr>
+<tr>
+<td><code>WIFI</code></td>
+<td><code>"wifi"</code></td>
+<td>Conectado por Wi-Fi — tipicamente sem medição, transferências grandes OK.</td>
+</tr>
+<tr>
+<td><code>MOBILE</code></td>
+<td><code>"mobile"</code></td>
+<td>Conectado por rede celular (dados móveis) — tipicamente medido.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="appstate"><code>AppState</code><a class="headerlink" href="#appstate" title="Permanent link">&para;</a></h3>
+<p>O estado de ciclo de vida do processo do app (carregado por
+<code>LifecycleEvent.state</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Membro</th>
+<th>Valor</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FOREGROUND</code></td>
+<td><code>"foreground"</code></td>
+<td>Visível e recebendo input — a tarefa ativa à frente do usuário.</td>
+</tr>
+<tr>
+<td><code>BACKGROUND</code></td>
+<td><code>"background"</code></td>
+<td>Não mais visível; deve pausar UI e liberar recursos escassos.</td>
+</tr>
+<tr>
+<td><code>INACTIVE</code></td>
+<td><code>"inactive"</code></td>
+<td>Transicional/parcialmente obscurecido — visível mas sem receber input.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aliases-de-handler">Aliases de handler<a class="headerlink" href="#aliases-de-handler" title="Permanent link">&para;</a></h2>
+<p>Cada prop <code>on_*</code> é tipado por um <strong><code>TypeAlias</code> de handler</strong>. Eles não são classes
+— são apenas <strong>callables tipados</strong> que documentam qual <code>Event</code> o handler recebe e
+deixam a introspecção emitir um schema (um <code>Callable</code> cru não tem representação
+em JSON-schema, então cada alias carrega uma anotação <code>WithJsonSchema</code>).</p>
+<p>Todo alias com evento aceita <strong>três formas</strong> para o mesmo prop:</p>
+<ul>
+<li><code>Callable[[SeuEvento], Any]</code> — um handler síncrono que lê o evento;</li>
+<li><code>Callable[[SeuEvento], Awaitable[Any]]</code> — a versão <code>async</code> do mesmo;</li>
+<li>um handler de <strong>zero argumentos</strong> (sync ou <code>async</code>) para quando o valor não
+  importa.</li>
+</ul>
+<p>O runtime só passa o evento quando o handler aceita um argumento posicional
+(exatamente o que <code>handler_accepts_event</code> decide).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Slider</span><span class="p">,</span> <span class="n">SlideHandler</span><span class="p">,</span> <span class="n">SlideEvent</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># As três formas abaixo são todas SlideHandler válidas.</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">def</span><span class="w"> </span><span class="nf">sync_handler</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">SlideEvent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Read the new value synchronously.&quot;&quot;&quot;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">async_handler</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">SlideEvent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Persist the new value asynchronously.&quot;&quot;&quot;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="k">await</span> <span class="n">store</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">bare_handler</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;React without needing the value.&quot;&quot;&quot;</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="n">mark_dirty</span><span class="p">()</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="n">slider</span> <span class="o">=</span> <span class="n">Slider</span><span class="p">(</span><span class="n">on_change</span><span class="o">=</span><span class="n">sync_handler</span><span class="p">)</span>  <span class="c1"># (1)!</span>
+</span></code></pre></div>
+<ol>
+<li>O <code>on_change</code> do <code>Slider</code> é tipado como <code>SlideHandler</code>, então qualquer uma das
+   três formas é aceita. O widget declara <code>{"on_change": SlideEvent}</code> em
+   <code>event_schemas</code> — é assim que a ponte sabe validar o payload num <code>SlideEvent</code>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Alias</th>
+<th>Evento que entrega</th>
+<th>Aparece em (exemplos)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>EventHandler</code></td>
+<td><em>(zero argumentos)</em></td>
+<td><code>Button.on_click</code>, <code>IconButton.on_click</code></td>
+</tr>
+<tr>
+<td><code>TapHandler</code></td>
+<td><code>TapEvent</code></td>
+<td>detectores de toque, <code>on_double_tap</code></td>
+</tr>
+<tr>
+<td><code>TextChangeHandler</code></td>
+<td><code>TextChangeEvent</code></td>
+<td><code>Input.on_change</code>, <code>TextArea.on_change</code></td>
+</tr>
+<tr>
+<td><code>ToggleHandler</code></td>
+<td><code>ToggleEvent</code></td>
+<td><code>Checkbox.on_change</code>, <code>Switch.on_change</code></td>
+</tr>
+<tr>
+<td><code>SlideHandler</code></td>
+<td><code>SlideEvent</code></td>
+<td><code>Slider.on_change</code></td>
+</tr>
+<tr>
+<td><code>DateChangeHandler</code></td>
+<td><code>DateChangeEvent</code></td>
+<td><code>DatePicker.on_change</code></td>
+</tr>
+<tr>
+<td><code>FileSelectHandler</code></td>
+<td><code>FileSelectEvent</code></td>
+<td><code>FilePicker.on_select</code></td>
+</tr>
+<tr>
+<td><code>LongPressHandler</code></td>
+<td><code>LongPressEvent</code></td>
+<td>gestos de press longo</td>
+</tr>
+<tr>
+<td><code>SwipeHandler</code></td>
+<td><code>SwipeEvent</code></td>
+<td>gestos de swipe</td>
+</tr>
+<tr>
+<td><code>RouteChangeHandler</code></td>
+<td><code>RouteChangeEvent</code></td>
+<td><code>Navigator.on_change</code>, <code>TabBar.on_change</code></td>
+</tr>
+<tr>
+<td><code>ScrollHandler</code></td>
+<td><code>ScrollEvent</code></td>
+<td>listas virtualizadas</td>
+</tr>
+<tr>
+<td><code>RefreshHandler</code></td>
+<td><code>RefreshEvent</code></td>
+<td><code>RefreshControl</code></td>
+</tr>
+<tr>
+<td><code>EndReachedHandler</code></td>
+<td><code>EndReachedEvent</code></td>
+<td>listas paginadas</td>
+</tr>
+<tr>
+<td><code>DismissHandler</code></td>
+<td><code>DismissEvent</code></td>
+<td><code>Dialog</code>, <code>BottomSheet</code>, <code>Dismissible</code></td>
+</tr>
+<tr>
+<td><code>MenuSelectHandler</code></td>
+<td><code>MenuSelectEvent</code></td>
+<td><code>Menu.on_select</code>, <code>ActionSheet.on_select</code></td>
+</tr>
+<tr>
+<td><code>PanHandler</code></td>
+<td><code>PanEvent</code></td>
+<td>gesto de pan (o <em>widget</em> homônimo — veja nota)</td>
+</tr>
+<tr>
+<td><code>ScaleHandler</code></td>
+<td><code>ScaleEvent</code></td>
+<td>gesto de pinch (o <em>widget</em> homônimo — veja nota)</td>
+</tr>
+<tr>
+<td><code>DragHandler</code></td>
+<td><code>DragEvent</code></td>
+<td><code>Draggable.on_drag</code>, <code>DragTarget.on_drop</code></td>
+</tr>
+<tr>
+<td><code>ReorderHandler</code></td>
+<td><code>ReorderEvent</code></td>
+<td><code>ReorderableList.on_reorder</code></td>
+</tr>
+<tr>
+<td><code>SelectHandler</code></td>
+<td><code>SelectEvent</code></td>
+<td><code>Dropdown.on_change</code></td>
+</tr>
+<tr>
+<td><code>TimeChangeHandler</code></td>
+<td><code>TimeChangeEvent</code></td>
+<td><code>TimePicker.on_change</code></td>
+</tr>
+<tr>
+<td><code>RangeChangeHandler</code></td>
+<td><code>RangeChangeEvent</code></td>
+<td><code>RangeSlider.on_change</code></td>
+</tr>
+<tr>
+<td><code>SubmitHandler</code></td>
+<td><code>SubmitEvent</code></td>
+<td><code>Form.on_submit</code></td>
+</tr>
+<tr>
+<td><code>ValidationHandler</code></td>
+<td><code>ValidationEvent</code></td>
+<td><code>FormField.on_validate</code></td>
+</tr>
+<tr>
+<td><code>PageChangeHandler</code></td>
+<td><code>PageChangeEvent</code></td>
+<td><code>PageView.on_change</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title"><code>PanHandler</code> e <code>ScaleHandler</code> são <em>widgets</em> no nível do pacote</p>
+<p>Os aliases <code>PanHandler</code>/<code>ScaleHandler</code> existem em <code>widgets.base</code>, mas no nível
+do pacote (<code>from tempest_core import PanHandler</code>) esses nomes são os <strong>widgets
+de gesto avançado</strong> homônimos, que <strong>sombreiam</strong> os aliases. Os aliases ficam
+privados a <code>base</code>. Se você precisa do <em>tipo do callback</em>, é <code>PanEvent</code> /
+<code>ScaleEvent</code> que ele recebe; se importa <code>PanHandler</code>, você pega o widget.</p>
+</div>
+<h2 id="semantics-acessibilidade">Semantics &amp; acessibilidade<a class="headerlink" href="#semantics-acessibilidade" title="Permanent link">&para;</a></h2>
+<p>Qualquer nó da árvore carrega metadados de acessibilidade via
+<code>Widget.semantics</code>, uma instância de <strong><code>Semantics</code></strong> (um <code>BaseModel</code> <em>frozen</em>,
+para o reconciliador comparar por valor). Os leaf renderers mapeiam esses campos
+para a superfície de acessibilidade da plataforma — o <code>QAccessible</code> name/description
+no Qt e o <code>Modifier.semantics { contentDescription; role }</code> no Compose — para que
+TalkBack e a AT do Qt consigam descrever o nó.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Tipo</th>
+<th>O que carrega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str \| None</code></td>
+<td>O rótulo acessível (<code>contentDescription</code> / nome acessível).</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td><code>str \| None</code></td>
+<td>Dica de papel acessível (ex.: <code>"button"</code>, <code>"image"</code>, <code>"heading"</code>); o renderizador mapeia para seu enum de papel nativo.</td>
+</tr>
+<tr>
+<td><code>hint</code></td>
+<td><code>str \| None</code></td>
+<td>Dica de acessibilidade / tooltip descrevendo o que o nó faz.</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Container</span><span class="p">,</span> <span class="n">Semantics</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">card</span> <span class="o">=</span> <span class="n">Container</span><span class="p">(</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">semantics</span><span class="o">=</span><span class="n">Semantics</span><span class="p">(</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>        <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Cartão do produto&quot;</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>        <span class="n">role</span><span class="o">=</span><span class="s2">&quot;button&quot;</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="n">hint</span><span class="o">=</span><span class="s2">&quot;Toque duas vezes para abrir os detalhes&quot;</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="p">),</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Widgets só-de-ícone dependem de <code>Semantics</code> para não ficarem mudos</p>
+<p>Um botão sem texto visível não tem rótulo acessível derivável. É por isso que
+o <code>IconButton</code> roteia seu <code>label</code> para a superfície de acessibilidade — sem
+ele, o nó fica mudo para leitores de tela. Sempre que um widget não tem texto
+visível, preencha <code>semantics</code> (ou o <code>label</code> que o widget dedica à a11y).</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title"><code>focusable</code> e <code>focus_order</code> acompanham a <code>Semantics</code></p>
+<p>Além de <code>semantics</code>, todo <code>Widget</code> expõe <code>focusable: bool | None</code> (aceita
+foco; <code>None</code> mantém a focabilidade natural do widget) e <code>focus_order: int |
+None</code> (ordem explícita de tab; <code>None</code> usa a ordem natural de travessia). Juntos
+com a <code>Semantics</code>, formam a superfície de acessibilidade que os dois
+renderizadores consomem.</p>
+</div>
+<h3 id="o-componente-carrega-o-nome-que-voce-deu-a-ele">O componente carrega o nome que você deu a ele<a class="headerlink" href="#o-componente-carrega-o-nome-que-voce-deu-a-ele" title="Permanent link">&para;</a></h3>
+<p>Um componente <strong>não é um nó</strong>: o <code>build</code> o troca pela árvore que o <code>render</code> dele
+devolve, antes de qualquer renderizador ver a árvore. Então uma prop que descreve
+o nó — <code>semantics</code>, <code>focusable</code>, <code>focus_order</code>, <code>tag</code>, <code>attrs</code> — precisa
+atravessar essa fronteira, ou morre ali.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Card</span><span class="p">,</span> <span class="n">Semantics</span><span class="p">,</span> <span class="n">Text</span><span class="p">,</span> <span class="n">build</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">árvore</span> <span class="o">=</span> <span class="n">build</span><span class="p">(</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">Card</span><span class="p">(</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>        <span class="n">key</span><span class="o">=</span><span class="s2">&quot;totais&quot;</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>        <span class="n">semantics</span><span class="o">=</span><span class="n">Semantics</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;Totais do orçamento&quot;</span><span class="p">),</span>  <span class="c1"># (1)!</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        <span class="n">children</span><span class="o">=</span><span class="p">[</span><span class="n">Text</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">&quot;R$ 1.234,56&quot;</span><span class="p">)],</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="p">)</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">)</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">árvore</span><span class="o">.</span><span class="n">type</span><span class="p">)</span>  <span class="c1"># &quot;Container&quot;</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">árvore</span><span class="o">.</span><span class="n">props</span><span class="p">[</span><span class="s2">&quot;semantics&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">label</span><span class="p">)</span>  <span class="c1"># &quot;Totais do orçamento&quot;</span>
+</span></code></pre></div>
+<ol>
+<li>A prop está na base de todo <code>Widget</code>, então nomear qualquer componente é isto:
+   uma linha, sem embrulhar o componente num <code>Container</code> só para pendurar o nome.</li>
+</ol>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Container
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Totais do orçamento
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Até a 0.17.0 isso não fazia nada</p>
+<p>A prop era <strong>declarada e descartada</strong>: nomear um <code>Card</code> compilava, passava no
+<code>mypy</code> e chegava a nó nenhum. Medido sobre os 54 componentes públicos:
+<code>semantics</code> era descartada por <strong>50</strong> deles, e <code>focusable</code>, <code>focus_order</code>,
+<code>tag</code> e <code>attrs</code> pelos <strong>54</strong>. Se você escreveu um <code>Container</code> em volta de um
+componente só para poder nomeá-lo, esse embrulho pode sair.</p>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Quem ganha, e por que <code>style</code> fica de fora</p>
+<p><strong>O <code>render</code> é dono do que ele tocou.</strong> Se a árvore que o componente devolve
+já define a prop em qualquer nó, a sua fica de fora — é o que mantém um campo
+correto: ele põe o nome acessível no <code>&lt;input&gt;</code> em que o leitor de tela para, e
+uma segunda cópia no wrapper anunciaria o mesmo controle duas vezes. <code>style</code>
+<strong>nunca</strong> é carregada: componente é documentado como quem lê <code>self.style</code> e o
+dobra na árvore que devolve, e vários o mesclam num nó interno, então carregar
+também aplicaria duas vezes. A lista canônica é <code>CARRIED_PROPS</code>, exportada da
+raiz do pacote.</p>
+</div>
+<h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dois lados</strong>: o prop <code>on_*</code> é o de fora; <code>event_schemas</code> mapeia cada prop para
+  o tipo de <code>Event</code> tipado que ele entrega.</li>
+<li><strong><code>parse_event</code></strong> é o portão de fronteira: valida o payload cru num <code>Event</code>
+  tipado ou levanta <code>EventValidationError</code> com os erros estruturados.</li>
+<li><strong><code>handler_accepts_event</code></strong> decide a convenção: handler com um argumento recebe
+  o evento; handler de zero argumentos é chamado pelado. Handlers podem ser sync
+  ou <code>async</code>.</li>
+<li><strong>~32 tipos de evento</strong>, todos herdando de <code>Event</code> (<em>frozen</em>), com payloads
+  sempre JSON-serializáveis (floats de topo, listas planas — nunca tuplas).</li>
+<li><strong>Enums de domínio fechado</strong>: <code>SwipeDirection</code>, <code>SensorType</code>,
+  <code>ConnectivityState</code>, <code>AppState</code>.</li>
+<li><strong>Aliases de handler</strong> tipam cada prop e aceitam sync/<code>async</code>/zero-arg; cuidado
+  que <code>PanHandler</code>/<code>ScaleHandler</code> no nível do pacote são os <em>widgets</em>.</li>
+<li><strong>O componente carrega</strong>: <code>semantics</code>, <code>focusable</code>, <code>focus_order</code>, <code>tag</code> e
+  <code>attrs</code> (<code>CARRIED_PROPS</code>) atravessam a fronteira do componente e caem na raiz
+  que ele renderiza — a não ser que o próprio <code>render</code> já tenha tocado a prop;
+  <code>style</code> nunca, porque o componente já o dobra.</li>
+<li><strong><code>Semantics</code></strong> (<code>label</code> / <code>role</code> / <code>hint</code>) mais <code>focusable</code> / <code>focus_order</code>
+  formam a superfície de acessibilidade que Qt e Compose consomem.</li>
+</ul>
+<p>Para as assinaturas completas, veja a <a href="../../reference/">Referência da API</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar ao topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../charts/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Gráficos">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Gráficos
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../reference/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Referência da API">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Referência da API
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mauricio Benjamin — MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/mauriciobenjamin700/tempest-core" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

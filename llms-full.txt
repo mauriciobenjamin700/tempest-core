@@ -1,0 +1,1158 @@
+# tempestroid — full documentation
+
+> tempest-core: the renderer-agnostic UI core shared across the tempest stack — a typed, frozen Pydantic widget/style IR, a pure build/diff reconciler, the Material 3 design-token + Chakra-style variant system (resolve_variant and its field/selection/slider/surface/badge/alert siblings), and coalesced App state. No platform-coupled code; the only hard dependency is pydantic.
+
+Generated from the project docs (llmstxt.org convention). Source: https://mauriciobenjamin700.github.io/tempest-core/ — index at https://mauriciobenjamin700.github.io/tempest-core/llms.txt.
+
+---
+
+# File: README.md
+
+# Tempest Core
+
+📚 **Documentation:** [Português (Brasil)](https://mauriciobenjamin700.github.io/tempest-core/)
+· [English (US)](https://mauriciobenjamin700.github.io/tempest-core/en/) — bilingual, on GitHub Pages.
+Includes an in-depth **[component gallery](https://mauriciobenjamin700.github.io/tempest-core/gallery/buttons/)** — every widget and component with its props, variants, states and nuances.
+
+**Renderer-agnostic UI core** shared across the tempest stack — the engine behind
+both [tempestroid](https://github.com/mauriciobenjamin700/tempestroid) (native
+renderers: Qt / Compose / Android) and tempestweb (DOM, WASM + server modes).
+
+It is the *one tree, many renderers* core: the IR, the reconciler (`build` /
+`diff`), the state model (`App`), the typed style model (`Style`, `Color`, `Edge`),
+the widget and component trees, plus the cross-cutting helpers (animation, i18n,
+navigation, theme, validators). It carries **no platform-coupled code** — no Qt, no
+JNI, no Android, no DOM — so it imports cleanly under CPython, Pyodide and a
+headless server. Renderers live in the consumers; this package only produces and
+diffs the tree.
+
+```python
+from tempest_core import App, Column, Text, Button, Style, build, diff
+
+old = build(Column(children=[Text(content="Count: 0", key="label")]))
+new = build(Column(children=[Text(content="Count: 1", key="label")]))
+patches = diff(old, new)  # -> [Update(set_props={"content": "Count: 1"})]
+```
+
+### Design system (Chakra-style variants → Material 3)
+
+Components take Chakra-ergonomics props (`variant`/`size`/`color_scheme`) and a
+`theme`, and resolve a concrete Material 3 `Style` via pure resolvers in
+`variants.py` — `resolve_variant` (buttons), `resolve_field_variant` (text
+inputs / select / masked / autocomplete / pin), `resolve_selection_variant`
+(checkbox / switch), `resolve_slider_variant` (sliders), `resolve_surface_variant`
+(cards / surfaces — H3), `resolve_badge_variant` (badges / tags / chips — H4) and
+`resolve_alert_variant` (alerts / banners — H4). The interactive resolvers each
+ship a `*_states` sibling returning the per-state table (default/hover/pressed/
+disabled/focus) the renderers apply on real events; surfaces and alerts are
+non-interactive, so there is no state table. The touch target is held ≥ 48dp and
+WCAG-AA contrast is preserved. An explicit `style=` is always merged on top.
+
+```python
+from tempest_core import Alert, Badge, CardVariant, IconButton, Stat, Tabs, Theme
+from tempest_core.components import (
+    AppBar,
+    Card,
+    HStack,
+    NavBar,
+    SearchBar,
+    Surface,
+    VStack,
+)
+from tempest_core.widgets import Input, Spacer, Text
+from tempest_core.style import AlertVariant, BadgeVariant, FieldVariant
+
+field = Input(value="", field_variant=FieldVariant.FILLED, color_scheme="primary")
+button = IconButton(icon="settings", color_scheme="primary", label="Open settings")
+
+# H3 styled surface & layout kit: cards/surfaces (elevated/filled/outlined) +
+# SwiftUI-style stacks with token-step gaps + a flex Spacer.
+card = Card(
+    variant=CardVariant.OUTLINED,
+    color_scheme="primary",
+    children=[
+        HStack(
+            gap="md", children=[Text(content="Title"), Spacer(), Text(content="42")]
+        ),
+    ],
+)
+
+# H4 styled data-display & feedback kit: status families (success/warning/info) +
+# badge/tag/chip + alert/banner + stat.
+ok = Badge(label="LIVE", variant=BadgeVariant.SUBTLE, color_scheme="success")
+note = Alert(
+    title="Saved",
+    body="Your changes are live.",
+    variant=AlertVariant.LEFT_ACCENT,
+    color_scheme="success",
+)
+metric = Stat(label="Active users", value="1.2k", delta="+12%", delta_up=True)
+
+# H5 styled navigation kit: themed bars + an active accent pill / underline tab.
+bar = AppBar(title="Inbox", color_scheme="primary", actions=[button])
+search = SearchBar(value="", on_change=lambda e: None, color_scheme="primary")
+nav = NavBar(items=["Home", "Search", "You"], active=0, on_select=lambda i: None)
+tabs = Tabs(tabs=["Overview", "Activity"], active=0, on_select=lambda i: None)
+
+# H6 research kit: metric cards, charts (over the Canvas) and a detection overlay
+# for showing an ONNX / ort-vision-sdk result end to end.
+from tempest_core import (
+    BarChart,
+    ChartSeries,
+    ConfidenceBadge,
+    DetectionBox,
+    DetectionOverlay,
+    LineChart,
+    MetricCard,
+)
+
+acc = MetricCard(label="Accuracy", value="92%", delta="+3%", delta_up=True)
+conf = ConfidenceBadge(confidence=0.92, label="cat")  # success pill "cat 92%"
+chart = LineChart(
+    series=[ChartSeries(points=[0.1, 0.4, 0.35, 0.8], color_scheme="primary")]
+)
+bars = BarChart(values=[3.0, 5.0, 2.0], labels=["a", "b", "c"])
+boxed = DetectionOverlay(
+    image_src="photo.jpg",
+    boxes=[
+        DetectionBox(x1=0.1, y1=0.2, x2=0.5, y2=0.6, name="cat", conf=0.93),
+    ],
+)
+
+# Charts share one theme-derived palette (every color >= 3:1 on the surface,
+# WCAG 1.4.11) and one 1/2/5 nice-tick scale.
+from tempest_core import AreaChart, PieChart, RadarChart, chart_palette, nice_ticks
+
+area = AreaChart(
+    stacked=True,
+    labels=["jan", "feb", "mar"],
+    series=[ChartSeries(points=[10, 14, 9]), ChartSeries(points=[4, 6, 8])],
+)
+pie = PieChart(slices=[("organic", 62.0), ("paid", 38.0)], hole=0.5)
+radar = RadarChart(
+    axes=["power", "speed", "range"], series=[ChartSeries(points=[3, 4, 2])]
+)
+colors = chart_palette(4)  # series 0..3, same in every chart
+ticks = nice_ticks(0.0, 23.1, count=4)  # [0.0, 5.0, 10.0, 15.0, 20.0, 25.0]
+```
+
+The H3 surface kit (`CardVariant`, `resolve_surface_variant`, `Surface`,
+`StyledContainer`, `HStack`/`VStack`, `Spacer`) realizes Material 3 elevation as a
+`Shadow` mapped from the M3 level (`elevation=0..5`) — **no new `Style` field**.
+`Card`/`Divider`/`ListTile`/`Accordion`/`Grid` are themed off the tokens, and the
+old call sites stay backward-compatible.
+
+The H4 data-display & feedback kit adds three Material 3 status color families —
+`success` / `warning` / `info` (new `ColorRole` members + `ColorScheme` fields,
+generated from fixed semantic seeds, fully back-compatible) — and two new variant
+resolvers/enums (`BadgeVariant`/`resolve_badge_variant`,
+`AlertVariant`/`resolve_alert_variant`). New components `Alert`, `Stat`,
+`ProgressStepper` and the `Tag` (a static `Chip` preset) join the re-themed
+`Badge`/`Banner`/`Avatar`/`EmptyState`/`SegmentedControl`/`Rating`/`Chip`. Because a
+saturated status role on white can fail WCAG-AA (e.g. success solid = 3.02), the
+subtle status surfaces use the tonal `*_container` / `on_*_container` pairing (AA-
+safe). Still **no new `Style` field** — status flows through `color_scheme`.
+
+The H5 navigation kit is a pure **skin pass** over the existing navigation
+components — **no new resolver, no new enum, no new `Style` field**. `AppBar` /
+`Footer` / `CollapsingAppBar` / `Sidebar` / `Drawer` resolve their bar/panel
+surface via `resolve_surface_variant` (variant / color_scheme / elevation);
+`NavBar` paints the active item as an accent pill (`resolve_badge_variant`) over a
+ghost inactive item (`resolve_variant`); the new **`Tabs`** strip gives the active
+tab an underline indicator (a bottom `SideBorder` in the accent role); `SearchBar`
+resolves its field via `resolve_field_variant` and its clear button as an
+`IconButton`; `Burger` lowers to an `IconButton` (the `menu` icon); `Header` and
+`Breadcrumb` migrate to theme roles. Every old call site and explicit `style=`
+keeps working.
+
+`Breadcrumb` also takes `BreadcrumbItem(label, href)` crumbs: each renders as an
+`<a href>` inside a labelled `<nav>`, the last one marked `aria-current="page"`,
+so a server-rendered trail links every step back to its folder. Plain `str`
+crumbs + `on_select` keep working on the platforms with events. `unstyled=True`
+emits no `style`, so the page's stylesheet (and its dark mode) paints the trail.
+
+The H6 research / data-science kit (`tempest_core/components/research.py`) is the
+surface a researcher uses to show an ONNX / [`ort-vision-sdk`](https://github.com/mauriciobenjamin700/ort-vision-sdk)
+result end to end — **no new `Style` field, no new resolver, no new `Canvas` draw
+command**. `MetricCard` / `StatCard` compose the H3 `Card` around the H4 `Stat`;
+`ConfidenceBadge` colors a `Badge` by the `confidence_scheme` traffic-light helper
+(`success`/`warning`/`error`); `LineChart` / `BarChart` draw over the E7 `Canvas`
+using only the existing command vocabulary (a line is `MoveTo`+`LineTo`+`StrokeCmd`
+— there is no `DrawLine`; a bar is `DrawRect`+`FillCmd`; y-tick labels are
+right-aligned `DrawText`) and emit a **deterministic** command list;
+`DetectionOverlay` stacks an `Image` under a `Canvas` of confidence-colored
+bounding boxes (`DetectionBox` is normalized `[0, 1]` `xyxy`, multiplied by the
+canvas size at draw time — the engine takes no `ort-vision-sdk` dependency); and
+`ResultView` is the image-picker → result flow. `DataTable` gains app-driven sort
+(`sort_column`/`on_sort`) + pagination (`page`/`page_size`/`on_page`) and themed
+colors; `Calendar`/`Clock` migrate to theme tokens (the default look shifts from
+the legacy dark palette to M3 light).
+
+### Component keys are namespaced (0.15.0, breaking)
+
+Events route by key, so a component that named its inner nodes with a fixed key
+(`key="seg-0"`) sent the event to the wrong instance the moment a screen held two
+of them. Every component now hangs its keys off its own key:
+
+```python
+from tempest_core import SegmentedControl
+
+control = SegmentedControl(key="quality", options=[], on_select=lambda i: None)
+
+control.base_key  # "quality" — the root it emits
+control.child_key("item-0")  # "quality-item-0" — every inner node
+
+SegmentedControl(options=[], on_select=lambda i: None).base_key  # "segmented"
+```
+
+`Component` gained `default_key` (the component's name, used when the caller
+passes no `key`), the `base_key` property and the `child_key(suffix)` helper — use
+them in your own components too. The inner key *names* changed with it (`seg-1` →
+`<key>-item-1`, `dt-next` → `<key>-next`, `card-body` → `<key>-body`), so code
+that looks a node up by a literal key needs the new form: full table in the
+tutorial ([PT-BR](https://mauriciobenjamin700.github.io/tempest-core/tutorial/keys/)
+· [EN-US](https://mauriciobenjamin700.github.io/tempest-core/en/tutorial/keys/)).
+
+### Relative time, in the app's language (0.21.0)
+
+`relative_time` turns a signed delta in seconds (`target - now`) into "há 3
+minutos" / "3 minutes ago", resolving the language from the same `Locale` you
+hand to `translate`. The core never reads a clock, so it stays deterministic:
+
+```python
+from tempest_core import Locale, relative_time
+
+relative_time(-1)  # "agora"
+relative_time(-45)  # "há 45 segundos"
+relative_time(-90, Locale(language="en"))  # "2 minutes ago"
+relative_time(172_800, Locale(language="en"))  # "in 2 days"
+```
+
+Under 30 s is "now", rounding is half up, and an amount rounded up to a unit's
+limit moves to the next unit (59.5 s is "1 minute", never "60 seconds"). Full
+rules in the tutorial
+([PT-BR](https://mauriciobenjamin700.github.io/tempest-core/tutorial/i18n/)
+· [EN-US](https://mauriciobenjamin700.github.io/tempest-core/en/tutorial/i18n/)).
+
+### Contrast helpers and strict hex parsing (0.24.0)
+
+`contrast_ratio` and `relative_luminance` are public and exported from the root
+package (shared across `tempest-core`, `tempestweb` and `tempest-fastapi-sdk`).
+`Color.from_hex` and Pydantic validation now accept only ASCII hex digits
+(`#RGB`, `#RRGGBB`, `#RRGGBBAA`, with or without `#`), rejecting signs, spaces,
+underscores and Unicode digits:
+
+```python
+from tempest_core import Color, contrast_ratio, relative_luminance
+
+brand = Color.from_hex("#f97316")
+relative_luminance(brand)  # ~0.325
+contrast_ratio(brand, Color.from_hex("#000000"))  # ~7.49
+```
+
+`Breadcrumb(unstyled=True)` also leaves styling to the page's stylesheet (only an
+explicit `style=` remains on the root). Full guides in the tutorial
+([PT-BR](https://mauriciobenjamin700.github.io/tempest-core/tutorial/style/)
+· [EN-US](https://mauriciobenjamin700.github.io/tempest-core/en/tutorial/style/)).
+
+## Install
+
+```bash
+pip install tempest-core
+```
+
+Requires Python `>=3.11`. Only hard dependency: `pydantic>=2`.
+
+Models are built lazily (`defer_build=True` on the shared base): importing the
+core no longer builds ~260 validators up front, and each class is built on its
+first use instead.
+
+## Status
+
+Extracted from tempestroid's vendored core. **tempestweb** consumes it directly
+(no vendored copy). tempestroid's own migration to depend on this package — with
+its full Qt↔Compose conformance suite green — is the next phase.
+
+## Develop
+
+```bash
+uv sync --extra dev
+ruff check . && ruff format --check .
+mypy tempest_core && pyright tempest_core
+pytest -q
+```
+
+---
+
+# File: docs/index.md — https://mauriciobenjamin700.github.io/tempest-core/
+
+# tempest-core
+
+**O core de UI agnóstico de renderizador** — o motor por trás do
+[tempestroid](https://github.com/mauriciobenjamin700/tempestroid) (renderizadores
+nativos: Qt / Compose / Android) e do tempestweb (DOM, modos WASM + servidor). 🌩️
+
+Uma árvore, muitos renderizadores. Você descreve a UI como **Python tipado** e o
+core produz uma árvore imutável (a IR) e calcula o **diff** entre duas árvores —
+os renderizadores só aplicam os patches.
+
+```python
+from tempest_core import Column, Text, build, diff
+
+antiga = build(Column(children=[Text(content="Contagem: 0", key="label")]))
+nova = build(Column(children=[Text(content="Contagem: 1", key="label")]))
+
+diff(antiga, nova)
+# -> [Update(set_props={"content": "Contagem: 1"})]
+```
+
+## O que tem dentro
+
+| Camada | O que faz |
+|---|---|
+| **IR + reconciliador** | `build` / `diff` (e `build_scene` / `diff_scene` para overlays), o modelo `Node` / `Patch`, e o `App` com loop de rebuild coalescido |
+| **Estilo tipado** | `Style`, `Color`, `Edge`, gradientes, sombras, bordas, transições — sem cascata CSS, inline e tipado |
+| **Widgets & componentes** | layout (Column/Row/Container/Stack), texto, botão, inputs, checkbox, listas (LazyColumn/Row/Grid), overlays, gestos, mídia, + componentes compostos (cards, forms, campos, tabelas, inputs BR…) |
+| **Design system** | ergonomia Chakra (`variant`/`size`/`color_scheme`) → `Style` Material 3 via resolvers puros (`variants.py`): botões/campos/seleção, superfícies, feedback (`success`/`warning`/`info`), navegação e kit de pesquisa/ciência de dados |
+| **Transversais** | animação, i18n, navegação (`Route`/`NavStack`), tema, validadores (CPF/CNPJ/email/telefone), ícones |
+
+!!! tip "Sem código acoplado a plataforma"
+    Nada de Qt, JNI, Android ou DOM aqui — o core importa limpo sob CPython,
+    Pyodide e um servidor headless. Única dependência dura: `pydantic>=2`.
+
+## Próximos passos
+
+- [Instalação](installation.md) — `pip install tempest-core`.
+- [Tutorial](tutorial/index.md) — construa e diffe sua primeira árvore.
+- [Referência da API](reference.md) — os símbolos públicos.
+
+---
+
+# File: docs/installation.md — https://mauriciobenjamin700.github.io/tempest-core/installation/
+
+# Instalação
+
+```bash
+pip install tempest-core
+```
+
+Requer Python `>=3.11`. A única dependência dura é o `pydantic>=2`.
+
+!!! note "Quem usa o tempest-core"
+    Você raramente instala o `tempest-core` sozinho — ele vem como dependência do
+    **tempestweb** (web) ou do **tempestroid** (nativo). Mas o core é autônomo:
+    dá pra construir e diffar árvores sem nenhum renderizador.
+
+??? info "Detalhes técnicos: o import é barato porque os modelos são construídos sob demanda"
+    Todo widget é um modelo Pydantic, e construir o validador e o serializador de
+    um modelo custa. O core tem perto de 260 modelos, e a maioria dos apps usa uma
+    fração deles — por isso a base comum declara `defer_build=True`: cada classe é
+    construída no **primeiro uso** (construção, `model_validate`, `model_dump`,
+    `model_json_schema`), uma vez só, e não no `import`.
+
+    Medido no painel do tempest-webtunnel: `import tempest_core` caiu cerca de
+    37% em tempo de CPU no CPython e cerca de 25% no Pyodide, que é onde o boot de
+    um app web passa a maior parte do lado Python. O custo não some, muda de lugar:
+    a primeira renderização paga a construção das classes que ela de fato usa.
+
+    Nada observável muda — validação, serialização, JSON schema, `frozen`,
+    `extra="forbid"` e a recusa de `nan`/`inf` se comportam como antes.
+
+## Verificar
+
+```bash
+python -c "from tempest_core import App, Column, Text, build, diff; print('OK')"
+```
+
+## Desenvolvimento
+
+```bash
+uv sync --extra dev
+ruff check . && ruff format --check .
+mypy tempest_core && pyright tempest_core
+pytest -q
+```
+
+## Recapitulando
+
+- `pip install tempest-core` — Python 3.11+, só precisa de pydantic.
+- Importe tudo do nível de topo: `from tempest_core import …`.
+
+---
+
+# File: docs/tutorial/index.md — https://mauriciobenjamin700.github.io/tempest-core/tutorial/
+
+# Tutorial — build & diff
+
+O coração do tempest-core são duas funções: **`build`** transforma um widget numa
+árvore imutável (a IR), e **`diff`** compara duas árvores e devolve a lista mínima
+de **patches**. Um renderizador aplica esses patches; o core nunca toca em pixels.
+
+## Construir uma árvore
+
+```python
+from tempest_core import Column, Text, build
+
+árvore = build(
+    Column(
+        children=[
+            Text(content="Olá", key="saudacao"),  # (1)!
+        ],
+    )
+)
+print(árvore.type)  # "Column"
+print(árvore.children[0].props["content"])  # "Olá"
+```
+
+1. `key` é a identidade estável do nó — é por ela que o diff casa nós entre
+   rebuilds. Dê `key` a tudo que pode mudar de posição ou conteúdo.
+
+`build` devolve um `Node` imutável: `{type, key, props, children}`.
+
+## Diffar duas árvores
+
+```python
+from tempest_core import Column, Text, build, diff
+
+a = build(Column(children=[Text(content="Olá", key="s")]))
+b = build(Column(children=[Text(content="Tchau", key="s")]))
+
+patches = diff(a, b)
+print(patches[0].model_dump(mode="json"))
+# {"path": [0], "set_props": {"content": "Tchau"}, "unset_props": []}
+```
+
+O diff é **keyed e mínimo**: só o que mudou vira patch. Os cinco tipos são
+`Update`, `Insert`, `Remove`, `Reorder` e `Replace`.
+
+!!! info "Por que isso importa"
+    O renderizador recebe só o delta — não reconstrói a tela inteira. É o mesmo
+    modelo do React, mas a árvore é Python tipado, sem JSX.
+
+## Recapitulando
+
+- `build(widget) -> Node` — a árvore imutável.
+- `diff(antiga, nova) -> list[Patch]` — o delta mínimo, keyed.
+- Dê `key` aos nós para o diff casar corretamente.
+- Próximo: [estado e rebuilds](state.md).
+
+---
+
+# File: docs/tutorial/style.md — https://mauriciobenjamin700.github.io/tempest-core/tutorial/style/
+
+# 2. Estilo
+
+O estilo é **inline e tipado** — sem folhas de estilo, sem cascata, sem
+especificidade. Um `Style` é um objeto Pydantic que cada renderizador traduz para
+o seu alvo (CSS no web, propriedades Qt/Compose no nativo).
+
+```python
+from tempest_core import Container, Style, Text, Widget
+from tempest_core import Color, Edge
+
+
+def cartao() -> Widget:
+    return Container(
+        key="cartao",
+        style=Style(
+            padding=Edge.all(16),  # (1)!
+            gap=8.0,
+            background=Color.from_hex("#f5f5f5"),  # (2)!
+            radius=12.0,
+        ),
+        children=[Text(content="Num cartão", key="t")],
+    )
+```
+
+1. `Edge.all(16)` = 16px nos quatro lados. Há também `Edge.symmetric(vertical=…,
+   horizontal=…)` e `Edge(top=…, right=…, …)`.
+2. `Color.from_hex("#f5f5f5")` → `Color(r, g, b, a)`. No web isso vira
+   `rgba(...)`; o valor cruza a fronteira como `{r, g, b, a}`.
+
+## Todo número é finito
+
+Um campo numérico de `Style` — e de qualquer widget — recusa `nan`, `inf` e
+`-inf`:
+
+```python
+from tempest_core import Style
+
+Style(width=float("nan"))
+# ValidationError: width — Input should be a finite number
+```
+
+Parece severo para um valor que ninguém digita de propósito. Mas ninguém digita:
+ele **chega**, de dado de fora.
+
+```python
+metricas = await backend.get("/metrics")  # {"carga_pct": "NaN"}
+Style(width=float(metricas["carga_pct"]))  # float("NaN") == nan
+```
+
+Uma divisão por zero, um sensor sem leitura, um campo que o backend serializou
+como a string `"NaN"` — e o `nan` entra na árvore sem nenhum sinal.
+
+!!! danger "Por que isso não pode passar"
+    `nan` e `inf` **não têm token em JSON**, e todo renderizador que este core
+    alimenta é alcançado por JSON. O encoder do Python escreve as palavras cruas
+    `NaN`/`Infinity`, e nenhum `JSON.parse` de browser aceita.
+
+    O estrago não é a propriedade errada: é o **lote inteiro** que a carrega. Um
+    `nan` num `width` derruba o batch de patches que ia junto — inclusive as
+    mudanças de widgets que não têm nada a ver com ele.
+
+    Foi medido na issue #160 do tempestweb: uma métrica que chegou como `"NaN"`
+    matou o lote dentro da decodificação do cliente — antes do transporte, antes
+    do renderizador, antes de qualquer diagnóstico —, e o erro visível apareceu
+    **um rebuild depois**, como `patch path out of range`, num app bar cuja
+    segunda ação simplesmente nunca tinha sido entregue. Em 3 de 7 reproduções
+    não houve **nenhuma** linha de console.
+
+!!! tip "Limite não substitui finitude"
+    `Style.opacity` (`ge=0.0, le=1.0`) já recusava `inf` — mas só porque
+    `inf <= 1.0` é falso. Um limite de um lado só não segura: `text_scale` e
+    `aspect_ratio` têm `gt=0.0`, e `inf > 0.0` é verdadeiro. Por isso a guarda é
+    de **finitude**, não de faixa.
+
+Recusar na construção é o ponto: o `ValidationError` nomeia o campo na linha que
+montou o widget. Valide onde o número entra:
+
+```python
+import math
+
+from tempest_core import Style
+
+
+def largura_da_barra(bruto: str) -> Style:
+    """Converte o número do backend, caindo para 0 quando não é finito."""
+    carga = float(bruto)
+    return Style(width=carga if math.isfinite(carga) else 0.0)
+
+
+print(largura_da_barra("42.5").width)  # 42.5
+print(largura_da_barra("NaN").width)  # 0.0
+```
+
+## Contraste de uma cor que você não escolheu
+
+Os papéis do tema já saem com contraste conferido. Uma cor que vem de fora (a marca
+do cliente, por exemplo) não: meça antes de escrever em cima dela.
+
+```python
+from tempest_core import Color, contrast_ratio, relative_luminance
+
+marca = Color.from_hex("#f97316")
+branco = Color.from_hex("#ffffff")
+preto = Color.from_hex("#000000")
+
+print(round(relative_luminance(marca), 3))  # 0.325
+print(round(contrast_ratio(marca, branco), 2))  # 2.8
+print(round(contrast_ratio(marca, preto), 2))  # 7.49
+
+texto = max((branco, preto), key=lambda cor: contrast_ratio(marca, cor))
+print(texto.to_hex())  # #000000
+```
+
+- `contrast_ratio(a, b)` é a razão do WCAG 2.x, de `1.0` (mesma cor) a `21.0`
+  (preto no branco). Texto normal pede `4.5`; texto grande e elemento gráfico, `3.0`.
+- `relative_luminance(cor)` é a luminância que entra nessa conta, de `0.0` a `1.0`.
+- As duas ignoram o alfa. Para uma cor translúcida, componha antes com
+  `cor.overlay(fundo, cor.a)`.
+- `Color.from_hex` (e a validação do Pydantic) aceitam só dígitos hexadecimais
+  ASCII (`#RGB`, `#RRGGBB` ou `#RRGGBBAA`, com ou sem `#`): sinais, espaços,
+  underscores e dígitos Unicode levantam `ValueError`.
+
+## Animação implícita
+
+Declare uma `Transition` e a mudança de propriedades é animada em vez de saltar:
+
+```python
+from tempest_core import Curve, Transition
+
+Style(transition=Transition(duration_ms=300, curve=Curve.EASE_IN_OUT))
+```
+
+!!! tip "Tema = valores de Style"
+    Não há motor de tema mágico: um tema é só um conjunto de `Color`/`Style` que a
+    sua `view` aplica. Trocar de tema é a view produzindo Styles diferentes.
+
+## Escape hatch de HTML (`tag` / `attrs`)
+
+Todo `Widget` carrega dois campos opcionais de "dica de renderizador" — `tag` e
+`attrs` — para o renderizador HTML/SSR (`tempestweb`). Eles são ignorados pelos
+renderizadores nativos (Qt/Compose), assim como `semantics`/`focusable` já são.
+
+```python
+from tempest_core import Container, Text, Widget
+
+
+def barra_de_navegacao() -> Widget:
+    return Container(
+        key="nav",
+        tag="nav",  # (1)!
+        attrs={"id": "topo", "aria-label": "Principal"},  # (2)!
+        children=[
+            Text(
+                content="Início",
+                tag="a",
+                attrs={"href": "/", "hx-get": "/", "hx-target": "#main"},  # (3)!
+            ),
+        ],
+    )
+```
+
+1. `tag` sobrescreve o elemento HTML semântico emitido (`<nav>` em vez do
+   `<div>` padrão); `None` deixa o renderizador escolher o elemento natural.
+2. `attrs` é um `dict[str, str]` de atributos HTML arbitrários (`id`, `class`,
+   `data-*`, `aria-*`).
+3. É por aqui que atributos HTMX (`hx-*`) entram na saída SSR sem precisar de um
+   campo dedicado no core.
+
+!!! info "Por que um escape hatch tipado"
+    O core é agnóstico de renderizador; ele não modela toda tag/atributo HTML.
+    `tag`/`attrs` fluem pelo `build()` para as `props` do nó (como qualquer outro
+    campo), então o renderizador HTML os consome e os demais os ignoram — sem
+    caso especial.
+
+## Recapitulando
+
+- `Style` é tipado e inline; sem cascata CSS.
+- `Color.from_hex`, `Edge.all/symmetric`, `Transition` cobrem o dia a dia.
+- `contrast_ratio` diz se um texto é legível sobre uma cor que veio de fora.
+- Cada renderizador traduz o mesmo `Style` para o seu alvo.
+- Todo número é finito: `nan`/`inf` são recusados na construção, porque JSON
+  não os representa e um só deles derruba o lote de patches inteiro.
+- Veja a [referência da API](../reference.md) para tudo.
+
+---
+
+# File: docs/tutorial/state.md — https://mauriciobenjamin700.github.io/tempest-core/tutorial/state/
+
+# 1. Estado e rebuilds
+
+Uma UI viva = estado + uma função do estado para a árvore. O **`App`** segura o
+estado, roda sua `view(app)` e, quando o estado muda, reconstrói e diffa — emitindo
+patches por um callback `apply_patches`.
+
+```python
+from dataclasses import dataclass
+
+from tempest_core import App, Column, Text, Widget
+
+
+@dataclass
+class Estado:
+    valor: int = 0
+
+
+patches_emitidos = []
+
+
+def view(app: App[Estado]) -> Widget:
+    return Column(children=[Text(content=f"Contagem: {app.state.valor}", key="lbl")])
+
+
+app = App(state=Estado(), view=view, apply_patches=patches_emitidos.append)  # (1)!
+app.start()  # (2)!
+app.set_state(lambda s: setattr(s, "valor", 1))  # (3)!
+```
+
+1. `apply_patches` recebe a lista de patches de cada tick. Um renderizador a
+   aplica; aqui só guardamos.
+2. `start()` constrói a cena inicial.
+3. `set_state` muta o estado e **agenda um rebuild coalescido** — várias mudanças
+   no mesmo tick viram um único diff.
+
+!!! note "A view é pura"
+    `view()` só **lê** `app.state` e descreve a UI. Mudar estado é trabalho dos
+    handlers, via `set_state`. A view nunca muta nada.
+
+!!! note "Entrega falha não desalinha a árvore"
+    `apply_patches` é o seu renderizador, e renderizador falha: o socket cai, o
+    cliente não decodifica, o encoder recusa o payload. Quando a chamada levanta,
+    o `App` **não** adota a cena nova — a baseline continua descrevendo o que o
+    renderizador realmente tem.
+
+    Isso é o que torna a perda reparável sozinha. O rebuild seguinte diffa a
+    partir da árvore de verdade, então o trabalho que o lote perdido carregava é
+    regerado — inclusive um `insert`, que é justamente o que um diff posterior
+    não recuperaria se a baseline tivesse andado.
+
+## Navegação também é estado
+
+A navegação vive no próprio `App`: `app.push(route)` / `app.pop()` /
+`app.replace(route)` / `app.reset(stack)` mudam a rota no topo da pilha e agendam
+rebuild. O `app.nav` é a `NavStack` só de leitura — a `view` lê `app.nav.top`
+(e `app.nav.can_pop`) e desenha a tela. Sem nó de IR novo: trocar de rota é a view
+produzindo uma árvore diferente.
+
+## Recapitulando
+
+- `App(state, view, apply_patches)` + `start()` inicia a UI.
+- `set_state(mutator)` agenda um rebuild coalescido → diff → patches.
+- `app.push` / `app.pop` / `app.reset` é navegação como estado (rota lida em `app.nav.top`).
+- A baseline só avança depois que os patches foram entregues; entrega que
+  falha é reparada pelo rebuild seguinte.
+- Próximo: [estilo](style.md).
+
+---
+
+# File: docs/tutorial/design-system.md — https://mauriciobenjamin700.github.io/tempest-core/tutorial/design-system/
+
+# 3. Design system (variantes → Material 3)
+
+O `tempest-core` traz um **design system** com **ergonomia de API do Chakra**
+(`variant` / `size` / `color_scheme`) ancorado em **Material 3**. Em vez de
+escrever cores e espaçamentos à mão, você descreve a *intenção* e um **resolver
+puro** produz o `Style` concreto a partir dos tokens do `Theme`. 🚀
+
+## Botões, campos, seleção, slider
+
+Os resolvers interativos vivem em `variants.py` e cada um resolve um `Style`:
+
+```python
+from tempest_core import IconButton, Theme
+from tempest_core import Input
+from tempest_core import FieldVariant
+
+field = Input(value="", field_variant=FieldVariant.FILLED, color_scheme="primary")
+button = IconButton(icon="settings", color_scheme="primary", label="Abrir ajustes")
+```
+
+!!! info "Estados (hover/press/disabled/focus)"
+    Os resolvers interativos têm um irmão `*_states` que devolve a tabela por
+    estado, que os renderizadores aplicam em eventos reais de ponteiro/foco.
+
+## Superfícies e layout (H3)
+
+A camada de **superfícies** é não interativa, então **não tem tabela de
+estados**: ela só escolhe como a caixa é preenchida e se projeta uma sombra de
+elevação.
+
+```python
+from tempest_core import CardVariant
+from tempest_core import Card, HStack, Surface, VStack
+from tempest_core import Spacer, Text
+
+card = Card(  # (1)!
+    variant=CardVariant.OUTLINED,
+    color_scheme="primary",  # (2)!
+    children=[
+        HStack(
+            gap="md",
+            children=[  # (3)!
+                Text(content="Título"),
+                Spacer(),  # (4)!
+                Text(content="42"),
+            ],
+        ),
+    ],
+)
+```
+
+1. `Card` = `Surface` + padding + `Column`. As três variantes são `ELEVATED`
+   (fundo de superfície + sombra), `FILLED` (preenchimento tonal, sem sombra) e
+   `OUTLINED` (borda fina, sem sombra).
+2. `color_scheme="neutral"` usa os papéis de superfície; um papel (`"primary"`, …)
+   tinge com os papéis tonais `*_container` / `on_*_container`.
+3. `gap="md"` é um **passo de token** resolvido pela escala de espaçamento do
+   tema; um `float` cru também é aceito (compatibilidade).
+4. `Spacer()` é um espaçador flexível (`grow=1.0`) que empurra os vizinhos para as
+   pontas.
+
+!!! tip "Elevação é uma `Shadow`, não um campo novo"
+    A elevação Material 3 é realizada como uma `Shadow` mapeada do nível
+    (`elevation=0..5`) — **nenhum campo novo de `Style`** foi adicionado. Por isso
+    `len(Style.model_fields)` permanece o mesmo.
+
+## Exibição de dados e feedback (H4)
+
+A camada de **feedback** adiciona três famílias de cor de status do Material 3 —
+`success` / `warning` / `info` — e dois novos resolvers: `resolve_badge_variant`
+(badge / tag / chip) e `resolve_alert_variant` (alert / banner). Alertas, como
+superfícies, são **não interativos** (sem tabela de estados).
+
+```python
+from tempest_core import Alert, Badge, Stat
+from tempest_core import AlertVariant, BadgeVariant
+
+ok = Badge(label="LIVE", variant=BadgeVariant.SUBTLE, color_scheme="success")  # (1)!
+note = Alert(  # (2)!
+    title="Salvo",
+    body="Suas alterações estão no ar.",
+    variant=AlertVariant.LEFT_ACCENT,
+    color_scheme="success",
+)
+metric = Stat(
+    label="Usuários ativos", value="1.2k", delta="+12%", delta_up=True
+)  # (3)!
+```
+
+1. Badge: `SOLID` (papel + on-papel), `SUBTLE` (par `*_container` / `on_*_container`,
+   seguro para AA) ou `OUTLINE` (transparente + borda no papel).
+2. Alert: `SUBTLE` (padrão), `SOLID`, `LEFT_ACCENT` / `TOP_ACCENT` (preenchimento
+   sutil + uma borda direcional grossa no papel saturado; os renderizadores
+   espelham o lado físico sob RTL).
+3. `Stat` tinge o delta com o papel `success` (alta) ou `error` (baixa).
+
+!!! warning "Contraste: por que `SUBTLE` usa o par `*_container`"
+    Um papel de status saturado sobre branco pode **falhar no WCAG-AA** (medido:
+    `success` sólido = 3.02). Por isso as superfícies de status sutis usam o par
+    tonal `*_container` / `on_*_container` (≈13.7 de contraste), que passa no AA.
+    As famílias de status são geradas de sementes semânticas fixas (verde / âmbar /
+    azul) e continuam **aditivas + retrocompatíveis** — nenhum campo novo de
+    `Style`.
+
+`Alert` / `Stat` / `ProgressStepper` são novos componentes; `Tag` é um preset
+estático (não selecionável) de `Chip`. `Badge` / `Banner` / `Avatar` /
+`EmptyState` / `SegmentedControl` / `Rating` / `Chip` foram re-tematizados sobre os
+tokens, e os call sites antigos continuam funcionando (o `tone` legado mapeia para
+`color_scheme`).
+
+## Navegação (H5)
+
+Barras, painéis e abas também são **temáticos** — e sem nenhum resolver, enum ou
+campo de `Style` novo: a fase H5 é um **skin pass** que reaproveita os resolvers
+que você já conhece. As barras (`AppBar` / `Footer` / `Sidebar` / `Drawer`) usam o
+resolver de superfície do H3; o item ativo da `NavBar` é uma pílula de destaque
+(resolver de badge do H4) e os inativos são *ghost* (resolver de variante do H1).
+
+```python
+from tempest_core import Tabs
+from tempest_core import AppBar, NavBar, SearchBar
+
+bar = AppBar(title="Caixa de entrada", color_scheme="primary")  # (1)!
+busca = SearchBar(value="", on_change=lambda e: None, color_scheme="primary")  # (2)!
+nav = NavBar(
+    items=["Início", "Busca", "Você"], active=0, on_select=lambda i: None
+)  # (3)!
+abas = Tabs(tabs=["Resumo", "Atividade"], active=0, on_select=lambda i: None)  # (4)!
+```
+
+1. `AppBar` / `Footer` / `CollapsingAppBar` resolvem a superfície (fundo + sombra
+   de elevação + container tingido) via `resolve_surface_variant`; a cor do título
+   é o conteúdo legível da superfície. O `variant` (`ELEVATED` / `FILLED` /
+   `OUTLINED`) e o `color_scheme` valem aqui também.
+2. `SearchBar` resolve o `Input` interno com `resolve_field_variant` (campo
+   conduzido pelo foco), a pílula externa com `resolve_surface_variant` e o botão
+   de limpar vira um `IconButton` (o ícone `x`).
+3. `NavBar`: o item ativo é uma **pílula de destaque** (`resolve_badge_variant`
+   `SOLID`) no papel do `color_scheme`; os inativos são `resolve_variant` `GHOST`
+   (neutro). `on_select` recebe o índice tocado.
+4. `Tabs` (componente novo): cada aba é um texto `GHOST`; a aba ativa toma a cor do
+   papel **mais um indicador de sublinhado** — uma fina `SideBorder` inferior no
+   papel de destaque (apenas campos existentes de `Border` / `SideBorder`).
+
+!!! tip "Ergonomia idêntica à dos botões"
+    Todo componente de navegação aceita `color_scheme` / `size` / `theme` / `media`
+    e um `style=` explícito por cima — a mesma API do `Button`. Os call sites
+    antigos (`AppBar(title=…)`, `NavBar(items=…, …)`, `Burger(on_click=…)`)
+    continuam funcionando sem mudança: os props do H5 são aditivos.
+
+!!! note "`Burger` agora é um `IconButton`"
+    `Burger` baixa para um `IconButton` com o ícone `menu` (`GHOST`), reaproveitando
+    o sistema de ícones. O antigo prop `glyph` permanece como **fallback
+    descontinuado** (retrocompatível), mas o botão sempre mostra o ícone real.
+
+## Componentes de pesquisa (H6) 🔬
+
+A última camada do design system é o kit **pesquisa / ciência de dados**: os
+componentes que um pesquisador acadêmico usa para mostrar o resultado de um modelo
+ONNX / [`ort-vision-sdk`](https://github.com/mauriciobenjamin700/ort-vision-sdk) de
+ponta a ponta. Tudo baixa para primitivas **já existentes** (composição) ou para
+uma lista de comandos do `Canvas` (gráficos / overlays) — **sem campo novo de
+`Style`, sem resolver novo e sem comando novo de desenho**.
+
+### Cartões de métrica e selo de confiança
+
+```python
+from tempest_core import ConfidenceBadge, MetricCard, StatCard
+
+# Card (H3) + Stat (H4) — rótulo, valor e uma tendência tingida (success/error).
+acuracia = MetricCard(label="Acurácia", value="92%", delta="+3%", delta_up=True)
+
+# Preset compacto (superfície "filled").
+total = StatCard(label="Imagens", value="1.024")
+
+# Badge (H4) colorido pela confiança: ≥80% = success, ≥50% = warning, < = error.
+confianca = ConfidenceBadge(confidence=0.92, label="gato")  # pílula "gato 92%"
+```
+
+!!! info "`confidence_scheme`"
+    O selo escolhe a família de cor com a função pura
+    `confidence_scheme(conf, *, high=0.8, mid=0.5)` → `"success"` / `"warning"` /
+    `"error"`. Use-a também para colorir suas próprias afordâncias de confiança.
+
+### Gráficos sobre o `Canvas`
+
+```python
+from tempest_core import BarChart, ChartSeries, LineChart
+
+linha = LineChart(
+    series=[
+        ChartSeries(points=[0.1, 0.4, 0.35, 0.8], label="loss", color_scheme="primary"),
+    ]
+)
+barras = BarChart(values=[3.0, 5.0, 2.0], labels=["a", "b", "c"])
+```
+
+Os dados de uma série são um `ChartSeries` congelado (`points` + `label` +
+`color_scheme` opcional), não uma lista crua, então um gráfico plota várias séries
+nomeadas. O `BarChart` também aceita uma `values: list[float]` simples para o caso
+de série única. Cada gráfico emite uma lista de comandos do `Canvas`
+**determinística** — a suíte de conformância fixa a sequência.
+
+Série sem `color_scheme` pega a cor de `chart_palette`, derivada do tema e com
+contraste mínimo contra a `surface`; o eixo usa `nice_ticks`. `AreaChart`,
+`PieChart` e `RadarChart` usam as mesmas duas peças — tudo em
+[Gráficos](../gallery/charts.md).
+
+!!! note "Vocabulário de desenho — sem `DrawLine`"
+    Uma linha é `MoveTo` + uma sequência de `LineTo` + um `StrokeCmd`; uma barra é
+    `DrawRect` + `FillCmd`; os rótulos do eixo Y são `DrawText` (ancorado na
+    baseline, sem campo de alinhamento → alinhados à direita estimando a largura do
+    texto). Nenhum comando de desenho novo foi introduzido.
+
+### Overlay de detecção
+
+```python
+from tempest_core import DetectionBox, DetectionOverlay
+
+overlay = DetectionOverlay(
+    image_src="foto.jpg",
+    boxes=[
+        DetectionBox(x1=0.1, y1=0.2, x2=0.5, y2=0.6, name="gato", conf=0.93),
+    ],
+)
+```
+
+Um `DetectionBox` é `xyxy` **normalizado em `[0, 1]`** — independente de resolução,
+multiplicado pelo tamanho do canvas na hora de desenhar. O overlay é um `Stack` de
+uma `Image` (`fit=COVER`) sob um `Canvas` que desenha cada caixa
+(`DrawRect` + `StrokeCmd`, cor por `confidence_scheme(box.conf)`) com uma legenda
+`"{name} {conf:.0%}"`. O motor **não** depende do `ort-vision-sdk` — o adaptador
+`Detection` → `DetectionBox` mora no lado do tempestroid.
+
+### Fluxo selecionar imagem → resultado
+
+```python
+from tempest_core import ResultView
+
+view = ResultView(
+    label="Envie uma foto",
+    on_pick=lambda uri: app.set_state(...),  # roda a inferência
+    result=overlay,  # o widget que você montou do resultado
+)
+```
+
+### `DataTable` com ordenação e paginação
+
+A `DataTable` ganhou cores temáticas e afordâncias **conduzidas pelo app** (o
+componente não guarda estado — espelha o padrão das listas do E1): o app mantém
+`sort_column` / `sort_ascending` / `page` e passa as linhas já ordenadas.
+
+```python
+from tempest_core import DataTable
+
+tabela = DataTable(
+    columns=["Classe", "Confiança"],
+    rows=linhas_ordenadas,  # o app ordena
+    sort_column=1,
+    sort_ascending=False,
+    on_sort=lambda col: app.ordenar(col),
+    page=0,
+    page_size=10,
+    on_page=lambda p: app.ir_para(p),
+)
+```
+
+A coluna ativa mostra a seta ▲/▼; com `on_sort` os cabeçalhos viram botões; com
+`page_size` a tabela projeta a fatia da página atual e desenha um paginador
+prev/next. `Calendar` / `Clock` também migraram para os tokens do tema (o visual
+padrão passa da paleta escura antiga para o M3 claro).
+
+## Recapitulando
+
+- `variant` / `size` / `color_scheme` descrevem a intenção; o resolver puro produz
+  o `Style`.
+- Superfícies (`Card` / `Surface` / `resolve_surface_variant`) são não
+  interativas: elevação, preenchimento tonal ou borda.
+- Feedback (`Badge` / `Alert` / `Stat` / `resolve_badge_variant` /
+  `resolve_alert_variant`) traz as famílias de status `success` / `warning` /
+  `info` — subtle usa o par `*_container` para AA.
+- Navegação (`AppBar` / `NavBar` / `Tabs` / `SearchBar`) é um skin pass: barras via
+  resolver de superfície, item ativo via pílula de destaque, abas com sublinhado —
+  sem resolver/enum/campo novo.
+- Pesquisa (`MetricCard` / `StatCard` / `ConfidenceBadge` / `DetectionOverlay` /
+  `ResultView`) e os gráficos (`LineChart` / `BarChart` / `AreaChart` /
+  `PieChart` / `RadarChart`) compõem primitivas e desenham via lista de comandos
+  do `Canvas` — determinística, sem comando de desenho novo; os gráficos dividem
+  uma paleta e uma escala; `confidence_scheme` mapeia confiança → status; a `DataTable`
+  ganha ordenação/paginação conduzidas pelo app.
+- `HStack` / `VStack` aceitam `gap` por passo de token; `Spacer` é um flex.
+- Um `style=` explícito sempre é mesclado por cima.
+- Próximo: [chaves e identidade](keys.md).
+
+---
+
+# File: docs/tutorial/i18n.md — https://mauriciobenjamin700.github.io/tempest-core/tutorial/i18n/
+
+# 5. Idioma e tempo relativo
+
+Toda tela de lista mostra quando algo aconteceu: "há 3 minutos", "ontem", "em 2
+dias". Feito na mão, esse texto erra sempre nos mesmos lugares — "há 1
+minutos", "há 0 segundos", "há 60 minutos" — e cada tela erra de um jeito.
+
+O core resolve isso com `relative_time`, que fala a mesma língua do resto do app:
+o mesmo `Locale` que você já passa para `translate`. 🌍
+
+## O `Locale` e o `translate`
+
+O `Locale` é contexto de entrada, como o `Theme`: a view lê, ele não vira nó da
+árvore. O `translate` (apelidado `t`) procura a chave na tabela do idioma e
+interpola com `str.format`:
+
+```python
+from tempest_core import Locale, translate
+
+textos = {
+    "pt": {"ola": "Olá, {nome}"},
+    "en": {"ola": "Hello, {nome}"},
+}
+
+print(translate("ola", Locale(language="pt"), textos, nome="Ana"))
+print(translate("ola", Locale(language="en"), textos, nome="Ana"))
+print(translate("tchau", Locale(language="pt"), textos))
+```
+
+```text
+Olá, Ana
+Hello, Ana
+tchau
+```
+
+Chave ausente devolve a própria chave — a tela degrada para o texto do
+desenvolvedor em vez de quebrar.
+
+## `relative_time`: um delta, uma frase
+
+`relative_time` recebe um **delta em segundos** (`alvo - agora`): negativo é
+passado, positivo é futuro.
+
+```python
+from tempest_core import Locale, relative_time
+
+pt = Locale(language="pt", region="BR")
+en = Locale(language="en")
+
+for delta in (-1, -45, -90, -3_600, -86_400, 172_800):
+    print(f"{delta:>8} | {relative_time(delta, pt):<14} | {relative_time(delta, en)}")
+```
+
+```text
+      -1 | agora          | now
+     -45 | há 45 segundos | 45 seconds ago
+     -90 | há 2 minutos   | 2 minutes ago
+   -3600 | há 1 hora      | 1 hour ago
+  -86400 | ontem          | yesterday
+  172800 | em 2 dias      | in 2 days
+```
+
+Sem `locale`, vale o `Locale()` padrão, que é português: `relative_time(-45)`
+devolve `"há 45 segundos"`.
+
+!!! info "Por que segundos, e não `datetime`?"
+    O core é puro e determinístico: ele não lê relógio. "Agora" é decisão do
+    app — no browser é o relógio do cliente, no desktop é outro. Receber o delta
+    deixa a função testável sem congelar tempo.
+
+Com `datetime`, o delta é uma subtração:
+
+```python
+from datetime import datetime, timezone
+
+from tempest_core import Locale, relative_time
+
+enviado_em = datetime(2026, 9, 27, 14, 0, tzinfo=timezone.utc)
+agora = datetime(2026, 9, 27, 14, 3, 10, tzinfo=timezone.utc)
+
+print(relative_time((enviado_em - agora).total_seconds(), Locale(language="pt")))
+```
+
+```text
+há 3 minutos
+```
+
+## As regras, escritas
+
+1. **Janela do "agora"**: menos de 30 segundos, para qualquer lado — zero
+   incluído — é `"agora"` / `"now"`. Nunca "há 0 segundos".
+2. **Unidade**: segundos abaixo de 1 minuto, minutos abaixo de 1 hora, horas
+   abaixo de 1 dia, dias abaixo de 1 semana, semanas abaixo de 30 dias, meses
+   abaixo de 365 dias, e anos daí em diante.
+3. **Arredondamento**: meio para cima, como o `Math.round` do JavaScript. Então
+   89 s é "1 minuto" e 90 s é "2 minutos".
+4. **Arredondou até o limite, sobe de unidade**: 59,5 s vira "1 minuto", nunca
+   "60 segundos"; 23,5 h vira "ontem", nunca "24 horas".
+5. **Singular** só quando a quantidade é exatamente 1.
+
+!!! note "Mês é 30 dias, ano é 365"
+    A conta não conhece calendário, de propósito: o resultado depende só do
+    delta, e sai idêntico no tempestweb e no tempestroid. Pelo mesmo motivo,
+    "ontem" quer dizer "um dia de 24 horas atrás", não "o dia anterior do
+    calendário".
+
+!!! warning "`nan` e infinito são recusados"
+    `relative_time(float("nan"))` levanta `ValueError`. Um delta que não é número
+    é dado ruim chegando de fora, e "há inf anos" na tela só esconderia isso.
+
+## Outro idioma, ou outro texto
+
+As frases vêm de `RELATIVE_TIME_TRANSLATIONS` e passam pelo mesmo `translate`.
+Para acrescentar um idioma ou trocar uma frase, passe `translations` com as
+chaves que quiser:
+
+```python
+from tempest_core import Locale, relative_time
+
+es = {"es": {"relative_time.past.minute.other": "hace {n} minutos"}}
+
+print(relative_time(-180, Locale(language="es"), es))
+print(relative_time(-3_600, Locale(language="es"), es))
+```
+
+```text
+hace 3 minutos
+1 hour ago
+```
+
+A chave que a sua tabela não trouxe cai no inglês
+(`RELATIVE_TIME_FALLBACK_LANGUAGE`), uma a uma — nunca vaza a chave crua. Idioma
+sem tabela nenhuma também cai no inglês.
+
+??? tip "As chaves"
+    `relative_time.now`, e `relative_time.<past|future>.<unidade>.<one|other>`,
+    com `<unidade>` em `second`, `minute`, `hour`, `day`, `week`, `month`,
+    `year`. O `{n}` é a quantidade já arredondada.
+
+## Recapitulando
+
+- `relative_time(delta, locale)` recebe `alvo - agora` em segundos e responde no
+  idioma do `Locale` do app.
+- Menos de 30 s é "agora"; arredondamento meio para cima; arredondou até o
+  limite, sobe de unidade.
+- `translations` acrescenta idioma ou troca frase; o que faltar cai no inglês.
+- `nan`/infinito levantam `ValueError`.
+
+---
+
+# File: docs/reference.md — https://mauriciobenjamin700.github.io/tempest-core/reference/
+
+# Referência da API
+
+Os símbolos públicos do `tempest_core`, gerados a partir das docstrings.
+
+::: tempest_core
+    options:
+      show_root_heading: false
+      heading_level: 2

@@ -1,0 +1,2484 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="O core de UI agnóstico de renderizador — IR, reconciliador, estado, estilo e widgets — compartilhado pelo tempestroid e pelo tempestweb.">
+      
+      
+        <meta name="author" content="Mauricio Benjamin">
+      
+      
+        <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-core/gallery/research/">
+      
+      
+        <link rel="prev" href="../br-forms-pickers/">
+      
+      
+        <link rel="next" href="../charts/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="pt">
+        
+          <link rel="alternate" href="../../en/gallery/research/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Pesquisa - tempest-core</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pesquisa" class="md-skip">
+          Ir para o conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="tempest-core" class="md-header__button md-logo" aria-label="tempest-core" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tempest-core
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Pesquisa
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Selecione o idioma">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="pt" class="md-select__link">
+              Português (Brasil)
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../en/gallery/research/" hreflang="en" class="md-select__link">
+              English (US)
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando a pesquisa
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mauriciobenjamin700/tempest-core" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="tempest-core" class="md-nav__button md-logo" aria-label="tempest-core" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tempest-core
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mauriciobenjamin700/tempest-core" title="Ir ao repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial — build & diff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Estado e rebuilds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/style/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Estilo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/design-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Design system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Chaves e identidade
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/i18n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Idioma e tempo relativo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Galeria de componentes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Galeria de componentes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Texto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../buttons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Botões
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout e estrutura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seleção
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mídia & Canvas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indicators-lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicadores & listas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation-gestures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animação & gestos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navegação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surfaces-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Superfícies & cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dates-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datas & disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tabelas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br-forms-pickers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulários BR & seletores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pesquisa
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pesquisa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cartoes-de-metrica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cartões de métrica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cartões de métrica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metriccard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MetricCard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MetricCard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statcard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StatCard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="StatCard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confidencebadge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ConfidenceBadge
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ConfidenceBadge">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confidence_scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        confidence_scheme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="confidence_scheme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assinatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assinatura
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graficos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gráficos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlay-de-deteccao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overlay de detecção
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overlay de detecção">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detectionbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DetectionBox
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DetectionBox">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detectionoverlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DetectionOverlay
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DetectionOverlay">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fluxo-selecionar-resultado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fluxo selecionar → resultado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fluxo selecionar → resultado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resultview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResultView
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ResultView">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recapitulando" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recapitulando
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../charts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gráficos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eventos & handlers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referência da API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cartoes-de-metrica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cartões de métrica
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cartões de métrica">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#metriccard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MetricCard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MetricCard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statcard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        StatCard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="StatCard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confidencebadge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ConfidenceBadge
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ConfidenceBadge">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confidence_scheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        confidence_scheme
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="confidence_scheme">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#assinatura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assinatura
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#graficos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gráficos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlay-de-deteccao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overlay de detecção
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Overlay de detecção">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detectionbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DetectionBox
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DetectionBox">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detectionoverlay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DetectionOverlay
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DetectionOverlay">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fluxo-selecionar-resultado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fluxo selecionar → resultado
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fluxo selecionar → resultado">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resultview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResultView
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ResultView">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recapitulando" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recapitulando
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="pesquisa">Pesquisa<a class="headerlink" href="#pesquisa" title="Permanent link">&para;</a></h1>
+<p>O kit de <strong>pesquisa / ciência de dados</strong> é a camada que um pesquisador acadêmico
+usa para mostrar o resultado de um modelo ONNX /
+<a href="https://github.com/mauriciobenjamin700/ort-vision-sdk"><code>ort-vision-sdk</code></a> de ponta
+a ponta: cartões de métrica num dashboard, <a href="../charts/">gráficos</a>, caixas de
+detecção sobre uma imagem e o fluxo <em>escolher imagem → mostrar resultado</em>. Tudo aqui <strong>abaixa para primitivas que já existem</strong> (composição) ou
+para uma <strong>lista de comandos do <code>Canvas</code></strong> (gráficos / overlays) — nenhum campo
+novo de <code>Style</code>, nenhum resolver novo e <strong>nenhum comando de desenho novo</strong> é
+introduzido. 🔬</p>
+<div class="admonition info">
+<p class="admonition-title">O que você aprende aqui</p>
+<ul>
+<li>Como <code>MetricCard</code> / <code>StatCard</code> compõem o <strong><code>Card</code> (H3) + <code>Stat</code> (H4)</strong> sem
+  inventar primitiva.</li>
+<li>Como a função pura <code>confidence_scheme</code> mapeia confiança → status e alimenta
+  tanto o <code>ConfidenceBadge</code> quanto o <code>DetectionOverlay</code>.</li>
+<li>Por que um <code>DetectionBox</code> é <strong><code>xyxy</code> normalizado em <code>[0, 1]</code></strong> e como ele vira
+  caixas sobre uma <code>Image</code>.</li>
+<li>Como o <code>ResultView</code> arranja o fluxo picker → resultado sem guardar estado.</li>
+</ul>
+</div>
+<h2 id="cartoes-de-metrica">Cartões de métrica<a class="headerlink" href="#cartoes-de-metrica" title="Permanent link">&para;</a></h2>
+<p>O bloco de topo de um dashboard: um número grande com um rótulo e uma tendência.
+Nada aqui é uma primitiva nova — os cartões <strong>compõem</strong> o <code>Card</code> e o <code>Stat</code>, e o
+selo de confiança compõe o <code>Badge</code>. A cor de status sai toda de uma única função
+pura, <code>confidence_scheme</code>.</p>
+<h3 id="metriccard"><code>MetricCard</code><a class="headerlink" href="#metriccard" title="Permanent link">&para;</a></h3>
+<p>Uma métrica de dashboard dentro de um cartão temático: rótulo, valor e uma
+tendência opcional tingida (<code>success</code> para cima, <code>error</code> para baixo). No caso
+mínimo você passa só <code>label</code> e <code>value</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">MetricCard</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">acuracia</span> <span class="o">=</span> <span class="n">MetricCard</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;Acurácia&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">&quot;92%&quot;</span><span class="p">,</span> <span class="n">delta</span><span class="o">=</span><span class="s2">&quot;+3%&quot;</span><span class="p">,</span> <span class="n">delta_up</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Precisa de um mini-gráfico ao lado do número? O slot <code>trailing</code> aceita qualquer
+widget — por exemplo um <code>LineChart</code> fazendo as vezes de <em>sparkline</em>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ChartSeries</span><span class="p">,</span> <span class="n">LineChart</span><span class="p">,</span> <span class="n">MetricCard</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">spark</span> <span class="o">=</span> <span class="n">LineChart</span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">series</span><span class="o">=</span><span class="p">[</span><span class="n">ChartSeries</span><span class="p">(</span><span class="n">points</span><span class="o">=</span><span class="p">[</span><span class="mf">0.80</span><span class="p">,</span> <span class="mf">0.86</span><span class="p">,</span> <span class="mf">0.89</span><span class="p">,</span> <span class="mf">0.92</span><span class="p">])],</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">width</span><span class="o">=</span><span class="mf">96.0</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">height</span><span class="o">=</span><span class="mf">40.0</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">acuracia</span> <span class="o">=</span> <span class="n">MetricCard</span><span class="p">(</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Acurácia&quot;</span><span class="p">,</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">value</span><span class="o">=</span><span class="s2">&quot;92%&quot;</span><span class="p">,</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">delta</span><span class="o">=</span><span class="s2">&quot;+3%&quot;</span><span class="p">,</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">delta_up</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="n">color_scheme</span><span class="o">=</span><span class="s2">&quot;success&quot;</span><span class="p">,</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="n">trailing</span><span class="o">=</span><span class="n">spark</span><span class="p">,</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props">Props<a class="headerlink" href="#props" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Padrão</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>A legenda da métrica (mostrada apagada/muted).</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>O valor da métrica (grande e proeminente).</td>
+</tr>
+<tr>
+<td><code>delta</code></td>
+<td><code>str \| None</code></td>
+<td><code>None</code></td>
+<td>A linha de tendência (ex.: <code>"+12%"</code>); <code>None</code> esconde.</td>
+</tr>
+<tr>
+<td><code>delta_up</code></td>
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>Se o delta é positivo (tingido de <code>success</code>) ou negativo (<code>error</code>).</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"neutral"</code></td>
+<td>A família de papéis M3 com que a superfície do cartão tinge.</td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>CardVariant</code></td>
+<td><code>ELEVATED</code></td>
+<td>O tratamento da superfície (elevated / filled / outlined).</td>
+</tr>
+<tr>
+<td><code>trailing</code></td>
+<td><code>Widget \| None</code></td>
+<td><code>None</code></td>
+<td>Um widget opcional à direita do bloco de stat (sparkline, ícone…).</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>O tema cujos tokens resolvem a superfície e o stat. <strong>Não entra na IR.</strong></td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Snapshot de viewport (aceito por paridade; <strong>não usado</strong> aqui).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">É <code>Card</code> + <code>Stat</code>, não uma primitiva nova</p>
+<p>O <code>render</code> do <code>MetricCard</code> monta um <code>Stat</code> (o bloco rótulo/valor/delta da H4) e
+o embrulha num <code>Card</code> (a superfície da H3). Quando <code>trailing</code> está setado, o
+stat e o widget extra entram num <code>Row</code> centralizado; senão o stat é o corpo
+direto. Nada além dessas duas primitivas compostas — o cartão herda de graça
+todo o comportamento de superfície e de tokens delas.</p>
+</div>
+<h3 id="statcard"><code>StatCard</code><a class="headerlink" href="#statcard" title="Permanent link">&para;</a></h3>
+<p>Um <strong>preset compacto</strong> do <code>MetricCard</code>: exatamente o mesmo componente, só que com a
+superfície mais densa por padrão (<code>filled</code> em vez de <code>elevated</code>). Serve para uma
+grade apertada de números:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">StatCard</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">total</span> <span class="o">=</span> <span class="n">StatCard</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;Imagens&quot;</span><span class="p">,</span> <span class="n">value</span><span class="o">=</span><span class="s2">&quot;1.024&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_1">Props<a class="headerlink" href="#props_1" title="Permanent link">&para;</a></h4>
+<p>O <code>StatCard</code> <strong>herda todos os props do <code>MetricCard</code></strong> — a única diferença é o
+padrão de <code>variant</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Padrão</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>variant</code></td>
+<td><code>CardVariant</code></td>
+<td><code>FILLED</code></td>
+<td>A superfície densa do preset (sobreponha para retunar).</td>
+</tr>
+<tr>
+<td><em>(demais)</em></td>
+<td>—</td>
+<td><em>(iguais ao <code>MetricCard</code>)</em></td>
+<td><code>label</code>, <code>value</code>, <code>delta</code>, <code>delta_up</code>, <code>color_scheme</code>, <code>trailing</code>, <code>theme</code>, <code>media</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Quando cada um</p>
+<p>Use <code>MetricCard</code> (elevado) para os KPIs de destaque de uma tela; use <code>StatCard</code>
+(preenchido, mais apertado) para uma fileira/grade de números secundários que
+não devem competir por atenção. Como <code>StatCard</code> <strong>é</strong> um <code>MetricCard</code>, todo
+prop continua valendo — inclusive dá para sobrepor <code>variant</code> de volta para
+<code>ELEVATED</code> se quiser.</p>
+</div>
+<h3 id="confidencebadge"><code>ConfidenceBadge</code><a class="headerlink" href="#confidencebadge" title="Permanent link">&para;</a></h3>
+<p>Uma pílula de status que mostra a confiança de um modelo, colorida por limiar.
+Compõe o <code>Badge</code> (H4), escolhe o <code>color_scheme</code> via <code>confidence_scheme</code> e rotula
+como uma porcentagem arredondada. Um <code>label</code> opcional vira prefixo:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ConfidenceBadge</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Pílula verde &quot;gato 92%&quot; (&gt;= 80% =&gt; success).</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">confianca</span> <span class="o">=</span> <span class="n">ConfidenceBadge</span><span class="p">(</span><span class="n">confidence</span><span class="o">=</span><span class="mf">0.92</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;gato&quot;</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c1"># Sem rótulo, só a porcentagem — e com limiares próprios.</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="n">bruta</span> <span class="o">=</span> <span class="n">ConfidenceBadge</span><span class="p">(</span><span class="n">confidence</span><span class="o">=</span><span class="mf">0.63</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">mid</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>  <span class="c1"># &quot;63%&quot;, amber</span>
+</span></code></pre></div>
+<h4 id="props_2">Props<a class="headerlink" href="#props_2" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Padrão</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>confidence</code></td>
+<td><code>float</code></td>
+<td><em>(obrigatório)</em></td>
+<td>A confiança do modelo em <code>[0, 1]</code>.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>Um prefixo opcional (ex.: a classe prevista) antes da porcentagem.</td>
+</tr>
+<tr>
+<td><code>high</code></td>
+<td><code>float</code></td>
+<td><code>0.8</code></td>
+<td>O limiar de <code>success</code> passado ao <code>confidence_scheme</code>.</td>
+</tr>
+<tr>
+<td><code>mid</code></td>
+<td><code>float</code></td>
+<td><code>0.5</code></td>
+<td>O limiar de <code>warning</code> passado ao <code>confidence_scheme</code>.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>O tema cujos tokens resolvem a pílula. <strong>Não entra na IR.</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Variante <code>SUBTLE</code> por acessibilidade</p>
+<p>O selo pinta com <code>BadgeVariant.SUBTLE</code> (o par tonal <em>container</em>, seguro para
+WCAG-AA), <strong>não</strong> com <code>SOLID</code>. Um <code>SOLID</code> pintaria branco sobre o papel de
+status saturado — <code>success</code> (~3.02) e <code>warning</code> (~4.0) <strong>falham</strong> o contraste
+AA. A escolha espelha a decisão da H4 e mantém o selo legível em qualquer
+família de status.</p>
+</div>
+<h3 id="confidence_scheme"><code>confidence_scheme</code><a class="headerlink" href="#confidence_scheme" title="Permanent link">&para;</a></h3>
+<p>A função pura por trás de toda cor de confiança do kit. É o clássico semáforo:
+<code>&gt;= high</code> é verde (<code>"success"</code>), <code>&gt;= mid</code> é âmbar (<code>"warning"</code>), abaixo é vermelho
+(<code>"error"</code>). Como é pura e determinística, todo componente conduzido por confiança
+(selo, caixa de detecção) colore de forma consistente:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">confidence_scheme</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">confidence_scheme</span><span class="p">(</span><span class="mf">0.92</span><span class="p">)</span>  <span class="c1"># &quot;success&quot;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">confidence_scheme</span><span class="p">(</span><span class="mf">0.63</span><span class="p">)</span>  <span class="c1"># &quot;warning&quot;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">confidence_scheme</span><span class="p">(</span><span class="mf">0.31</span><span class="p">)</span>  <span class="c1"># &quot;error&quot;</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">confidence_scheme</span><span class="p">(</span><span class="mf">0.63</span><span class="p">,</span> <span class="n">high</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span> <span class="n">mid</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>  <span class="c1"># &quot;warning&quot; (limiares próprios)</span>
+</span></code></pre></div>
+<h4 id="assinatura">Assinatura<a class="headerlink" href="#assinatura" title="Permanent link">&para;</a></h4>
+<p><code>confidence_scheme(conf: float, *, high: float = 0.8, mid: float = 0.5) -&gt; str</code></p>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Tipo</th>
+<th>Padrão</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conf</code></td>
+<td><code>float</code></td>
+<td><em>(obrigatório)</em></td>
+<td>O score de confiança, tipicamente em <code>[0, 1]</code>.</td>
+</tr>
+<tr>
+<td><code>high</code></td>
+<td><code>float</code></td>
+<td><code>0.8</code></td>
+<td>Limiar <strong>inclusivo</strong> a partir do qual o score lê como alto (<code>"success"</code>).</td>
+</tr>
+<tr>
+<td><code>mid</code></td>
+<td><code>float</code></td>
+<td><code>0.5</code></td>
+<td>Limiar <strong>inclusivo</strong> a partir do qual lê como médio (<code>"warning"</code>); abaixo, baixo (<code>"error"</code>).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Limiares inclusivos, comparação em cascata</p>
+<p>A comparação é <code>conf &gt;= high</code> primeiro, depois <code>conf &gt;= mid</code>, senão <code>error</code> —
+logo os limiares são <strong>inclusivos</strong> (exatamente <code>0.8</code> com o padrão já é
+<code>success</code>). Passe seus próprios <code>high</code> / <code>mid</code> para recalibrar sem trocar de
+função: o <code>ConfidenceBadge</code> e o <code>DetectionOverlay</code> repassam esses dois nomes
+direto para cá.</p>
+</div>
+<h2 id="graficos">Gráficos<a class="headerlink" href="#graficos" title="Permanent link">&para;</a></h2>
+<p><code>ChartSeries</code>, <code>LineChart</code> e <code>BarChart</code> ganharam página própria, junto com
+<code>AreaChart</code>, <code>PieChart</code> e <code>RadarChart</code> e a paleta e a escala que os cinco
+compartilham: veja <a href="../charts/">Gráficos</a>. Eles continuam importáveis de
+<code>tempest_core.components.research</code>, então nada que já os usava quebra.</p>
+<h2 id="overlay-de-deteccao">Overlay de detecção<a class="headerlink" href="#overlay-de-deteccao" title="Permanent link">&para;</a></h2>
+<p>Um resultado de detecção de objetos é uma imagem com caixas por cima. O engine
+<strong>não</strong> depende do <code>ort-vision-sdk</code>: as caixas chegam normalizadas em <code>[0, 1]</code>, o
+que as deixa independentes de resolução, e o adaptador de um resultado <code>Detection</code>
+real para <code>DetectionBox</code> mora do lado do tempestroid, não aqui.</p>
+<h3 id="detectionbox"><code>DetectionBox</code><a class="headerlink" href="#detectionbox" title="Permanent link">&para;</a></h3>
+<p>Uma caixa de detecção <strong><code>xyxy</code> normalizada em <code>[0, 1]</code></strong> — as coordenadas são
+frações da largura/altura do canvas (<code>0</code> = esquerda/topo, <code>1</code> = direita/baixo),
+multiplicadas pelo tamanho em pixels só na hora de desenhar. É um modelo
+<strong>congelado</strong> (<code>frozen</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">DetectionBox</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">gato</span> <span class="o">=</span> <span class="n">DetectionBox</span><span class="p">(</span><span class="n">x1</span><span class="o">=</span><span class="mf">0.10</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="mf">0.20</span><span class="p">,</span> <span class="n">x2</span><span class="o">=</span><span class="mf">0.50</span><span class="p">,</span> <span class="n">y2</span><span class="o">=</span><span class="mf">0.60</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;gato&quot;</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.93</span><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_3">Props<a class="headerlink" href="#props_3" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Padrão</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x1</code></td>
+<td><code>float</code></td>
+<td><em>(obrigatório)</em></td>
+<td>A borda esquerda como fração da largura (<code>[0, 1]</code>).</td>
+</tr>
+<tr>
+<td><code>y1</code></td>
+<td><code>float</code></td>
+<td><em>(obrigatório)</em></td>
+<td>A borda de topo como fração da altura (<code>[0, 1]</code>).</td>
+</tr>
+<tr>
+<td><code>x2</code></td>
+<td><code>float</code></td>
+<td><em>(obrigatório)</em></td>
+<td>A borda direita como fração da largura (<code>[0, 1]</code>).</td>
+</tr>
+<tr>
+<td><code>y2</code></td>
+<td><code>float</code></td>
+<td><em>(obrigatório)</em></td>
+<td>A borda de baixo como fração da altura (<code>[0, 1]</code>).</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>Um rótulo de classe opcional desenhado ao lado da caixa.</td>
+</tr>
+<tr>
+<td><code>conf</code></td>
+<td><code>float</code></td>
+<td><code>1.0</code></td>
+<td>A confiança em <code>[0, 1]</code> (dita a cor da caixa e a porcentagem do rótulo).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Normalizado = resolução-independente</p>
+<p>Como as coordenadas são frações, a <strong>mesma</strong> caixa desenha certo em qualquer
+tamanho de canvas — troque o <code>width</code>/<code>height</code> do overlay e as caixas
+acompanham. É a convenção <code>xyxy</code> normalizada comum, mas sem acoplar o engine a
+nenhuma SDK de visão. Escreva um adaptador <code>det.box.xyxy</code> → <code>DetectionBox</code> no
+seu app.</p>
+</div>
+<h3 id="detectionoverlay"><code>DetectionOverlay</code><a class="headerlink" href="#detectionoverlay" title="Permanent link">&para;</a></h3>
+<p>Uma imagem com caixas de detecção por cima. Abaixa para um <code>Stack</code> de uma <code>Image</code>
+base (<code>fit=COVER</code>) sob um <code>Canvas</code> de overlay; cada <code>DetectionBox</code> é multiplicada
+pelo tamanho do canvas e desenhada como um retângulo traçado, colorido por
+<code>confidence_scheme</code>, com uma legenda <code>"{name} {conf:.0%}"</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">DetectionBox</span><span class="p">,</span> <span class="n">DetectionOverlay</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">overlay</span> <span class="o">=</span> <span class="n">DetectionOverlay</span><span class="p">(</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">image_src</span><span class="o">=</span><span class="s2">&quot;foto.jpg&quot;</span><span class="p">,</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">boxes</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        <span class="n">DetectionBox</span><span class="p">(</span><span class="n">x1</span><span class="o">=</span><span class="mf">0.10</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="mf">0.20</span><span class="p">,</span> <span class="n">x2</span><span class="o">=</span><span class="mf">0.50</span><span class="p">,</span> <span class="n">y2</span><span class="o">=</span><span class="mf">0.60</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;gato&quot;</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.93</span><span class="p">),</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="n">DetectionBox</span><span class="p">(</span><span class="n">x1</span><span class="o">=</span><span class="mf">0.55</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="mf">0.30</span><span class="p">,</span> <span class="n">x2</span><span class="o">=</span><span class="mf">0.90</span><span class="p">,</span> <span class="n">y2</span><span class="o">=</span><span class="mf">0.80</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;cão&quot;</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.61</span><span class="p">),</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="p">],</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">width</span><span class="o">=</span><span class="mf">320.0</span><span class="p">,</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">height</span><span class="o">=</span><span class="mf">320.0</span><span class="p">,</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_4">Props<a class="headerlink" href="#props_4" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Padrão</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image_src</code></td>
+<td><code>str</code></td>
+<td><em>(obrigatório)</em></td>
+<td>A fonte da imagem (URL ou caminho de asset) a emoldurar.</td>
+</tr>
+<tr>
+<td><code>boxes</code></td>
+<td><code>list[DetectionBox]</code></td>
+<td><code>[]</code></td>
+<td>As caixas normalizadas a desenhar.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>float</code></td>
+<td><code>320.0</code></td>
+<td>A largura do canvas/imagem, em pixels lógicos.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td><code>float</code></td>
+<td><code>320.0</code></td>
+<td>A altura do canvas/imagem, em pixels lógicos.</td>
+</tr>
+<tr>
+<td><code>high</code></td>
+<td><code>float</code></td>
+<td><code>0.8</code></td>
+<td>O limiar de <code>success</code> passado ao <code>confidence_scheme</code>.</td>
+</tr>
+<tr>
+<td><code>mid</code></td>
+<td><code>float</code></td>
+<td><code>0.5</code></td>
+<td>O limiar de <code>warning</code> passado ao <code>confidence_scheme</code>.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>O tema cujos tokens dão a cor do rótulo. <strong>Não entra na IR.</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title"><code>Stack(Image + Canvas)</code> — cada caixa é traço + rótulo, sem comando novo</p>
+<p>O overlay é um <code>Stack</code> da <code>Image</code> (<code>COVER</code>) sob um <code>Canvas</code>. Cada caixa vira um
+<code>DrawRect</code> + <code>StrokeCmd</code> (na cor de <code>confidence_scheme(box.conf, high=..., mid=...)</code>)
+e, quando há legenda, um pequeno fundo (<code>DrawRect</code> + <code>FillCmd</code>) mais o texto
+<code>DrawText</code> no par <code>on_&lt;scheme&gt;</code> para contraste. Cada caixa colore consistente
+com o <code>ConfidenceBadge</code> porque as duas passam pela <strong>mesma</strong> função. Nenhum
+comando de desenho novo é introduzido.</p>
+</div>
+<h2 id="fluxo-selecionar-resultado">Fluxo selecionar → resultado<a class="headerlink" href="#fluxo-selecionar-resultado" title="Permanent link">&para;</a></h2>
+<p>O último elo: escolher uma imagem, rodar a inferência e mostrar o resultado. O
+componente <strong>não guarda estado</strong> — o app é dono da inferência e monta o widget de
+resultado; o <code>ResultView</code> só arranja o picker e o resultado numa coluna.</p>
+<h3 id="resultview"><code>ResultView</code><a class="headerlink" href="#resultview" title="Permanent link">&para;</a></h3>
+<p>Empilha um <code>ImagePicker</code> sobre um slot <code>result</code> opcional — o widget que o app
+constrói a partir da saída do modelo (um <code>DetectionOverlay</code>, um <code>MetricCard</code>, um
+<code>ConfidenceBadge</code> ou um gráfico):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">DetectionBox</span><span class="p">,</span> <span class="n">DetectionOverlay</span><span class="p">,</span> <span class="n">ResultView</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">def</span><span class="w"> </span><span class="nf">ao_escolher</span><span class="p">(</span><span class="n">uri</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Roda a inferência e guarda o resultado no estado do app.&quot;&quot;&quot;</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="o">...</span>  <span class="c1"># o app roda o modelo e faz set_state com o widget montado</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="n">view</span> <span class="o">=</span> <span class="n">ResultView</span><span class="p">(</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Envie uma foto&quot;</span><span class="p">,</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="n">on_pick</span><span class="o">=</span><span class="n">ao_escolher</span><span class="p">,</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="n">result</span><span class="o">=</span><span class="n">DetectionOverlay</span><span class="p">(</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        <span class="n">image_src</span><span class="o">=</span><span class="s2">&quot;foto.jpg&quot;</span><span class="p">,</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>        <span class="n">boxes</span><span class="o">=</span><span class="p">[</span><span class="n">DetectionBox</span><span class="p">(</span><span class="n">x1</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">y1</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">x2</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">y2</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;gato&quot;</span><span class="p">,</span> <span class="n">conf</span><span class="o">=</span><span class="mf">0.93</span><span class="p">)],</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>    <span class="p">),</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_5">Props<a class="headerlink" href="#props_5" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Tipo</th>
+<th>Padrão</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>O URI da imagem escolhida (repassado ao picker; <code>""</code> até escolher).</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>Um título opcional acima do picker.</td>
+</tr>
+<tr>
+<td><code>on_pick</code></td>
+<td><code>Callable[[str], Any]</code></td>
+<td><em>(obrigatório)</em></td>
+<td>Chamado com o URI da imagem escolhida na seleção.</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td><code>Widget \| None</code></td>
+<td><code>None</code></td>
+<td>O widget de resultado abaixo do picker; <code>None</code> mostra só o picker.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>O tema cujos tokens dão o espaçamento. <strong>Não entra na IR.</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">O app é dono da inferência</p>
+<p>O <code>render</code> monta um <code>Column</code> de um <code>ImagePicker</code> e, quando setado, o <code>result</code>.
+O componente não roda modelo nenhum: você trata o <code>on_pick</code>, roda a inferência,
+monta o widget de resultado (overlay, cartão, gráfico…) e o passa de volta em
+<code>result</code> num rebuild. Isso mantém o <code>ResultView</code> sem estado e reusável para
+<strong>qualquer</strong> tarefa de visão — classificação, detecção ou segmentação.</p>
+</div>
+<h2 id="recapitulando">Recapitulando<a class="headerlink" href="#recapitulando" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Tudo compõe ou desenha</strong> — nenhum componente de pesquisa inventa primitiva,
+  campo de <code>Style</code>, resolver ou comando de desenho novo.</li>
+<li><strong>Cartões</strong>: <code>MetricCard</code> = <code>Card</code> (H3) + <code>Stat</code> (H4); <code>StatCard</code> é o mesmo,
+  preset <code>filled</code> compacto; <code>ConfidenceBadge</code> = <code>Badge</code> (H4) <code>SUBTLE</code>, colorido por
+  <code>confidence_scheme</code>.</li>
+<li><strong><code>confidence_scheme(conf, *, high=0.8, mid=0.5)</code></strong> é a função pura e
+  determinística por trás de toda cor de confiança: <code>&gt;= high</code> → <code>success</code>,
+  <code>&gt;= mid</code> → <code>warning</code>, senão <code>error</code>.</li>
+<li><strong>Gráficos</strong> moraram aqui e agora têm a <a href="../charts/">página deles</a>, com uma
+  paleta e uma escala compartilhadas.</li>
+<li><strong>Detecção</strong>: <code>DetectionBox</code> é <code>xyxy</code> normalizado em <code>[0, 1]</code>; o
+  <code>DetectionOverlay</code> é um <code>Stack(Image COVER + Canvas)</code> que colore cada caixa pela
+  mesma <code>confidence_scheme</code>, sem depender do <code>ort-vision-sdk</code>.</li>
+<li><strong><code>ResultView</code></strong> arranja <code>ImagePicker</code> + slot <code>result</code> sem estado — o app roda a
+  inferência e monta o resultado.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar ao topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé" >
+        
+          
+          <a href="../br-forms-pickers/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Formulários BR &amp; seletores">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Formulários BR & seletores
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../charts/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Gráficos">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                Gráficos
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mauricio Benjamin — MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/mauriciobenjamin700/tempest-core" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

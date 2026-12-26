@@ -1,0 +1,3760 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="O core de UI agnóstico de renderizador — IR, reconciliador, estado, estilo e widgets — compartilhado pelo tempestroid e pelo tempestweb.">
+      
+      
+        <meta name="author" content="Mauricio Benjamin">
+      
+      
+        <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-core/en/gallery/navigation/">
+      
+      
+        <link rel="prev" href="../animation-gestures/">
+      
+      
+        <link rel="next" href="../surfaces-cards/">
+      
+      
+        
+          <link rel="alternate" href="../../../gallery/navigation/" hreflang="pt">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Navigation - tempest-core</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#navigation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="tempest-core" class="md-header__button md-logo" aria-label="tempest-core" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tempest-core
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Navigation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Mudar para o modo escuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo escuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-purple"  aria-label="Mudar para o modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para o modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../../gallery/navigation/" hreflang="pt" class="md-select__link">
+              Português (Brasil)
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English (US)
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mauriciobenjamin700/tempest-core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="tempest-core" class="md-nav__button md-logo" aria-label="tempest-core" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tempest-core
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mauriciobenjamin700/tempest-core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial — build & diff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. State and rebuilds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/style/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Styling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/design-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Design system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/keys/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Keys and identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/i18n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Language and relative time
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component gallery
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Component gallery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../buttons/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buttons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Layout & structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Media & Canvas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indicators-lists/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Indicators & lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overlays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overlays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animation-gestures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animation & gestures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bars
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#appbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AppBar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AppBar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsingappbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CollapsingAppBar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CollapsingAppBar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Header">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#footer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Footer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Footer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tabrail-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tab/rail navigation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tab/rail navigation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#navbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NavBar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="NavBar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tabs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#breadcrumb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breadcrumb
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Breadcrumb">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crumbs-with-a-destination-breadcrumbitem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crumbs with a destination: BreadcrumbItem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#colors-in-your-stylesheet-unstyled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Colors in your stylesheet: unstyled
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#side-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side menu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Side menu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#burger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Burger
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Burger">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drawer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drawer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Drawer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing-widgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing (widgets)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Routing (widgets)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#navigator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Navigator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TabView
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TabView">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TabBar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TabBar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routedrawer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RouteDrawer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RouteDrawer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bar-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bar fields
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bar fields">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#searchbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SearchBar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SearchBar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stepper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stepper
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stepper">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recap
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surfaces-cards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surfaces & cards
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../feedback/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dates-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dates & disclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br-forms-pickers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BR forms & pickers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../research/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../charts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Charts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events & handlers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bars
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bars">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#appbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AppBar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AppBar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collapsingappbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CollapsingAppBar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CollapsingAppBar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Header">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#footer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Footer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Footer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tabrail-navigation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tab/rail navigation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tab/rail navigation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#navbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NavBar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="NavBar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tabs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tabs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#breadcrumb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breadcrumb
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Breadcrumb">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crumbs-with-a-destination-breadcrumbitem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crumbs with a destination: BreadcrumbItem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#colors-in-your-stylesheet-unstyled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Colors in your stylesheet: unstyled
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#side-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side menu
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Side menu">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#burger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Burger
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Burger">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drawer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drawer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Drawer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#routing-widgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Routing (widgets)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Routing (widgets)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#navigator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Navigator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Navigator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TabView
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TabView">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tabbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TabBar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="TabBar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#routedrawer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RouteDrawer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="RouteDrawer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bar-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bar fields
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Bar fields">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#searchbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SearchBar
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SearchBar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stepper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stepper
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stepper">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#props_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Props
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recap
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="navigation">Navigation<a class="headerlink" href="#navigation" title="Permanent link">&para;</a></h1>
+<p>Navigation in <code>tempest-core</code> splits into <strong>two families</strong>. The <strong>components</strong>
+are page pieces that <strong>lower to primitives</strong> (<code>Row</code>/<code>Column</code>/<code>Container</code>) and
+resolve their look from the <code>Theme</code> tokens — bars, tabs, rails and bar fields. The
+<strong>routing widgets</strong> are the IR nodes that host the <em>route stack</em> in the tree:
+<code>Navigator</code>, <code>TabView</code>, <code>TabBar</code> and <code>RouteDrawer</code>. Both families import from the
+root (<code>from tempest_core import ...</code>); what differs is what they do, not where
+they live. 🚀</p>
+<div class="admonition info">
+<p class="admonition-title">What you'll learn here</p>
+<ul>
+<li>The top/bottom <strong>bars</strong> (<code>AppBar</code>, <code>CollapsingAppBar</code>, <code>Header</code>, <code>Footer</code>)
+  and how they resolve their <strong>surface</strong> from theme tokens.</li>
+<li>The <strong>tab/rail</strong> navigation (<code>NavBar</code>, <code>Tabs</code>, <code>Breadcrumb</code>): active item as
+  a <strong>highlight pill</strong>, active tab with an <strong>underline</strong>, selection
+  <strong>controlled by the app</strong>.</li>
+<li>The <strong>side menu</strong> (<code>Burger</code>, <code>Drawer</code>): <code>Burger</code> lowers to an <code>IconButton</code>;
+  <code>Drawer</code> is a <strong>controlled</strong> panel.</li>
+<li>The <strong>routing widgets</strong> (<code>Navigator</code>, <code>TabView</code>, <code>TabBar</code>, <code>RouteDrawer</code>) —
+  the IR nodes that host the route stack.</li>
+<li>The <strong>bar fields</strong> (<code>SearchBar</code>, <code>Stepper</code>) assembled over primitives.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">One place to import from</p>
+<p>Everything public comes from the root: <code>from tempest_core import AppBar,
+NavBar, Navigator, TabView, TabBar, RouteDrawer</code>. The submodules still exist,
+but you no longer have to know which one a symbol lives in.</p>
+</div>
+<h2 id="bars">Bars<a class="headerlink" href="#bars" title="Permanent link">&para;</a></h2>
+<p>Bars are page-structure <code>Component</code>s. <code>AppBar</code>, <code>Footer</code> and <code>CollapsingAppBar</code>
+resolve their <strong>surface</strong> (background + elevation shadow + tinted container) via
+<code>resolve_surface_variant</code>, exactly like a card; the title/content color is that
+surface's legible content. <code>Header</code> reads colors and spacing straight from the
+<code>Theme</code> tokens.</p>
+<h3 id="appbar"><code>AppBar</code><a class="headerlink" href="#appbar" title="Permanent link">&para;</a></h3>
+<p>A top application bar: optional <code>leading</code>, <code>title</code> and trailing <code>actions</code>. In the
+minimal case you pass only the <code>title</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppBar</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Button</span><span class="p">,</span> <span class="n">IconButton</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">bar</span> <span class="o">=</span> <span class="n">AppBar</span><span class="p">(</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Inbox&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">leading</span><span class="o">=</span><span class="n">IconButton</span><span class="p">(</span><span class="n">icon</span><span class="o">=</span><span class="s2">&quot;arrow_back&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Back&quot;</span><span class="p">),</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">actions</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="n">IconButton</span><span class="p">(</span><span class="n">icon</span><span class="o">=</span><span class="s2">&quot;search&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Search&quot;</span><span class="p">),</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="n">Button</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;New&quot;</span><span class="p">),</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="p">],</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;elevated&quot;</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">color_scheme</span><span class="o">=</span><span class="s2">&quot;primary&quot;</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props">Props<a class="headerlink" href="#props" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>The bar's title text.</td>
+</tr>
+<tr>
+<td><code>leading</code></td>
+<td><code>Widget \| None</code></td>
+<td><code>None</code></td>
+<td>Widget before the title (menu/back); omitted when <code>None</code>.</td>
+</tr>
+<tr>
+<td><code>actions</code></td>
+<td><code>list[Widget]</code></td>
+<td><code>[]</code></td>
+<td>Trailing action widgets at the end of the bar.</td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>CardVariant</code></td>
+<td><code>ELEVATED</code></td>
+<td>The surface treatment (elevated / filled / outlined).</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"neutral"</code></td>
+<td>The M3 role family to tint with.</td>
+</tr>
+<tr>
+<td><code>elevation</code></td>
+<td><code>int \| None</code></td>
+<td><code>None</code></td>
+<td>M3 elevation level (0-5) overriding the default.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>The theme whose tokens resolve the surface.</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Viewport snapshot: resolves the elevation and, below the <code>md</code> breakpoint, stacks the actions under the title.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Narrow: the actions drop below the title</p>
+<p>The bar is a row of a title that takes all the slack and actions that do not
+shrink — so on a narrow viewport the last action went off-screen and the whole
+page gained a horizontal scrollbar. Measured at 320px: the right edge of the
+actions landed at x=341, and the logout button became unreachable.</p>
+<p>Pass <code>media</code> and the bar becomes a <strong>column</strong> below the theme's <code>md</code>
+breakpoint (600px by default, and your theme can move it): the title drops its
+<code>grow</code> and the actions stay reachable. The actions also always <strong>wrap</strong>
+(<code>flex_wrap</code>), which already holds a wide set of actions even with no <code>media</code>.</p>
+<p>With no <code>media</code> — or before the first report, while <code>width</code> is still <code>0.0</code> —
+the bar stays a row: <code>0.0</code> means "not reported yet", not "zero pixels wide".</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Surface via resolver, title on top</p>
+<p>The bar is assembled with <code>merge_styles(surface, ...)</code>: <code>resolve_surface_variant</code>
+yields background + elevation + the <strong>legible content color</strong>, and the title
+inherits it. An explicit <code>style</code> is merged <strong>on top</strong> of the resolved surface
+(its set fields win). <code>AppBar(title=…)</code> alone is already an elevated neutral bar.</p>
+</div>
+<h3 id="collapsingappbar"><code>CollapsingAppBar</code><a class="headerlink" href="#collapsingappbar" title="Permanent link">&para;</a></h3>
+<p>A <em>sliver</em>-style bar that shrinks as the user scrolls the content. It doesn't
+listen to scroll itself: the app reads the offset from the list's <code>ScrollEvent</code>,
+stores it in state and passes it back as <code>scroll_offset</code> — the height (and title
+font) is derived from that in pure Python, so the reconciler only diffs
+<code>Style.height</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">CollapsingAppBar</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">bar</span> <span class="o">=</span> <span class="n">CollapsingAppBar</span><span class="p">(</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Gallery&quot;</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">expanded_height</span><span class="o">=</span><span class="mf">200.0</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">collapsed_height</span><span class="o">=</span><span class="mf">56.0</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">scroll_offset</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">scroll</span><span class="p">,</span>  <span class="c1"># (1)!</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">color_scheme</span><span class="o">=</span><span class="s2">&quot;primary&quot;</span><span class="p">,</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<ol>
+<li>You feed <code>scroll_offset</code> from your scrollable list's <code>on_scroll</code>; the bar
+   derives the height and the title font between expanded and collapsed.</li>
+</ol>
+<h4 id="props_1">Props<a class="headerlink" href="#props_1" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>The bar's title text.</td>
+</tr>
+<tr>
+<td><code>expanded_height</code></td>
+<td><code>float</code></td>
+<td><code>200.0</code></td>
+<td>The height at the top of the scroll (offset <code>0</code>).</td>
+</tr>
+<tr>
+<td><code>collapsed_height</code></td>
+<td><code>float</code></td>
+<td><code>56.0</code></td>
+<td>The minimum height once fully collapsed.</td>
+</tr>
+<tr>
+<td><code>scroll_offset</code></td>
+<td><code>float</code></td>
+<td><code>0.0</code></td>
+<td>The current offset (logical px) driven by the app via <code>on_scroll</code>.</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td><code>Color \| None</code></td>
+<td><code>None</code></td>
+<td>Background overriding the resolved surface fill (legacy escape hatch).</td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>CardVariant</code></td>
+<td><code>ELEVATED</code></td>
+<td>The surface treatment (elevated / filled / outlined).</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"neutral"</code></td>
+<td>The M3 role family to tint with.</td>
+</tr>
+<tr>
+<td><code>elevation</code></td>
+<td><code>int \| None</code></td>
+<td><code>None</code></td>
+<td>M3 elevation level (0-5) overriding the default.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>The theme whose tokens resolve the surface.</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Viewport snapshot (parity; forwarded).</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td><code>Style \| None</code></td>
+<td><code>None</code></td>
+<td>Style overlaid on the bar's derived default.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Collapse with no new IR</p>
+<p>The height eases from <code>expanded_height</code> (offset <code>0</code>) down to <code>collapsed_height</code>
+(once the collapse distance is passed), and the title font goes from 28 to 20 in
+step. It's all ordinary <code>Style.height</code>/<code>font_size</code> — no new event, no renderer
+change. The legacy <code>background</code> still wins when set.</p>
+</div>
+<h3 id="header"><code>Header</code><a class="headerlink" href="#header" title="Permanent link">&para;</a></h3>
+<p>A page header band: a title with an optional subtitle. Unlike the other bars, it
+has <strong>no <code>variant</code></strong> — a header is a flat band, not an elevated surface. Colors
+come straight from the tokens (<code>SURFACE_VARIANT</code> fill, <code>ON_SURFACE</code> title,
+<code>ON_SURFACE_VARIANT</code> subtitle):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Header</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">header</span> <span class="o">=</span> <span class="n">Header</span><span class="p">(</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Settings&quot;</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">subtitle</span><span class="o">=</span><span class="s2">&quot;Manage your account and preferences&quot;</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">color_scheme</span><span class="o">=</span><span class="s2">&quot;primary&quot;</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_2">Props<a class="headerlink" href="#props_2" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>The header's primary line.</td>
+</tr>
+<tr>
+<td><code>subtitle</code></td>
+<td><code>str \| None</code></td>
+<td><code>None</code></td>
+<td>Optional secondary line, shown muted under the title.</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str \| None</code></td>
+<td><code>None</code></td>
+<td>Optional M3 role tinting the title; <code>None</code> keeps the neutral <code>ON_SURFACE</code>.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>The theme whose tokens supply colors and spacing.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Tokens only, no resolved surface</p>
+<p><code>Header</code> doesn't go through <code>resolve_surface_variant</code>: it reads <code>SURFACE_VARIANT</code>,
+<code>ON_SURFACE</code> and <code>ON_SURFACE_VARIANT</code> directly, and its typography comes from
+<code>theme.typography("headline_small")</code>/<code>("body_medium")</code>. A <code>color_scheme</code> (other
+than <code>"neutral"</code>) tints only the title with the role color.</p>
+</div>
+<h3 id="footer"><code>Footer</code><a class="headerlink" href="#footer" title="Permanent link">&para;</a></h3>
+<p>A bottom bar holding arbitrary, centered content. It mirrors <code>AppBar</code> on surface
+resolution:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Footer</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Text</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">footer</span> <span class="o">=</span> <span class="n">Footer</span><span class="p">(</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">children</span><span class="o">=</span><span class="p">[</span><span class="n">Text</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">&quot;© 2026 Tempest&quot;</span><span class="p">)],</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;filled&quot;</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">color_scheme</span><span class="o">=</span><span class="s2">&quot;neutral&quot;</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_3">Props<a class="headerlink" href="#props_3" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>children</code></td>
+<td><code>list[Widget]</code></td>
+<td><code>[]</code></td>
+<td>The widgets laid out in the footer (links, labels).</td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>CardVariant</code></td>
+<td><code>ELEVATED</code></td>
+<td>The surface treatment (elevated / filled / outlined).</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"neutral"</code></td>
+<td>The M3 role family to tint with.</td>
+</tr>
+<tr>
+<td><code>elevation</code></td>
+<td><code>int \| None</code></td>
+<td><code>None</code></td>
+<td>M3 elevation level (0-5) overriding the default.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>The theme whose tokens resolve the surface.</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Viewport snapshot (parity; forwarded).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tabrail-navigation">Tab/rail navigation<a class="headerlink" href="#tabrail-navigation" title="Permanent link">&para;</a></h2>
+<p>These components are <strong>presentational selection</strong>: the active index lives in app
+state and is toggled from <code>on_select</code>. Each item lowers to a <code>Button</code> whose handler
+closes over the index — no internal state of its own.</p>
+<h3 id="navbar"><code>NavBar</code><a class="headerlink" href="#navbar" title="Permanent link">&para;</a></h3>
+<p>A horizontal navigation bar with one highlighted item. The active item becomes a
+<strong>highlight pill</strong> (<code>resolve_badge_variant</code>, SOLID, on <code>color_scheme</code>); inactive
+ones are a low-emphasis GHOST treatment (neutral). The bar itself is a resolved
+surface:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">NavBar</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">bar</span> <span class="o">=</span> <span class="n">NavBar</span><span class="p">(</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="n">items</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Home&quot;</span><span class="p">,</span> <span class="s2">&quot;Search&quot;</span><span class="p">,</span> <span class="s2">&quot;Profile&quot;</span><span class="p">],</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">active</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">tab</span><span class="p">,</span>  <span class="c1"># (1)!</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">on_select</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="n">tab</span><span class="o">=</span><span class="n">i</span><span class="p">),</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">color_scheme</span><span class="o">=</span><span class="s2">&quot;primary&quot;</span><span class="p">,</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">)</span>
+</span></code></pre></div>
+<ol>
+<li><strong>App-controlled</strong> selection: <code>NavBar</code> doesn't hold the index — you pass the
+   <code>active</code> from your state and react in <code>on_select</code>.</li>
+</ol>
+<h4 id="props_4">Props<a class="headerlink" href="#props_4" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items</code></td>
+<td><code>list[str]</code></td>
+<td><code>[]</code></td>
+<td>The visible item labels, in order.</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td><code>int</code></td>
+<td><code>0</code></td>
+<td>The index of the currently selected item.</td>
+</tr>
+<tr>
+<td><code>on_select</code></td>
+<td><code>Callable[[int], Any]</code></td>
+<td><em>(required)</em></td>
+<td>Called with the tapped item's index.</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"primary"</code></td>
+<td>The M3 role family the active pill paints with.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>ResponsiveSize</code></td>
+<td><code>Size.MD</code></td>
+<td>The density — a single <code>Size</code> or a per-breakpoint map.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>The theme whose tokens resolve the bar and items.</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Viewport snapshot for a responsive <code>size</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Active item = highlight pill</p>
+<p>The selected item uses <code>resolve_badge_variant(SOLID)</code> — the same highlight pill
+as the badge system — while the others use <code>resolve_variant(GHOST)</code> neutral.
+Each item gets <code>grow=1.0</code>, so they fill the bar evenly.</p>
+</div>
+<h3 id="tabs"><code>Tabs</code><a class="headerlink" href="#tabs" title="Permanent link">&para;</a></h3>
+<p>A tab strip whose active tab carries an <strong>underline</strong>. Each tab is a GHOST button;
+the active one takes the <code>color_scheme</code> role color plus a thin bottom <code>SideBorder</code>
+(2px) as the indicator — using only existing <code>Style</code> fields, <strong>no</strong> new field:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tabs</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">tabs</span> <span class="o">=</span> <span class="n">Tabs</span><span class="p">(</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">tabs</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Overview&quot;</span><span class="p">,</span> <span class="s2">&quot;Activity&quot;</span><span class="p">,</span> <span class="s2">&quot;Settings&quot;</span><span class="p">],</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">active</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">tab</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">on_select</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="n">tab</span><span class="o">=</span><span class="n">i</span><span class="p">),</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">color_scheme</span><span class="o">=</span><span class="s2">&quot;primary&quot;</span><span class="p">,</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_5">Props<a class="headerlink" href="#props_5" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tabs</code></td>
+<td><code>list[str]</code></td>
+<td><code>[]</code></td>
+<td>The visible tab labels, in order.</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td><code>int</code></td>
+<td><code>0</code></td>
+<td>The index of the currently selected tab.</td>
+</tr>
+<tr>
+<td><code>on_select</code></td>
+<td><code>Callable[[int], Any]</code></td>
+<td><em>(required)</em></td>
+<td>Called with the tapped tab's index.</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"primary"</code></td>
+<td>The M3 role family the active tab + underline use.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>ResponsiveSize</code></td>
+<td><code>Size.MD</code></td>
+<td>The density — a single <code>Size</code> or a per-breakpoint map.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>The theme whose tokens resolve the strip and tabs.</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Viewport snapshot for a responsive <code>size</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Active tab = underline, not pill</p>
+<p>Where <code>NavBar</code> highlights with a filled pill, <code>Tabs</code> highlights with the
+<strong>underline indicator</strong>: the active tab takes the role color plus a
+<code>Border(width=2.0, color=accent)</code> on the bottom. Like <code>NavBar</code>, selection is
+controlled by the app via <code>active</code>/<code>on_select</code>.</p>
+</div>
+<h3 id="breadcrumb"><code>Breadcrumb</code><a class="headerlink" href="#breadcrumb" title="Permanent link">&para;</a></h3>
+<p>A trail of crumbs joined by a separator. Colors come from the tokens: the current
+(last) crumb uses <code>ON_SURFACE</code>, the rest <code>ON_SURFACE_VARIANT</code>, and the separators
+<code>ON_SURFACE_VARIANT</code>. If you pass <code>on_select</code>, navigable crumbs become links
+(<code>resolve_variant</code> LINK) — <strong>the last is never tappable</strong>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Breadcrumb</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">trail</span> <span class="o">=</span> <span class="n">Breadcrumb</span><span class="p">(</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">items</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Home&quot;</span><span class="p">,</span> <span class="s2">&quot;Projects&quot;</span><span class="p">,</span> <span class="s2">&quot;tempest-core&quot;</span><span class="p">],</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">separator</span><span class="o">=</span><span class="s2">&quot;/&quot;</span><span class="p">,</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">on_select</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">navigate_to</span><span class="p">(</span><span class="n">i</span><span class="p">),</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">color_scheme</span><span class="o">=</span><span class="s2">&quot;primary&quot;</span><span class="p">,</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_6">Props<a class="headerlink" href="#props_6" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items</code></td>
+<td><code>list[str \| BreadcrumbItem]</code></td>
+<td><code>[]</code></td>
+<td>The crumbs from root to current: labels or <code>BreadcrumbItem</code>s with an <code>href</code>.</td>
+</tr>
+<tr>
+<td><code>separator</code></td>
+<td><code>str</code></td>
+<td><code>"/"</code></td>
+<td>The text drawn between crumbs.</td>
+</tr>
+<tr>
+<td><code>on_select</code></td>
+<td><code>Callable[[int], Any] \| None</code></td>
+<td><code>None</code></td>
+<td>Optional handler with the index of a crumb without <code>href</code>; <code>None</code> keeps those presentational.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>str</code></td>
+<td><code>"Breadcrumb"</code></td>
+<td>The accessible name of the <code>&lt;nav&gt;</code> landmark (<code>aria-label</code>).</td>
+</tr>
+<tr>
+<td><code>unstyled</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Emits no <code>style</code> on the trail; the page's stylesheet does the painting.</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"primary"</code></td>
+<td>The M3 role family the link crumb paints with.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>The theme whose tokens supply colors and the link.</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Viewport snapshot (parity; forwarded).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">The last crumb is always presentational</p>
+<p>Even with <code>on_select</code> set, the current crumb (<code>index == len(items) - 1</code>) is a
+<code>Text</code>, never a <code>Button</code> — you don't navigate to where you already are. Without
+<code>on_select</code>, every crumb is <code>Text</code>.</p>
+</div>
+<h4 id="crumbs-with-a-destination-breadcrumbitem">Crumbs with a destination: <code>BreadcrumbItem</code><a class="headerlink" href="#crumbs-with-a-destination-breadcrumbitem" title="Permanent link">&para;</a></h4>
+<p>A server-rendered (SSR) page has no event loop to resolve <code>on_select</code> — the click
+has to be a real link. The classic case is a folder browser: <code>bucket / photos /
+2026</code>, each step taking you back to its folder. Swap the <code>str</code> for a
+<code>BreadcrumbItem</code> with an <code>href</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Breadcrumb</span><span class="p">,</span> <span class="n">BreadcrumbItem</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">trail</span> <span class="o">=</span> <span class="n">Breadcrumb</span><span class="p">(</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">items</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        <span class="n">BreadcrumbItem</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;bucket&quot;</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="s2">&quot;/b&quot;</span><span class="p">),</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>        <span class="n">BreadcrumbItem</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;photos&quot;</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="s2">&quot;/b/photos&quot;</span><span class="p">),</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        <span class="n">BreadcrumbItem</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;2026&quot;</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="s2">&quot;/b/photos/2026&quot;</span><span class="p">),</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="p">],</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Folders&quot;</span><span class="p">,</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>The tempestweb HTML renderer turns it into:</p>
+<div class="language-html highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&quot;Folders&quot;</span><span class="p">&gt;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/b&quot;</span><span class="p">&gt;</span>bucket<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">aria-hidden</span><span class="o">=</span><span class="s">&quot;true&quot;</span><span class="p">&gt;</span>/<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/b/photos&quot;</span><span class="p">&gt;</span>photos<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">aria-hidden</span><span class="o">=</span><span class="s">&quot;true&quot;</span><span class="p">&gt;</span>/<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/b/photos/2026&quot;</span> <span class="na">aria-current</span><span class="o">=</span><span class="s">&quot;page&quot;</span><span class="p">&gt;</span>2026<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+</span></code></pre></div>
+<p>Piece by piece:</p>
+<ul>
+<li>The root is a <code>&lt;nav&gt;</code> with an <code>aria-label</code> (from <code>label</code>) — screen readers
+  announce a navigation landmark.</li>
+<li>Each <code>BreadcrumbItem</code> with an <code>href</code> becomes <code>&lt;a href&gt;</code>, with the link's
+  typography (color, underline) but <strong>without</strong> the button box.</li>
+<li>The last crumb gets <code>aria-current="page"</code> — with or without an <code>href</code>.</li>
+<li>Separators are <code>aria-hidden</code>: the reader reads the steps, not the slashes.</li>
+</ul>
+<p>You can mix them: <code>str</code> and <code>BreadcrumbItem</code> live in the same list. <code>on_select</code>
+still applies to the crumbs <strong>without</strong> an <code>href</code>; a crumb with an <code>href</code> is
+always a link, and the browser does the navigating.</p>
+<div class="admonition tip">
+<p class="admonition-title">Native (tempestroid)</p>
+<p>Qt and Compose ignore <code>tag</code>/<code>attrs</code>, so there a crumb with an <code>href</code> is text.
+If the same screen runs on both, use <code>str</code> + <code>on_select</code> where you need taps.</p>
+</div>
+<div class="admonition check">
+<p class="admonition-title">A dangerous <code>href</code> is refused at construction</p>
+<p>A crumb label is often data the app did not write (a folder name, a remote
+path). <code>BreadcrumbItem</code> accepts relative references (<code>/b</code>, <code>../</code>,
+<code>?page=2</code>, <code>#top</code>) and <code>http</code>/<code>https</code>; <code>javascript:</code>, <code>data:</code>, <code>vbscript:</code>,
+<code>file:</code> and control characters raise <code>ValidationError</code> — disguised ones too
+(<code>" javascript:"</code>, <code>"java\tscript:"</code>), since that is how a browser reads
+them. The list lives in <code>BREADCRUMB_HREF_SCHEMES</code>.</p>
+</div>
+<h4 id="colors-in-your-stylesheet-unstyled">Colors in your stylesheet: <code>unstyled</code><a class="headerlink" href="#colors-in-your-stylesheet-unstyled" title="Permanent link">&para;</a></h4>
+<p>The trail's colors come from <code>theme</code> and reach the web as an inline <code>style</code>, which
+beats any rule without <code>!important</code>. On a page whose dark mode lives in
+<code>prefers-color-scheme</code>, the current crumb keeps the light theme's color: measured in a
+browser, <code>rgb(25, 25, 26)</code> on a <code>#141218</code> background, a 1.06:1 contrast.</p>
+<p>With <code>unstyled=True</code> no crumb or separator carries a <code>style</code>, and your sheet does the
+painting. Give the root a class through <code>attrs</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Breadcrumb</span><span class="p">,</span> <span class="n">BreadcrumbItem</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">trail</span> <span class="o">=</span> <span class="n">Breadcrumb</span><span class="p">(</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">items</span><span class="o">=</span><span class="p">[</span><span class="n">BreadcrumbItem</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">&quot;bucket&quot;</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="s2">&quot;/b&quot;</span><span class="p">),</span> <span class="s2">&quot;photos&quot;</span><span class="p">],</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">unstyled</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">attrs</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;class&quot;</span><span class="p">:</span> <span class="s2">&quot;crumbs&quot;</span><span class="p">},</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>The HTML already carries what each part is selected by:</p>
+<div class="language-css highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">.</span><span class="nc">crumbs</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span><span class="w"> </span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">.</span><span class="nc">crumbs</span><span class="w"> </span><span class="nt">a</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">.</span><span class="nc">crumbs</span><span class="w"> </span><span class="o">[</span><span class="nt">aria-current</span><span class="o">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--fg</span><span class="p">);</span><span class="w"> </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li>The separator is <code>.crumbs [aria-hidden]</code>, and a tappable crumb (<code>on_select</code>) is
+  <code>.crumbs button</code>.</li>
+<li>tempestweb still writes <code>display: flex; flex-direction: row</code> on the root, because
+  it is a <code>Row</code>.</li>
+<li><code>color_scheme</code> and <code>theme</code> have no effect in this mode. Your own <code>style=</code> still
+  applies to the root.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Only for a screen that has a stylesheet</p>
+<p>The same tree goes to every renderer. Native (tempestroid) has no stylesheet, and
+an <code>unstyled</code> trail reaches it without a text color or size. On a screen that
+runs on both, keep the default.</p>
+</div>
+<p><strong>Recap</strong> 🚀: <code>BreadcrumbItem(label, href)</code> for a real link, <code>str</code> + <code>on_select</code>
+for taps; <code>nav</code> + <code>aria-current</code> + hidden separators come for free; <code>unstyled</code> leaves
+the colors to your stylesheet.</p>
+<h2 id="side-menu">Side menu<a class="headerlink" href="#side-menu" title="Permanent link">&para;</a></h2>
+<h3 id="burger"><code>Burger</code><a class="headerlink" href="#burger" title="Permanent link">&para;</a></h3>
+<p>A hamburger menu button. It <strong>lowers to an <code>IconButton</code></strong> showing the curated
+<code>Icons.MENU</code> glyph in the GHOST variant — so it reuses the H1 variant resolver and
+the icon system (a real line icon, not a literal character). The typical use is to
+toggle a <code>Drawer</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Burger</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">button</span> <span class="o">=</span> <span class="n">Burger</span><span class="p">(</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">on_click</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="n">menu_open</span><span class="o">=</span><span class="ow">not</span> <span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">menu_open</span><span class="p">),</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">color_scheme</span><span class="o">=</span><span class="s2">&quot;neutral&quot;</span><span class="p">,</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_7">Props<a class="headerlink" href="#props_7" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on_click</code></td>
+<td><code>Callable[[], Any]</code></td>
+<td><em>(required)</em></td>
+<td>Invoked on tap (e.g. to toggle a <code>Drawer</code>).</td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>Variant</code></td>
+<td><code>GHOST</code></td>
+<td>The visual treatment (solid/outline/ghost/link).</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"neutral"</code></td>
+<td>The M3 role family to paint with.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>ResponsiveSize</code></td>
+<td><code>Size.MD</code></td>
+<td>The density — a single <code>Size</code> or a per-breakpoint map.</td>
+</tr>
+<tr>
+<td><code>glyph</code></td>
+<td><code>str</code></td>
+<td><code>"☰"</code></td>
+<td><strong>Deprecated</strong>. Backward-compat fallback; the button always shows the <code>menu</code> icon.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>The theme whose tokens resolve the variant.</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Viewport snapshot for a responsive <code>size</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title"><code>glyph</code> is legacy — the icon is always <code>menu</code></p>
+<p>Old versions rendered the <code>glyph</code> character. Today <code>Burger</code> always lowers to the
+<code>IconButton</code> with <code>Icons.MENU</code>; a non-default <code>glyph</code> is carried only as the
+accessible label. To customise the look, pass <code>style</code>.</p>
+</div>
+<h3 id="drawer"><code>Drawer</code><a class="headerlink" href="#drawer" title="Permanent link">&para;</a></h3>
+<p>A <strong>controlled</strong> lateral panel: it shows its <code>children</code> when <code>open</code> is <code>True</code>, and
+collapses to an empty box when <code>False</code>. The <code>open</code> flag lives in app state (toggle
+it from a <code>Burger</code>'s <code>on_click</code>). When open, the panel resolves its surface via
+<code>resolve_surface_variant</code>, mirroring a card:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Drawer</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Text</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="n">panel</span> <span class="o">=</span> <span class="n">Drawer</span><span class="p">(</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="nb">open</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">menu_open</span><span class="p">,</span>  <span class="c1"># (1)!</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">children</span><span class="o">=</span><span class="p">[</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>        <span class="n">Text</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">&quot;Home&quot;</span><span class="p">),</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>        <span class="n">Text</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">&quot;Settings&quot;</span><span class="p">),</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="p">],</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="n">width</span><span class="o">=</span><span class="mf">260.0</span><span class="p">,</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;elevated&quot;</span><span class="p">,</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="p">)</span>
+</span></code></pre></div>
+<ol>
+<li><strong>App-controlled</strong> state: <code>Drawer</code> doesn't hold <code>open</code> — you feed it and toggle
+   it from the <code>Burger</code>.</li>
+</ol>
+<h4 id="props_8">Props<a class="headerlink" href="#props_8" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Whether the drawer is expanded; <code>False</code> collapses to an empty box.</td>
+</tr>
+<tr>
+<td><code>children</code></td>
+<td><code>list[Widget]</code></td>
+<td><code>[]</code></td>
+<td>The widgets stacked inside the open drawer.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>float</code></td>
+<td><code>260.0</code></td>
+<td>The panel width in logical px when open.</td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>CardVariant</code></td>
+<td><code>ELEVATED</code></td>
+<td>The surface treatment (elevated / filled / outlined).</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"neutral"</code></td>
+<td>The M3 role family to tint with.</td>
+</tr>
+<tr>
+<td><code>elevation</code></td>
+<td><code>int \| None</code></td>
+<td><code>None</code></td>
+<td>M3 elevation level (0-5) overriding the default.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>The theme whose tokens resolve the panel surface.</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Viewport snapshot (parity; forwarded).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Lateral panel, not a floating overlay</p>
+<p>The layout model is flex-only (no stacking/overlay), so an open drawer renders
+as a <strong>lateral panel</strong>, not as a floating overlay with a scrim. True overlay is a
+renderer follow-up.</p>
+</div>
+<h2 id="routing-widgets">Routing (widgets)<a class="headerlink" href="#routing-widgets" title="Permanent link">&para;</a></h2>
+<p>These four are <strong>IR widgets</strong>, not components — import them from <code>tempest_core</code>
+directly. They are the navigation surface <em>in the tree</em>: the <code>NavStack</code> (owned by
+<code>App</code>) decides <em>which</em> route is on top, and these widgets lower that into a
+renderable subtree the reconciler diffs on a route change. The node-type names and
+props are <strong>frozen</strong> so both renderers (Qt / Compose) agree by value.</p>
+<h3 id="navigator"><code>Navigator</code><a class="headerlink" href="#navigator" title="Permanent link">&para;</a></h3>
+<p>A navigation-stack host that renders the top screen. The <code>view</code> builds <code>child</code> from
+<code>app.nav.top</code> and wraps it in a <code>Navigator</code>; pushing/popping rebuilds with a
+different <code>child</code>, and <code>depth</code> lets the renderer tell a push (deeper) from a pop
+(shallower) to pick the slide direction:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Navigator</span><span class="p">,</span> <span class="n">Column</span><span class="p">,</span> <span class="n">Text</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">nav</span> <span class="o">=</span> <span class="n">Navigator</span><span class="p">(</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">child</span><span class="o">=</span><span class="n">Column</span><span class="p">(</span><span class="n">children</span><span class="o">=</span><span class="p">[</span><span class="n">Text</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">&quot;Top screen&quot;</span><span class="p">)]),</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">transition</span><span class="o">=</span><span class="s2">&quot;slide&quot;</span><span class="p">,</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">depth</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">nav</span><span class="o">.</span><span class="n">depth</span><span class="p">,</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_9">Props<a class="headerlink" href="#props_9" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>child</code></td>
+<td><code>Widget</code></td>
+<td><em>(required)</em></td>
+<td>The screen currently on top of the stack.</td>
+</tr>
+<tr>
+<td><code>transition</code></td>
+<td><code>str</code></td>
+<td><code>"slide"</code></td>
+<td>Animation hint for a screen swap (<code>"slide"</code> / <code>"fade"</code> / <code>"none"</code>).</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td><code>int</code></td>
+<td><code>0</code></td>
+<td>The current stack depth; the renderer compares it against the previous to pick the direction.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tabview"><code>TabView</code><a class="headerlink" href="#tabview" title="Permanent link">&para;</a></h3>
+<p>A tabbed host: a tab strip plus the active tab's content. The <code>view</code> builds <code>child</code>
+for the active tab; tapping a tab fires <code>on_change</code> with a <code>RouteChangeEvent</code>
+carrying <code>params["index"]</code>, so the handler switches the active tab and rebuilds:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">TabView</span><span class="p">,</span> <span class="n">Column</span><span class="p">,</span> <span class="n">Text</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">view</span> <span class="o">=</span> <span class="n">TabView</span><span class="p">(</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="n">tabs</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Feed&quot;</span><span class="p">,</span> <span class="s2">&quot;Search&quot;</span><span class="p">,</span> <span class="s2">&quot;Profile&quot;</span><span class="p">],</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">active</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">tab</span><span class="p">,</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="n">child</span><span class="o">=</span><span class="n">Column</span><span class="p">(</span><span class="n">children</span><span class="o">=</span><span class="p">[</span><span class="n">Text</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">&quot;Active tab content&quot;</span><span class="p">)]),</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="n">on_change</span><span class="o">=</span><span class="k">lambda</span> <span class="n">e</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="n">tab</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;index&quot;</span><span class="p">]),</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_10">Props<a class="headerlink" href="#props_10" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tabs</code></td>
+<td><code>list[str]</code></td>
+<td><em>(required)</em></td>
+<td>The tab labels, in order.</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td><code>int</code></td>
+<td><code>0</code></td>
+<td>The index of the currently selected tab.</td>
+</tr>
+<tr>
+<td><code>child</code></td>
+<td><code>Widget</code></td>
+<td><em>(required)</em></td>
+<td>The content widget for the active tab.</td>
+</tr>
+<tr>
+<td><code>on_change</code></td>
+<td><code>RouteChangeHandler \| None</code></td>
+<td><code>None</code></td>
+<td>Handler invoked with a <code>RouteChangeEvent</code> on a tap.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tabbar"><code>TabBar</code><a class="headerlink" href="#tabbar" title="Permanent link">&para;</a></h3>
+<p>A standalone tab strip: one selectable label per tab, no content of its own. Emits
+a typed <code>RouteChangeEvent</code> on a tap, with the index in <code>params["index"]</code>. Use it on
+its own to drive navigation, or let <code>TabView</code> own one implicitly:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">TabBar</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="n">strip</span> <span class="o">=</span> <span class="n">TabBar</span><span class="p">(</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">tabs</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Day&quot;</span><span class="p">,</span> <span class="s2">&quot;Week&quot;</span><span class="p">,</span> <span class="s2">&quot;Month&quot;</span><span class="p">],</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="n">active</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">range</span><span class="p">,</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="n">on_change</span><span class="o">=</span><span class="k">lambda</span> <span class="n">e</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="nb">range</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">&quot;index&quot;</span><span class="p">]),</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_11">Props<a class="headerlink" href="#props_11" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tabs</code></td>
+<td><code>list[str]</code></td>
+<td><em>(required)</em></td>
+<td>The tab labels, paired by index across Qt/Compose.</td>
+</tr>
+<tr>
+<td><code>active</code></td>
+<td><code>int</code></td>
+<td><code>0</code></td>
+<td>The index of the currently selected tab.</td>
+</tr>
+<tr>
+<td><code>on_change</code></td>
+<td><code>RouteChangeHandler \| None</code></td>
+<td><code>None</code></td>
+<td>Optional handler invoked with a <code>RouteChangeEvent</code> on a tap.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title"><code>TabBar</code> is the strip; <code>TabView</code> is strip + content</p>
+<p>If you only need the tabs to drive state (and render the content yourself), use
+<code>TabBar</code>. If you want the host to manage the strip <strong>and</strong> the active tab's
+screen together, use <code>TabView</code>.</p>
+</div>
+<h3 id="routedrawer"><code>RouteDrawer</code><a class="headerlink" href="#routedrawer" title="Permanent link">&para;</a></h3>
+<p>A drawer-as-route host: main content with a side panel that slides over it. When
+<code>open</code> is <code>True</code> the renderer slides the <code>drawer</code> over the <code>child</code>; toggling fires
+<code>on_change</code>. Modelling the drawer as a widget (rather than a transient overlay)
+keeps its open/closed state in the declarative tree, so it survives rebuilds and
+diffs like any prop:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">RouteDrawer</span><span class="p">,</span> <span class="n">Column</span><span class="p">,</span> <span class="n">Text</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">host</span> <span class="o">=</span> <span class="n">RouteDrawer</span><span class="p">(</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">child</span><span class="o">=</span><span class="n">Column</span><span class="p">(</span><span class="n">children</span><span class="o">=</span><span class="p">[</span><span class="n">Text</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">&quot;Main content&quot;</span><span class="p">)]),</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="n">drawer</span><span class="o">=</span><span class="n">Column</span><span class="p">(</span><span class="n">children</span><span class="o">=</span><span class="p">[</span><span class="n">Text</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="s2">&quot;Route panel&quot;</span><span class="p">)]),</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="nb">open</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">drawer_open</span><span class="p">,</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    <span class="n">on_change</span><span class="o">=</span><span class="k">lambda</span> <span class="n">e</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="n">drawer_open</span><span class="o">=</span><span class="ow">not</span> <span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">drawer_open</span><span class="p">),</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_12">Props<a class="headerlink" href="#props_12" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>child</code></td>
+<td><code>Widget</code></td>
+<td><em>(required)</em></td>
+<td>The main content shown under the drawer.</td>
+</tr>
+<tr>
+<td><code>drawer</code></td>
+<td><code>Widget</code></td>
+<td><em>(required)</em></td>
+<td>The panel that slides over the content when open.</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Whether the drawer panel is currently shown.</td>
+</tr>
+<tr>
+<td><code>on_change</code></td>
+<td><code>RouteChangeHandler \| None</code></td>
+<td><code>None</code></td>
+<td>Handler invoked with a <code>RouteChangeEvent</code> when the drawer toggles.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title"><code>Drawer</code> (component) vs <code>RouteDrawer</code> (widget)</p>
+<p>The <strong>Side menu</strong> <code>Drawer</code> is a UI <code>Component</code> that lowers to a <code>Column</code>;
+<code>RouteDrawer</code> is an <strong>IR widget</strong> that coordinates content + panel on a route
+change with the <code>NavStack</code>. Pick by layer: page piece vs. routing host.</p>
+</div>
+<h2 id="bar-fields">Bar fields<a class="headerlink" href="#bar-fields" title="Permanent link">&para;</a></h2>
+<h3 id="searchbar"><code>SearchBar</code><a class="headerlink" href="#searchbar" title="Permanent link">&para;</a></h3>
+<p>A search field: a <strong>controlled</strong> text <code>Input</code> with an optional clear button. The
+inner <code>Input</code> resolves its style via <code>resolve_field_variant</code>; the outer pill
+carries a surface from <code>resolve_surface_variant</code>; and the clear button lowers to an
+<code>IconButton</code> (curated <code>Icons.X</code> glyph, GHOST) — shown only when <code>on_clear</code> is set
+<strong>and</strong> the field is non-empty:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">SearchBar</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">search</span> <span class="o">=</span> <span class="n">SearchBar</span><span class="p">(</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">value</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">query</span><span class="p">,</span>  <span class="c1"># (1)!</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="n">placeholder</span><span class="o">=</span><span class="s2">&quot;Search products&quot;</span><span class="p">,</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="n">on_change</span><span class="o">=</span><span class="k">lambda</span> <span class="n">e</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">value</span><span class="p">),</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="n">on_clear</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">),</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>    <span class="n">field_variant</span><span class="o">=</span><span class="s2">&quot;filled&quot;</span><span class="p">,</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>    <span class="n">color_scheme</span><span class="o">=</span><span class="s2">&quot;neutral&quot;</span><span class="p">,</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="p">)</span>
+</span></code></pre></div>
+<ol>
+<li><code>on_change</code> receives a validated <code>TextChangeEvent</code> on each edit; <code>value</code> is
+   controlled by the app.</li>
+</ol>
+<h4 id="props_13">Props<a class="headerlink" href="#props_13" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td><code>str</code></td>
+<td><code>""</code></td>
+<td>The current query text (controlled).</td>
+</tr>
+<tr>
+<td><code>placeholder</code></td>
+<td><code>str</code></td>
+<td><code>"Search"</code></td>
+<td>The empty-field hint.</td>
+</tr>
+<tr>
+<td><code>on_change</code></td>
+<td><code>Callable[[TextChangeEvent], Any]</code></td>
+<td><em>(required)</em></td>
+<td>Called with the validated <code>TextChangeEvent</code> on each edit.</td>
+</tr>
+<tr>
+<td><code>on_clear</code></td>
+<td><code>Callable[[], Any] \| None</code></td>
+<td><code>None</code></td>
+<td>Clear-button handler; shows only when set and the field is non-empty.</td>
+</tr>
+<tr>
+<td><code>field_variant</code></td>
+<td><code>FieldVariant</code></td>
+<td><code>FILLED</code></td>
+<td>The inner input's treatment (outline / filled / flushed).</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"neutral"</code></td>
+<td>The M3 role family the focus tint paints with.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>ResponsiveSize</code></td>
+<td><code>Size.MD</code></td>
+<td>The density — a single <code>Size</code> or a per-breakpoint map.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td><code>Theme()</code></td>
+<td>The theme whose tokens resolve the field and pill.</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Viewport snapshot for a responsive <code>size</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">The clear button is conditional</p>
+<p>It only appears when you pass <code>on_clear</code> <strong>and</strong> <code>value</code> is non-empty — no mute
+X on an already-empty field. Without <code>on_clear</code>, the bar is just the input.</p>
+</div>
+<h3 id="stepper"><code>Stepper</code><a class="headerlink" href="#stepper" title="Permanent link">&para;</a></h3>
+<p>A numeric stepper: <code>-</code> decrement, the current value, <code>+</code> increment. It <strong>clamps</strong>
+the result to the optional bounds before reporting, so the handler never receives
+an out-of-range value:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">tempest_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Stepper</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="n">qty</span> <span class="o">=</span> <span class="n">Stepper</span><span class="p">(</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="n">value</span><span class="o">=</span><span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">qty</span><span class="p">,</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    <span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>    <span class="n">min_value</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>    <span class="n">max_value</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>    <span class="n">on_change</span><span class="o">=</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">app</span><span class="o">.</span><span class="n">set_state</span><span class="p">(</span><span class="n">qty</span><span class="o">=</span><span class="n">v</span><span class="p">),</span>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="p">)</span>
+</span></code></pre></div>
+<h4 id="props_14">Props<a class="headerlink" href="#props_14" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Type</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td><code>int</code></td>
+<td><code>0</code></td>
+<td>The current value.</td>
+</tr>
+<tr>
+<td><code>step</code></td>
+<td><code>int</code></td>
+<td><code>1</code></td>
+<td>The amount added/removed per tap.</td>
+</tr>
+<tr>
+<td><code>min_value</code></td>
+<td><code>int \| None</code></td>
+<td><code>None</code></td>
+<td>The lower bound, or <code>None</code> for unbounded.</td>
+</tr>
+<tr>
+<td><code>max_value</code></td>
+<td><code>int \| None</code></td>
+<td><code>None</code></td>
+<td>The upper bound, or <code>None</code> for unbounded.</td>
+</tr>
+<tr>
+<td><code>on_change</code></td>
+<td><code>Callable[[int], Any]</code></td>
+<td><em>(required)</em></td>
+<td>Called with the new (clamped) value on a tap.</td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td><code>Variant</code></td>
+<td><code>SOLID</code></td>
+<td>The visual treatment of the two buttons.</td>
+</tr>
+<tr>
+<td><code>color_scheme</code></td>
+<td><code>str</code></td>
+<td><code>"neutral"</code></td>
+<td>The Material 3 role family the buttons paint with.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>ResponsiveSize</code></td>
+<td><code>Size.MD</code></td>
+<td>The density size of each button.</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>Theme</code></td>
+<td>active theme</td>
+<td>The theme resolving the buttons and the value.</td>
+</tr>
+<tr>
+<td><code>media</code></td>
+<td><code>MediaQueryData \| None</code></td>
+<td><code>None</code></td>
+<td>Viewport snapshot for a responsive <code>size</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">The <code>Stepper</code> used to be dark by construction</p>
+<p>Until 0.16.0 both buttons carried the fixed <code>MUTED</code> / <code>ON_SURFACE</code> constants of
+the dark palette, and so did the value: on a light app the stepper painted a
+dark-grey button whatever the theme said, and <strong>no prop moved it</strong>. It now
+resolves from <code>variant</code> / <code>color_scheme</code> / <code>size</code> like the rest of the kit, and
+the value reads the theme's <code>ON_SURFACE</code> role. If you relied on the old grey,
+pass <code>style=Style(background=..., color=...)</code> — the caller's <code>style</code> still wins
+over the resolved one.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">The clamp happens before <code>on_change</code></p>
+<p>Tapping <code>+</code> past <code>max_value</code> (or <code>-</code> below <code>min_value</code>) reports the bound, not
+the overshoot. With both <code>None</code>, the stepper is unbounded. Like every component,
+<code>value</code> is controlled — you reflect the reported value into state.</p>
+</div>
+<h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Two families</strong>: components, which lower to primitives, and routing widgets,
+  which host the route stack in the IR — both imported from the root
+  (<code>from tempest_core import ...</code>).</li>
+<li><strong>Bars</strong>: <code>AppBar</code> / <code>Footer</code> / <code>CollapsingAppBar</code> resolve their <strong>surface</strong> via
+  <code>resolve_surface_variant</code>; <code>Header</code> reads tokens directly (flat band, no
+  <code>variant</code>).</li>
+<li><strong>Tab/rail</strong>: <code>NavBar</code> highlights the active with a <strong>pill</strong> (SOLID badge); <code>Tabs</code>
+  with an <strong>underline</strong> (2px SideBorder); <code>Breadcrumb</code> is a token trail with the
+  last crumb always presentational. Selection is <strong>app-controlled</strong> via <code>active</code> /
+  <code>on_select</code>.</li>
+<li><strong>Side menu</strong>: <code>Burger</code> lowers to an <code>IconButton</code> (<code>Icons.MENU</code>, GHOST); <code>Drawer</code>
+  is a panel <strong>controlled</strong> by <code>open</code>, a lateral panel (not an overlay).</li>
+<li><strong>Routing</strong>: <code>Navigator</code> (stack), <code>TabView</code> (strip + content), <code>TabBar</code> (strip
+  only), <code>RouteDrawer</code> (content + route panel) — IR nodes with frozen props, driven
+  by <code>RouteChangeEvent</code>.</li>
+<li><strong>Bar fields</strong>: <code>SearchBar</code> (controlled input + conditional clear) and <code>Stepper</code>
+  (a counter that clamps before reporting).</li>
+</ul>
+<p>All these symbols appear in the <a href="../../reference/">API reference</a>; for the controlled
+state model see the <a href="../../tutorial/state/">state tutorial</a> and the
+<a href="../../tutorial/design-system/">design system</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../animation-gestures/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Animation &amp; gestures">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Animation & gestures
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../surfaces-cards/" class="md-footer__link md-footer__link--next" aria-label="Next: Surfaces &amp; cards">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Surfaces & cards
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mauricio Benjamin — MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/mauriciobenjamin700/tempest-core" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow", "search.suggest", "search.highlight"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

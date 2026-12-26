@@ -116,6 +116,9 @@ print(texto.to_hex())  # #000000
 - `relative_luminance(cor)` é a luminância que entra nessa conta, de `0.0` a `1.0`.
 - As duas ignoram o alfa. Para uma cor translúcida, componha antes com
   `cor.overlay(fundo, cor.a)`.
+- `Color.from_hex` (e a validação do Pydantic) aceitam só dígitos hexadecimais
+  ASCII (`#RGB`, `#RRGGBB` ou `#RRGGBBAA`, com ou sem `#`): sinais, espaços,
+  underscores e dígitos Unicode levantam `ValueError`.
 
 ## Animação implícita
 

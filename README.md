@@ -224,6 +224,27 @@ rules in the tutorial
 ([PT-BR](https://mauriciobenjamin700.github.io/tempest-core/tutorial/i18n/)
 · [EN-US](https://mauriciobenjamin700.github.io/tempest-core/en/tutorial/i18n/)).
 
+### Contrast helpers and strict hex parsing (0.24.0)
+
+`contrast_ratio` and `relative_luminance` are public and exported from the root
+package (shared across `tempest-core`, `tempestweb` and `tempest-fastapi-sdk`).
+`Color.from_hex` and Pydantic validation now accept only ASCII hex digits
+(`#RGB`, `#RRGGBB`, `#RRGGBBAA`, with or without `#`), rejecting signs, spaces,
+underscores and Unicode digits:
+
+```python
+from tempest_core import Color, contrast_ratio, relative_luminance
+
+brand = Color.from_hex("#f97316")
+relative_luminance(brand)  # ~0.325
+contrast_ratio(brand, Color.from_hex("#000000"))  # ~7.49
+```
+
+`Breadcrumb(unstyled=True)` also leaves styling to the page's stylesheet (only an
+explicit `style=` remains on the root). Full guides in the tutorial
+([PT-BR](https://mauriciobenjamin700.github.io/tempest-core/tutorial/style/)
+· [EN-US](https://mauriciobenjamin700.github.io/tempest-core/en/tutorial/style/)).
+
 ## Install
 
 ```bash

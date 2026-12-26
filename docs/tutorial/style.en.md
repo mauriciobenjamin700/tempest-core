@@ -117,6 +117,9 @@ print(text.to_hex())  # #000000
   `1.0`.
 - Both ignore alpha. For a translucent color, composite it first with
   `color.overlay(background, color.a)`.
+- `Color.from_hex` (and Pydantic validation) accept only ASCII hex digits
+  (`#RGB`, `#RRGGBB` or `#RRGGBBAA`, with or without `#`): signs, spaces,
+  underscores and Unicode digits raise `ValueError`.
 
 ## Implicit animation
 

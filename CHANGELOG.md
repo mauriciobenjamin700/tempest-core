@@ -6,6 +6,8 @@ versioning.
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-26
+
 ### Added
 
 - **`contrast_ratio` e `relative_luminance` são públicos** (#36), exportados da raiz.
@@ -15,7 +17,8 @@ versioning.
   RGB de passo 5 mais todo `#rgb`) e a mesma razão em 200 000 pares sorteados, com
   diferença zero. `tests/test_contrast.py` fixa valores da cópia do SDK.
 - **`Breadcrumb(unstyled=True)`** (#34) deixa a aparência da trilha para a folha de
-  estilo da página: migalhas, separadores e raiz saem sem `style`. As cores vinham do
+  estilo da página: migalhas, separadores e raiz saem sem `style` próprio (um
+  `style=` explícito continua valendo na raiz). As cores vinham do
   tema claro como `style` inline, que vence qualquer regra sem `!important`; numa
   página com modo escuro por `prefers-color-scheme`, a migalha atual ficava em 1,06:1
   de contraste (medido num browser com o HTML do tempestweb). A semântica não muda
@@ -26,10 +29,10 @@ versioning.
 ### Fixed
 
 - **`Color.from_hex` recusa o que não é hexadecimal.** Cada canal passava por
-  `int(texto, 16)`, que também aceita sinal, espaço e dígito Unicode: `"#+1+1+1"`,
-  `"# 1 1 1"` e `"#１２３"` viravam cor. Agora levantam o mesmo
-  `ValueError: invalid hex color` de `"#ggg"`, no construtor e na validação do
-  Pydantic. As formas documentadas (`#RGB`, `#RRGGBB`, `#RRGGBBAA`, com ou sem `#`)
+  `int(texto, 16)`, que também aceita sinal, espaço, underscore e dígito Unicode:
+  `"#+1+1+1"`, `"# 1 1 1"`, `"#1_11_1"` e `"#１２３"` viravam cor. Agora levantam
+  o mesmo `ValueError: invalid hex color` de `"#ggg"`, no construtor e na validação
+  do Pydantic. As formas documentadas (`#RGB`, `#RRGGBB`, `#RRGGBBAA`, com ou sem `#`)
   continuam iguais.
 
 ## [0.23.0] - 2026-10-17

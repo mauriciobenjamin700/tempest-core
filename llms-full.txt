@@ -276,11 +276,22 @@ its full Qt↔Compose conformance suite green — is the next phase.
 ## Develop
 
 ```bash
-uv sync --extra dev
-ruff check . && ruff format --check .
-mypy tempest_core && pyright tempest_core
-pytest -q
+make install   # uv sync --all-extras
+make check     # ruff + mypy --strict + pytest
 ```
+
+## Release
+
+Releases run on the maintainer's machine; nothing depends on GitHub Actions.
+
+```bash
+make publish VERSION=X.Y.Z DRY_RUN=1   # every check and the build, no upload
+make publish VERSION=X.Y.Z             # asks for the PyPI token, or reads it from stdin
+make docs-deploy                       # builds the site and pushes it to gh-pages
+```
+
+`make publish` runs from a clean checkout of the pushed tag, `make docs-deploy`
+from a clean checkout of `origin/main`.
 
 ---
 
